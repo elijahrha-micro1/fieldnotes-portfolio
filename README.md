@@ -10,6 +10,7 @@ Elijah Aikens' operational portfolio and 30-day progress tracker. React + TypeSc
 - PNG, JPEG, WebP, and PDF uploads (8 MB maximum); stored in the database rather than an ephemeral deployment filesystem.
 - Course progress and optional earned credential links. Reading reviews and short modules are not labeled as professional certifications.
 - Progress export, HTTP-only owner sessions, write-origin checks, and private drafts.
+- Four playable pixel-art simulation prototypes, with a shared scenario contract, original sprite atlas, resource ledger and JSON after-action reports.
 
 Nothing is seeded as completed or published. Card motifs are labeled illustrative. This app is the portfolio host, not one of the completed challenge deliverables.
 
@@ -55,6 +56,44 @@ Open a day, choose **Update progress & publish**, add a chart upload or an exter
 - Fire: emergency orange. Logistics: golden yellow. Conflict: forest green.
 - Cross-domain projects blend their category colors. Neutral conservation work uses tan.
 - Graph-paper preview grids, topographic contour motifs, and monospaced field labels.
+
+## Simulation framework
+
+Open `/?view=games`. The games are extensions to the core portfolio artifacts, not extra certification requirements. They do not automatically complete or publish a challenge day.
+
+| Extension | Build day | Learning applied |
+| --- | --- | --- |
+| Drop Zone — air dispatch | 20 | FEMA IS-230.E: Fundamentals of Emergency Management; FEMA IS-27: Orientation to FEMA Logistics |
+| Capitalist Warmonger — fictional market | 21 | Finance and Budgets In Emergencies; Building Conflict Sensitive Interventions for Management and Support Staff |
+| Grant Frontier — conservation teams | 27 | Security Risk Management Essentials Certificate; How To Set Up and Run A Response Operation |
+| Chokepoint — shipping | 29 | FEMA IS-238: Critical Concepts of Supply Chain Flow and Resilience; FEMA IS-52: Introduction to Disaster Logistics and Supply Chain Management |
+
+All paired sources finish by the extension day in the existing study sequence. These courses supply the operational concepts; they are not advertised as game-development or stock-trading courses. The core day's study/build allowance does not include completing a polished game; keep these prototypes small and expand them after the core artifact.
+
+The implementation uses the existing React + TypeScript stack, with a shared SVG renderer rather than a separate dependency for each game:
+
+```text
+Scenario data / source adapter
+            ↓
+Versioned scenario contract + seeded rules
+            ↓
+Shared pixel atlas → playfield + command desk
+            ↓
+Resource ledger → telemetry + JSON after-action report
+```
+
+- `src/games/scenarios.ts`: replaceable, fictional scenario datasets with provenance.
+- `src/games/catalog.ts`: game metadata, mission definitions, market news and corridor parameters.
+- `src/games/engine.ts`: deterministic state transitions and resource accounting; no rendering or network access. Given the same seed, snapshot and actions, it produces the same outcome.
+- `src/games/Sprites.tsx`: original code-native 8×8 pixel sprites shared across games and cover art, plus common terrain tiles.
+- `src/games/Games.tsx` / `games.css`: common navigation, playfield, keyboard-accessible controls, charts, instructions, records and exports.
+- `server/game-sources.mjs`: the fixed-URL IMO aggregate adapter at `/api/games/context`. Cached for 15 minutes with a 5-second timeout and 2 MB response limit; no API keys or vessel positions. Concurrent requests share one upstream request.
+
+The IMO adapter extracts the cumulative incident count and reporting date. A successful fetch is marked `live` only when the reporting date is within seven days; older reporting or a failed refresh after a successful fetch is `stale`. If unavailable, the dated 27 November 2026 reference snapshot is explicitly labeled `snapshot`. Each shipping run locks its source snapshot. The toy insurance fee is `min(400, round(confirmedIncidents / 10) * 20)` dollars. It is not a route-risk estimate. All routes, daily hazard probabilities, fees and blockade events are fictional.
+
+Recent completed-run summaries are browser-local (20 maximum). Full metrics, chart series, source snapshot and the latest 100 log entries can be downloaded as JSON at any point; exports label unfinished runs `playing` or `ready`. No game data is written into the owner's progress database. Use the exported dataset to build post-operation charts or compare strategies with a fixed seed.
+
+`tests/games.test.mjs` exercises winnable missions, end conditions, immutability, budget conservation, invalid orders and course sequencing. `tests/game-sources.test.mjs` checks parsing, concurrent request caching and honest offline fallback.
 
 ## Source files
 
