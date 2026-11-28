@@ -1,0 +1,2608 @@
+{
+  "version": "sequenced-2026-11-24-expanded-reconstitution",
+  "courses": [
+    {
+      "id": "C01",
+      "title": "Humanitarian Basics",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/course/a7ba827a-e192-49fc-ada6-b1a328781d14",
+      "duration": "1h 30m",
+      "kind": "Online class",
+      "focus": "Humanitarian context, principles, standards, and field dilemmas.",
+      "plannedFinish": null,
+      "studyMinutes": 0,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C02",
+      "title": "Building Conflict Sensitive Interventions for Management and Support Staff",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/curriculum/270d5438-f0ba-48a5-a0c0-a4ae57b43a9b",
+      "duration": "2h 10m",
+      "kind": "Curriculum",
+      "focus": "Conflict analysis, listening to communities, program impact, and adaptation.",
+      "plannedFinish": 10,
+      "studyMinutes": 130,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C03",
+      "title": "Unlocking Humanitarian Access",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/curriculum/ba263f5b-a027-46b2-a275-0060fd225599",
+      "duration": "4h",
+      "kind": "Curriculum",
+      "focus": "Access constraints, principled engagement, program adaptation, coordination, and advocacy.",
+      "plannedFinish": 24,
+      "studyMinutes": 240,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C04",
+      "title": "Negotiating for Humanitarian Access",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/course/b1435bc3-72ce-41e7-8115-9547ed78a3cc",
+      "duration": "1h",
+      "kind": "Online class",
+      "focus": "Stakeholder power and relationships, negotiation elements, and engagement decisions.",
+      "plannedFinish": null,
+      "studyMinutes": 0,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C05",
+      "title": "Security Risk Management Essentials Certificate",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/curriculum/0e5fd3ed-016a-4ce3-b852-e015bba13456",
+      "duration": "About 3h (current public provider page)",
+      "kind": "Assessed certificate + badge",
+      "focus": "Context, risk assessment, security strategy, contingency planning, and incident management; 80% test score required.",
+      "plannedFinish": 9,
+      "studyMinutes": 180,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Assessed certificate and digital badge; only earned after all required courses and assessment are passed.",
+      "durationBasis": "Public DisasterReady page rounds the course to 3h; budget increased from the earlier portal total of 2h 47m.",
+      "verificationUrl": "https://www.disasterready.org/free-certificate-security-risk-management"
+    },
+    {
+      "id": "C06",
+      "title": "Personal Safety and Security Certificate",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/curriculum/facd3fd3-e16d-411e-b690-099a21c32d77",
+      "duration": "2h 35m",
+      "kind": "Assessed certificate + badge",
+      "focus": "Travel, vehicles, field communications, high-risk environments, and inclusion; ten short courses plus a test.",
+      "plannedFinish": 4,
+      "studyMinutes": 155,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Assessed certificate and digital badge; only earned after all required courses and assessment are passed.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C07",
+      "title": "Achieving Safe Operations Through Acceptance: Challenges and Opportunities for Security Risk Management",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/material/e6dd8cc3-2278-4a96-9b3a-2e2fd6efb6ee",
+      "duration": "4h",
+      "kind": "85-page guide",
+      "focus": "Acceptance, relationships, digital risks, negotiations, and counter-terrorism constraints.",
+      "plannedFinish": null,
+      "studyMinutes": 0,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Short learning resource; do not count as a standalone professional certification.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C08",
+      "title": "Kidnapping and Hostage Survival",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/course/1e6b4433-04f9-4dc6-bf33-a4bc7b8327ad",
+      "duration": "1h",
+      "kind": "Online class",
+      "focus": "Exposure awareness, vulnerability reduction, incident phases, and post-incident follow-up.",
+      "plannedFinish": null,
+      "studyMinutes": 0,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C09",
+      "title": "Managing Security Incidents",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/course/19c46186-8f95-482e-8d94-9b156ed23c3f",
+      "duration": "15m",
+      "kind": "Online class",
+      "focus": "Incident classification, reporting, analysis, information sharing, and organizational decisions.",
+      "plannedFinish": 1,
+      "studyMinutes": 15,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C10",
+      "title": "Reporting Security Incidents",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/course/b8ae401c-aa7f-4bf0-ac57-3c12f0f70725",
+      "duration": "10m",
+      "kind": "Mobile guide / online class",
+      "focus": "Reporting purpose, process, and reporting do’s and don’ts.",
+      "plannedFinish": 1,
+      "studyMinutes": 10,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Short learning resource; do not count as a standalone professional certification.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C11",
+      "title": "Introduction to Travel Safety and Personal Security",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/course/d5c0effa-71ce-406c-8b1c-304342b98baf",
+      "duration": "1h",
+      "kind": "Online class",
+      "focus": "Destination research, security awareness, and a personal safety plan.",
+      "plannedFinish": null,
+      "studyMinutes": 0,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C12",
+      "title": "Emergency Healthcare in Insecure Settings",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/course/177e7215-9cde-42f3-bbd3-93deeade787b",
+      "duration": "10m",
+      "kind": "Mobile guide / online class",
+      "focus": "Healthcare access, community acceptance, and security risks during a public-health response.",
+      "plannedFinish": 2,
+      "studyMinutes": 10,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Short learning resource; do not count as a standalone professional certification.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C13",
+      "title": "Statelessness",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/curriculum/b466227c-b8de-471b-a970-5bcafb871958",
+      "duration": "2h 35m",
+      "kind": "Curriculum",
+      "focus": "Nationality, identification, causes and consequences of statelessness, rights, and durable solutions.",
+      "plannedFinish": null,
+      "studyMinutes": 0,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C14",
+      "title": "Protection in Humanitarian Action",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/course/49d1332b-a357-4fc8-bd90-a649991f1d67",
+      "duration": "3h",
+      "kind": "Online class",
+      "focus": "Protection responsibilities, mainstreaming, integrated programming, and centrality of protection.",
+      "plannedFinish": null,
+      "studyMinutes": 0,
+      "prerequisiteStatus": "Optional extension: retained in the original register, but not necessary for the technical capacity and backlog deliverables in this revision.",
+      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C15",
+      "title": "Human Trafficking in Emergencies",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/course/534ac97d-95c8-462e-8404-df38c11cb066",
+      "duration": "10m",
+      "kind": "Mobile guide / online class",
+      "focus": "Recognizing concerns and engaging or responding to survivors safely and appropriately.",
+      "plannedFinish": null,
+      "studyMinutes": 0,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Short learning resource; do not count as a standalone professional certification.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C16",
+      "title": "Private Sector Engagement in Fragile and Conflict-Affected Areas",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/course/f5cd9b4a-6935-4e43-a317-1b106355e9fb",
+      "duration": "2h",
+      "kind": "Online class",
+      "focus": "Context, disaster-management planning, and meaningful engagement with business and public stakeholders.",
+      "plannedFinish": 17,
+      "studyMinutes": 120,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C17",
+      "title": "From Contributors to Co-Producers: a Guide to Participatory Production",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/material/a1330888-281d-404e-bb42-e02f36899ce8",
+      "duration": "45m",
+      "kind": "49-page toolkit",
+      "focus": "Shared editorial control, sensitive stories, representation, and participatory production.",
+      "plannedFinish": null,
+      "studyMinutes": 0,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Short learning resource; do not count as a standalone professional certification.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C18",
+      "title": "Introduction to Cash and Voucher Assistance (CVA)",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/course/f329e2de-b950-40b4-9b9f-a3def29b47f6",
+      "duration": "45m",
+      "kind": "Online class",
+      "focus": "CVA prerequisites, suitability, advantages, and disadvantages.",
+      "plannedFinish": null,
+      "studyMinutes": 0,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C19",
+      "title": "Cash for Work (CFW)",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/course/7d86cded-15d8-49e6-b0b6-62c86b662bbe",
+      "duration": "45m",
+      "kind": "Online class",
+      "focus": "Community selection, inclusion of vulnerable groups, delivery, and limitations of CFW.",
+      "plannedFinish": null,
+      "studyMinutes": 0,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C20",
+      "title": "Risk Management and Funding Partnerships",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/course/b2f66de9-19fa-4098-bacd-6849633f3768",
+      "duration": "10m",
+      "kind": "Mobile guide / online class",
+      "focus": "Operational risks and selecting or engaging externally funded partner organizations.",
+      "plannedFinish": null,
+      "studyMinutes": 0,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Short learning resource; do not count as a standalone professional certification.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C21",
+      "title": "Humanitarian Action & Risk Management",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/video/36602afd-c8f9-41e5-b6b6-a76023db58d6",
+      "duration": "9m",
+      "kind": "Video",
+      "focus": "Fiduciary, ethical, operational, and reputational risk trade-offs.",
+      "plannedFinish": 3,
+      "studyMinutes": 9,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Short learning resource; do not count as a standalone professional certification.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C22",
+      "title": "How To Set Up and Run A Response Operation",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/course/2b3eb1a6-de86-4ae0-a1f9-4026899a66ea",
+      "duration": "1h",
+      "kind": "Online class",
+      "focus": "Response phases, operational components, dependencies, and external stakeholders.",
+      "plannedFinish": 5,
+      "studyMinutes": 60,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C23",
+      "title": "Understanding Restricted Funds",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/video/8995173a-8820-4811-8778-57c6028ba006",
+      "duration": "3m",
+      "kind": "Video",
+      "focus": "Purpose and time restrictions, unrestricted funds, and consequences for budgets.",
+      "plannedFinish": 3,
+      "studyMinutes": 3,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Short learning resource; do not count as a standalone professional certification.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C24",
+      "title": "Demystifying Humanitarian Financing: The Humanitarian Financing Landscape — Realities and Trends for NGOs",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/curriculum/87c31f42-84c4-46ed-b2a5-99a7892150f4",
+      "duration": "2h 20m",
+      "kind": "Curriculum",
+      "focus": "Traditional and emerging funding streams and NGO funding-access challenges.",
+      "plannedFinish": null,
+      "studyMinutes": 0,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C25",
+      "title": "Finance and Budgets In Emergencies",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/course/6d974a8d-a023-499e-85d4-81c0d79d2e5a",
+      "duration": "1h",
+      "kind": "Online class",
+      "focus": "Team budgeting, financial management, spending controls, and field financial risk.",
+      "plannedFinish": 5,
+      "studyMinutes": 60,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C26",
+      "title": "Good Shelter Distributions",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/course/b737c4c7-29e2-4508-83e6-9e62e18c08c0",
+      "duration": "10m",
+      "kind": "Mobile guide / online class",
+      "focus": "Distribution processes that protect health, safety, privacy, and dignity; not PFA or GBV-response training.",
+      "plannedFinish": null,
+      "studyMinutes": 0,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Short learning resource; do not count as a standalone professional certification.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C27",
+      "title": "Logistics and Supply Chains in Emergencies",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/video/e04d9fc4-25b3-469a-9354-fe80e8ab7db2",
+      "duration": "3m",
+      "kind": "Video",
+      "focus": "The right assistance, at the right time, for the intended recipients.",
+      "plannedFinish": 2,
+      "studyMinutes": 3,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Short learning resource; do not count as a standalone professional certification.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C28",
+      "title": "FEMA IS-815: ABCs of Temporary Emergency Power",
+      "url": "https://training.fema.gov/programs/independent-study/courseoverview.aspx?code=IS-815&lang=en",
+      "duration": "2h",
+      "kind": "Independent Study",
+      "focus": "Critical facilities, generator requirements, installation, sustainment, demobilization, and safety.",
+      "plannedFinish": 25,
+      "studyMinutes": 120,
+      "prerequisiteStatus": "FEMA lists no prerequisite / no pre-course assignment; rechecked 24 Nov 2026.",
+      "credential": "FEMA Independent Study completion certificate after passing the final examination; FEMA SID required.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C29",
+      "title": "FEMA IS-545.A: Reconstitution Planning Course",
+      "url": "https://training.fema.gov/programs/independent-study/courseoverview.aspx?code=IS-545.a&lang=en",
+      "duration": "5h",
+      "kind": "Independent Study",
+      "focus": "Restoring organizational operations, reconstitution teams, and planning; COOP and Federal Continuity Directives knowledge required.",
+      "plannedFinish": 28,
+      "studyMinutes": 300,
+      "prerequisiteStatus": "Knowledge prerequisite: COOP programs and Federal Continuity Directives 1 and 2; no named prior certificate. Introduction to Continuity and both reading reviews precede this course. Confirm understanding before beginning; no portal enrollment block was observed or tested.",
+      "credential": "FEMA Independent Study completion certificate after passing the final examination; FEMA SID required.",
+      "durationBasis": "FEMA lists 5h; scheduled as three 100-minute study blocks on Days 26–28.",
+      "prerequisiteSources": [
+        "C39",
+        "C40",
+        "C41"
+      ]
+    },
+    {
+      "id": "C30",
+      "title": "FEMA IS-238: Critical Concepts of Supply Chain Flow and Resilience",
+      "url": "https://training.fema.gov/programs/independent-study/courseoverview.aspx?code=IS-238&lang=en",
+      "duration": "2h",
+      "kind": "Independent Study",
+      "focus": "Flow, disruptions, bottlenecks, public-private coordination, and resilience.",
+      "plannedFinish": 7,
+      "studyMinutes": 120,
+      "prerequisiteStatus": "FEMA lists no prerequisite / no pre-course assignment; rechecked 24 Nov 2026.",
+      "credential": "FEMA Independent Study completion certificate after passing the final examination; FEMA SID required.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C31",
+      "title": "FEMA IS-230.E: Fundamentals of Emergency Management",
+      "url": "https://training.fema.gov/programs/independent-study/courseoverview.aspx?code=IS-230.e&lang=en",
+      "duration": "6h",
+      "kind": "Independent Study",
+      "focus": "Preparedness, partners, emergency operations planning, capabilities, and resource coordination.",
+      "plannedFinish": 20,
+      "studyMinutes": 360,
+      "prerequisiteStatus": "FEMA lists no prerequisite / no pre-course assignment; rechecked 24 Nov 2026.",
+      "credential": "FEMA Independent Study completion certificate after passing the final examination; FEMA SID required.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C32",
+      "title": "FEMA IS-100.C: Introduction to the Incident Command System",
+      "url": "https://training.fema.gov/programs/independent-study/courseoverview.aspx?code=IS-100.c&lang=en",
+      "duration": "2h",
+      "kind": "Independent Study",
+      "focus": "ICS structure, command and general staff, roles, and NIMS management characteristics.",
+      "plannedFinish": 6,
+      "studyMinutes": 120,
+      "prerequisiteStatus": "FEMA lists no prerequisite / no pre-course assignment; rechecked 24 Nov 2026.",
+      "credential": "FEMA Independent Study completion certificate after passing the final examination; FEMA SID required.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C34",
+      "title": "FEMA IS-52: Introduction to Disaster Logistics and Supply Chain Management",
+      "url": "https://training.fema.gov/programs/independent-study/courseoverview.aspx?code=IS-52&lang=en",
+      "duration": "4h",
+      "kind": "Independent Study",
+      "focus": "Dependencies, ripple effects, resilience, governance, public-private collaboration, and logistics technology.",
+      "plannedFinish": 22,
+      "studyMinutes": 240,
+      "prerequisiteStatus": "FEMA lists no prerequisite / no pre-course assignment; rechecked 24 Nov 2026.",
+      "credential": "FEMA Independent Study completion certificate after passing the final examination; FEMA SID required.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C35",
+      "title": "FEMA IS-27: Orientation to FEMA Logistics",
+      "url": "https://training.fema.gov/programs/independent-study/courseoverview.aspx?code=IS-27&lang=en",
+      "duration": "4h",
+      "kind": "Independent Study",
+      "focus": "Field logistics functions, relationships, responsibilities, and accountability from declaration through close-out.",
+      "plannedFinish": 17,
+      "studyMinutes": 240,
+      "prerequisiteStatus": "FEMA lists no prerequisite / no pre-course assignment; rechecked 24 Nov 2026.",
+      "credential": "FEMA Independent Study completion certificate after passing the final examination; FEMA SID required.",
+      "durationBasis": "Duration from the previously reviewed selected course description."
+    },
+    {
+      "id": "C36",
+      "title": "NWCG S-190: Introduction to Wildland Fire Behavior (Online), 2023",
+      "url": "https://www.wildlandfirelearningportal.net/course/view.php?id=4510",
+      "duration": "7h planning allowance across three days",
+      "kind": "Online course",
+      "focus": "Fuels, weather, topography, their interactions, and firefighter risk; selected version states no scored final exam.",
+      "plannedFinish": 13,
+      "studyMinutes": 420,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
+      "durationBasis": "7h planning allowance across three days; the selected portal did not state a duration. Related NWCG guidance gives 6–8h."
+    },
+    {
+      "id": "C37",
+      "title": "NWCG S-110: Basic Wildland Fire Orientation (Online), 2014",
+      "url": "https://www.wildlandfirelearningportal.net/course/view.php?id=4508",
+      "duration": "2h planning allowance",
+      "kind": "Online course",
+      "focus": "Introductory wildland fire response; assessment requires at least 70%.",
+      "plannedFinish": 10,
+      "studyMinutes": 120,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
+      "durationBasis": "2h planning allowance; the selected S-110 page did not state a duration. Confirm actual time on enrollment."
+    },
+    {
+      "id": "C38",
+      "title": "NWCG L-180: Human Factors in the Wildland Fire Service (Online), 2014",
+      "url": "https://www.wildlandfirelearningportal.net/course/view.php?id=4522",
+      "duration": "4h planning allowance across two days",
+      "kind": "Online course",
+      "focus": "Situational awareness, hazard identification, decisions, communication, and team cohesion.",
+      "plannedFinish": 15,
+      "studyMinutes": 240,
+      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
+      "durationBasis": "4h planning allowance across two days, consistent with published guidance for the selected 2014 online version."
+    },
+    {
+      "id": "C39",
+      "title": "FEMA IS-1300.A: Introduction to Continuity",
+      "url": "https://training.fema.gov/programs/independent-study/courseoverview.aspx?code=IS-1300.a&lang=en",
+      "duration": "1h",
+      "kind": "Independent Study",
+      "focus": "Foundational continuity concepts, benefits of planning, and organizational/community resilience.",
+      "plannedFinish": 8,
+      "studyMinutes": 60,
+      "prerequisiteStatus": "FEMA lists no prerequisite / no pre-course assignment; rechecked 24 Nov 2026.",
+      "credential": "FEMA Independent Study completion certificate after passing the final examination; FEMA SID required.",
+      "durationBasis": "FEMA lists 1h and no prerequisites; checked 24 Nov 2026."
+    },
+    {
+      "id": "C40",
+      "title": "Federal Continuity Directive 1 — guided prerequisite review",
+      "url": "https://www.fema.gov/sites/default/files/2020-07/January2017FCD1.pdf",
+      "duration": "1h initial review budget; extend as needed",
+      "kind": "Prerequisite reading",
+      "focus": "COOP elements, essential functions, roles, dependencies, and reconstitution. Linked 2017 foundational reference; follow course-provided reading/version instructions, not a claim of current operational policy.",
+      "plannedFinish": 14,
+      "studyMinutes": 60,
+      "prerequisiteStatus": "Background reading supporting IS-545.A; not a course, exam, certification, or formal FEMA determination that prerequisite knowledge has been met.",
+      "credential": "Reading only — no certificate. Review until the required concepts are understood.",
+      "durationBasis": "A 60-minute targeted initial review allowance, not an official duration or guaranteed full-document completion time. Extend before IS-545.A if needed."
+    },
+    {
+      "id": "C41",
+      "title": "Federal Continuity Directive 2 — guided prerequisite review",
+      "url": "https://www.fema.gov/sites/default/files/2020-07/Federal_Continuity_Directive-2_June132017.pdf",
+      "duration": "1h initial review budget; extend as needed",
+      "kind": "Prerequisite reading",
+      "focus": "Mission-essential functions and their identification. Linked 2017 foundational reference; follow course-provided reading/version instructions, not a claim of current operational policy.",
+      "plannedFinish": 15,
+      "studyMinutes": 60,
+      "prerequisiteStatus": "Background reading supporting IS-545.A; not a course, exam, certification, or formal FEMA determination that prerequisite knowledge has been met.",
+      "credential": "Reading only — no certificate. Review until the required concepts are understood.",
+      "durationBasis": "A 60-minute targeted initial review allowance, not an official duration or guaranteed full-document completion time. Extend before IS-545.A if needed."
+    }
+  ],
+  "phases": [
+    {
+      "title": "Quick starts",
+      "range": "Days 1–5",
+      "skill": "Short resources, an early badge, and simple operational charts"
+    },
+    {
+      "title": "Core credentials",
+      "range": "Days 6–10",
+      "skill": "ICS and supply-chain certificates before richer maps"
+    },
+    {
+      "title": "Fire foundations",
+      "range": "Days 11–15",
+      "skill": "Spread fire-behavior and human-factors study across small builds"
+    },
+    {
+      "title": "Resource planning",
+      "range": "Days 16–20",
+      "skill": "Learn field logistics and emergency management before allocation models"
+    },
+    {
+      "title": "Systems & access",
+      "range": "Days 21–25",
+      "skill": "Add an app, access constraints, and critical-service support"
+    },
+    {
+      "title": "Recovery & portfolio",
+      "range": "Days 26–30",
+      "skill": "Complete reconstitution planning, then apply recovery and systems thinking"
+    }
+  ],
+  "days": [
+    {
+      "day": 1,
+      "short": "Combat-loss outcome chart",
+      "title": "Documented equipment losses: what is destroyed, damaged, or captured?",
+      "format": "Static ranked bar chart + small evidence table",
+      "mode": "Current operations / after-action review",
+      "cadence": "At each source update; maintain revisions and a fixed publication cutoff.",
+      "metric": "Distinct documented equipment losses by type, outcome, side, and period; independently evidenced minima versus separately labeled official claims.",
+      "fields": "record_id, equipment_class, event_date_precision, evidence_date, outcome, evidence_URL, duplicate_group, claim_source",
+      "learn": [
+        [
+          "C10",
+          "Report evidence, dates, and uncertainty consistently."
+        ],
+        [
+          "C09",
+          "Classify and deduplicate loss outcomes."
+        ]
+      ],
+      "overlap": "Consistent reporting + incident classification produce a defensible loss count.",
+      "deliverable": "One equipment class, one bounded historical period, 20–30 documented records, one loss-outcome chart.",
+      "steps": [
+        "Create a spreadsheet and GitHub repository; retain source links and observation dates.",
+        "Deduplicate a small permitted sample and classify loss outcomes.",
+        "Export one chart, its source table, and a three-sentence interpretation."
+      ],
+      "practice": "Data cleaning, categorical charts, CSV, GitHub commit; no database or app.",
+      "data": [
+        [
+          "Oryx documented equipment-loss inventory",
+          "https://www.oryxspioenkop.com/2022/02/attack-on-europe-documenting-equipment.html"
+        ]
+      ],
+      "check": "Documented losses are a minimum, not total losses. Do not compute a loss percentage without a defensible starting inventory.",
+      "dependency": "No earlier project required.",
+      "gate": "Check the source’s current coverage and reuse terms. Do not fill missing photographs or locations with guesses.",
+      "scope": "One class and one chart. Expand to a map on Day 8; never present the sample as total war losses.",
+      "originalDay": 7,
+      "dependencies": [],
+      "buildMinutes": [
+        60,
+        90
+      ],
+      "study": [
+        {
+          "course": "C10",
+          "minutes": 10,
+          "finish": true
+        },
+        {
+          "course": "C09",
+          "minutes": 15,
+          "finish": true
+        }
+      ],
+      "studyMinutes": 25,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "war"
+      ],
+      "topic": ""
+    },
+    {
+      "day": 2,
+      "short": "Aid throughput snapshot",
+      "title": "Aid deliveries: how much was planned, dispatched, and received?",
+      "format": "Static planned-versus-received bars",
+      "mode": "Current operations / planning",
+      "cadence": "Each logistics-cluster or response situation report; show the covered delivery period.",
+      "metric": "Delivered tonnes or shipments per period; required throughput only where explicitly published; separately documented delays and access interruptions.",
+      "fields": "period, location_aggregate, commodity, quantity, unit, delivered_or_planned, requirement_source, delay_category",
+      "learn": [
+        [
+          "C27",
+          "Separate supply-chain stages and delivery timing."
+        ],
+        [
+          "C12",
+          "Relate delivery interruptions to healthcare access constraints."
+        ]
+      ],
+      "overlap": "Delivery stages + healthcare-access constraints explain an operational supply gap.",
+      "deliverable": "A single-report chart of medical-aid deliveries or supply interruptions with compatible units.",
+      "steps": [
+        "Choose one public medical-aid logistics report and a fixed reporting period.",
+        "Keep planned, dispatched, and received quantities separate.",
+        "Chart a measured gap only when a comparable requirement is published."
+      ],
+      "practice": "Unit normalization, stock/flow labels, basic bar charts, source timestamps.",
+      "data": [
+        [
+          "Logistics Cluster operations and updates",
+          "https://logcluster.org/"
+        ],
+        [
+          "HDX",
+          "https://data.humdata.org/"
+        ]
+      ],
+      "check": "Truck counts are not tonnes and do not measure final household delivery. Do not expose convoy schedules or personnel routes.",
+      "dependency": "Days 1",
+      "gate": "If no requirement is published, show throughput and interruptions; omit a fabricated deficit percentage.",
+      "scope": "One report and one unit. No corridor map or rolling feed yet.",
+      "originalDay": 13,
+      "dependencies": [
+        1
+      ],
+      "buildMinutes": [
+        60,
+        90
+      ],
+      "study": [
+        {
+          "course": "C27",
+          "minutes": 3,
+          "finish": true
+        },
+        {
+          "course": "C12",
+          "minutes": 10,
+          "finish": true
+        }
+      ],
+      "studyMinutes": 13,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "war",
+        "logistics"
+      ],
+      "topic": ""
+    },
+    {
+      "day": 3,
+      "short": "Funding-gap graphic",
+      "title": "Which response requirements are funded, and which funds are restricted?",
+      "format": "Funding requirement / received / shortfall bars",
+      "mode": "Planning / allocation",
+      "cadence": "On new financing and cost reports; each figure retains its own date.",
+      "metric": "Reported requirement, funding received, and gap for one matching response-plan scope; restrictions only where disclosed.",
+      "fields": "plan, requirements, reported_funding, reporting_date, cash_available_if_known, restriction, daily_cost_assumption",
+      "learn": [
+        [
+          "C23",
+          "Distinguish purpose and timing restrictions on funding."
+        ],
+        [
+          "C21",
+          "Make financial and operational trade-offs explicit."
+        ]
+      ],
+      "overlap": "Funding restrictions + operational risk show why headline funding is not interchangeable capacity.",
+      "deliverable": "A concise response-plan funding-gap graphic; a separate restriction example only if documented.",
+      "steps": [
+        "Select one response plan and date from OCHA FTS.",
+        "Reconcile requirements and receipts; do not treat pledges as available cash.",
+        "Export the gap graphic with dates and a note on any undisclosed restrictions."
+      ],
+      "practice": "Financial categories, bar-chart reconciliation, source logging.",
+      "data": [
+        [
+          "OCHA FTS",
+          "https://fts.unocha.org/"
+        ]
+      ],
+      "check": "Funding coverage is not cash on hand or a measured operating runway.",
+      "dependency": "Days 1",
+      "gate": "If restrictions are not public, mark them unknown; never infer them from the funding-gap total.",
+      "scope": "Measured funding gap only; cash-runway modeling is an optional later extension.",
+      "originalDay": 19,
+      "dependencies": [
+        1
+      ],
+      "buildMinutes": [
+        60,
+        90
+      ],
+      "study": [
+        {
+          "course": "C23",
+          "minutes": 3,
+          "finish": true
+        },
+        {
+          "course": "C21",
+          "minutes": 9,
+          "finish": true
+        },
+        {
+          "course": "C06",
+          "minutes": 75,
+          "finish": false
+        }
+      ],
+      "studyMinutes": 87,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "war",
+        "logistics"
+      ],
+      "topic": ""
+    },
+    {
+      "day": 4,
+      "short": "Medical evacuation queue",
+      "title": "Medical evacuation: how large is the queue and how quickly is it moving?",
+      "format": "Backlog timeline + departure flow bars",
+      "mode": "Current operations / planning",
+      "cadence": "Each WHO or health-cluster release, using matched dates.",
+      "metric": "Patients awaiting evacuation as a dated stock; patients evacuated per period as a flow; queue change only when stocks are comparable.",
+      "fields": "asof_date, awaiting_patients, evacuated_patients, period_start, period_end, companions, definitions, approval_stage_if_reported",
+      "learn": [
+        [
+          "C12",
+          "Identify healthcare access and security constraints."
+        ],
+        [
+          "C06",
+          "Apply transport, field-communication, and personal-security awareness to interpreting evacuation constraints."
+        ]
+      ],
+      "overlap": "Healthcare access + transport/security awareness frame a non-clinical queue analysis.",
+      "deliverable": "A dated public evacuation backlog and departure-count chart; no clinical prioritization.",
+      "steps": [
+        "Extract a small, consistently defined public patient queue and departure series.",
+        "Separate patients, companions, and cumulative evacuations.",
+        "Chart the backlog and throughput; list transport or access constraints only when explicitly reported."
+      ],
+      "practice": "Stocks versus flows, date alignment, queue charts.",
+      "data": [
+        [
+          "WHO medical evacuation information",
+          "https://www.emro.who.int/opt/information-resources/medical-evacuation-of-patients-from-the-gaza-strip.html"
+        ],
+        [
+          "OCHA reported impacts",
+          "https://www.ochaopt.org/"
+        ]
+      ],
+      "check": "Backlog divided by recent departures is a scenario runway, not an observed median wait or a forecast.",
+      "dependency": "Days 2",
+      "gate": "If new referrals, deaths, or removals are unknown, do not claim the net queue-change mechanism is fully explained.",
+      "scope": "One queue chart. Defer clearance simulations until the inventory model is available.",
+      "originalDay": 14,
+      "dependencies": [
+        2
+      ],
+      "buildMinutes": [
+        90,
+        120
+      ],
+      "study": [
+        {
+          "course": "C06",
+          "minutes": 80,
+          "finish": true
+        }
+      ],
+      "studyMinutes": 80,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "war",
+        "logistics"
+      ],
+      "topic": "Trauma & healthcare"
+    },
+    {
+      "day": 5,
+      "short": "Wildlife rescue surge",
+      "title": "Wildlife rescue surge: where do intake volumes exceed reported capacity?",
+      "format": "Intake/capacity bars + small resource-cost table",
+      "mode": "Planning / after-action review",
+      "cadence": "Published facility or agency reporting cycle; annual data remain explicitly historical.",
+      "metric": "Intakes by species group and period; admissions per facility; occupied places and utilization only with compatible capacity data.",
+      "fields": "facility, period, intake_species_group, admissions, discharges, staffed_capacity_if_reported, service_area",
+      "learn": [
+        [
+          "C22",
+          "Specify response components, dependencies, and service workload."
+        ],
+        [
+          "C25",
+          "Translate workload into a transparent resource and cost requirement."
+        ]
+      ],
+      "overlap": "Response workload + emergency budgeting turn rescue intake into a resource problem.",
+      "deliverable": "A wildlife rehabilitation surge and resource-gap graphic.",
+      "steps": [
+        "Choose a public agency snapshot or rehabilitation center annual report.",
+        "Plot intake volume and service locations at a suitable scale.",
+        "Add a capacity comparison only for facilities that publish compatible staffing or occupancy figures."
+      ],
+      "practice": "Facility joins, grouped bars, capacity denominators, reporting-period checks.",
+      "data": [
+        [
+          "CDFW rehabilitation reporting",
+          "https://wildlife.ca.gov/Conservation/Laboratories/Wildlife-Health/Rehab/Highlights"
+        ]
+      ],
+      "check": "Annual admissions per facility are workload, not simultaneous occupancy or proof of understaffing.",
+      "dependency": "Days 2, 3",
+      "gate": "The verified CDFW snapshot uses 2022 data. Use a newer sourced facility report if available; otherwise retain the historical year.",
+      "scope": "One published rehabilitation report. Use labeled scenarios when staffing or capacity is not public.",
+      "originalDay": 15,
+      "dependencies": [
+        2,
+        3
+      ],
+      "buildMinutes": [
+        90,
+        120
+      ],
+      "study": [
+        {
+          "course": "C22",
+          "minutes": 60,
+          "finish": true
+        },
+        {
+          "course": "C25",
+          "minutes": 60,
+          "finish": true
+        }
+      ],
+      "studyMinutes": 120,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "logistics"
+      ],
+      "topic": "Conservation"
+    },
+    {
+      "day": 6,
+      "short": "Wildfire personnel & equipment",
+      "title": "How many people, crews, engines, and helicopters were assigned?",
+      "format": "Resource-count chart + short assignment timeline",
+      "mode": "Current operations / after-action review",
+      "cadence": "Each incident report or daily situation report; show report age.",
+      "metric": "Assigned personnel, crews, engines, helicopters, and reported equipment categories; personnel-days from sufficiently complete daily snapshots.",
+      "fields": "incident_id, report_time, personnel, crews, engines, helicopters, equipment_type, assigned_count, reporting_gap",
+      "learn": [
+        [
+          "C32",
+          "Distinguish ICS functions and accountable resource categories."
+        ],
+        [
+          "C09",
+          "Use dated, consistently classified incident reports."
+        ]
+      ],
+      "overlap": "ICS resource categories + disciplined incident reporting create a comparable resource inventory.",
+      "deliverable": "A resource-commitment chart for three Oregon, Idaho, or Montana fires.",
+      "steps": [
+        "Extract two or three dated public reports for three incidents.",
+        "Separate personnel from crews and equipment; normalize categories.",
+        "Export the resource chart and retain the CSV for later aviation and cost work."
+      ],
+      "practice": "PDF/table extraction, resource schemas, time series, GitHub sources.",
+      "data": [
+        [
+          "NICC reporting",
+          "https://www.nifc.gov/nicc"
+        ],
+        [
+          "2026 IMSR definitions",
+          "https://www.nifc.gov/sites/default/files/NICC/1-Incident%20Information/IMSR/Understanding_the_IMSR_2026.1.pdf"
+        ]
+      ],
+      "check": "Personnel-days are not unique people. Assigned counts omit some locally held resources and do not establish unmet demand.",
+      "dependency": "Days 1",
+      "gate": "Do not interpolate long reporting gaps or treat omitted incidents as zero-resource incidents.",
+      "scope": "Counts and categories first; no fire-behavior explanation or statewide staffing total.",
+      "originalDay": 6,
+      "dependencies": [
+        1
+      ],
+      "buildMinutes": [
+        90,
+        120
+      ],
+      "study": [
+        {
+          "course": "C32",
+          "minutes": 120,
+          "finish": true
+        }
+      ],
+      "studyMinutes": 120,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "fire",
+        "logistics"
+      ],
+      "topic": ""
+    },
+    {
+      "day": 7,
+      "short": "Supply-runway scenarios",
+      "title": "When does a supply stock run out under delayed resupply?",
+      "format": "Spreadsheet/Python inventory chart; three scenarios",
+      "mode": "Current operations / planning",
+      "cadence": "At each inventory and consumption update; record timestamp and unit.",
+      "metric": "Usable inventory divided by a stated consumption rate; projected stock balance under dated replenishment scenarios.",
+      "fields": "site_or_region, commodity, inventory_qty, unit, inventory_time, consumption_per_day, replenishment_qty, ETA_confidence",
+      "learn": [
+        [
+          "C30",
+          "Represent bottlenecks and disrupted supply-chain flow."
+        ],
+        [
+          "C27",
+          "Relate delivery timing to the assistance requirement."
+        ]
+      ],
+      "overlap": "Supply-chain bottlenecks + delivery timing produce a stock-balance model.",
+      "deliverable": "An aid-operation fuel, water, or commodity runway graphic.",
+      "steps": [
+        "Select a published supply series or label the exercise as a scenario.",
+        "Separate usable, committed, and in-transit stock.",
+        "Compare delayed, expected, and interrupted resupply cases."
+      ],
+      "practice": "Inventory balance models, units, temporal joins, fan or scenario charts.",
+      "data": [
+        [
+          "Logistics Cluster reporting",
+          "https://logcluster.org/"
+        ],
+        [
+          "HDX",
+          "https://data.humdata.org/"
+        ]
+      ],
+      "check": "An arrival ETA is not available inventory; runway is conditional on demand and usable stock assumptions.",
+      "dependency": "Days 2",
+      "gate": "Site stock and consumption are often not public. Use a documented historical case or an explicitly synthetic exercise when either input is missing.",
+      "scope": "One commodity and one transparent stock-balance model; no app yet.",
+      "originalDay": 18,
+      "dependencies": [
+        2
+      ],
+      "buildMinutes": [
+        90,
+        120
+      ],
+      "study": [
+        {
+          "course": "C30",
+          "minutes": 120,
+          "finish": true
+        }
+      ],
+      "studyMinutes": 120,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "logistics"
+      ],
+      "topic": ""
+    },
+    {
+      "day": 8,
+      "short": "Maritime incident map",
+      "title": "Hormuz: which vessels were attacked, damaged, seized, or confirmed sunk?",
+      "format": "Incident map + cumulative outcome chart",
+      "mode": "Current operations / after-action review",
+      "cadence": "After new IMO or UKMTO releases; retain original and revised outcomes.",
+      "metric": "Distinct incidents, distinct vessels, confirmed sinkings, damage outcomes, reported fatalities; separate geographic areas and attribution status.",
+      "fields": "incident_id, IMO_number, event_date, report_date, location_precision, outcome, outcome_asof, attribution, attribution_source",
+      "learn": [
+        [
+          "C09",
+          "Maintain incident classifications and outcome revisions."
+        ],
+        [
+          "C30",
+          "Connect maritime disruption to supply-chain bottlenecks."
+        ]
+      ],
+      "overlap": "Incident evidence + supply-chain context produce an operational maritime ledger.",
+      "deliverable": "A sourced Hormuz and nearby-waters attack/loss map with distinct event and vessel counts.",
+      "steps": [
+        "Reconcile IMO and UKMTO incident references using IMO numbers when available.",
+        "Keep attacked, damaged, abandoned, seized, and sunk as distinct statuses.",
+        "Map exact, approximate, and area-only locations differently."
+      ],
+      "practice": "Entity resolution, relational tables, temporal status history, uncertain geocoding.",
+      "data": [
+        [
+          "IMO confirmed incidents",
+          "https://www.imo.org/en/mediacentre/hottopics/pages/middle-east-highlighted-incidents.aspx"
+        ],
+        [
+          "UKMTO reports",
+          "https://www.ukmto.org/"
+        ]
+      ],
+      "check": "Do not label every incident a sinking or attribute every attack to Iran without a cited attribution. Repeated attacks on one vessel are not new vessels.",
+      "dependency": "Days 1, 7",
+      "gate": "The official lists can disagree or update at different times. Preserve discrepancies and unknown coordinates instead of forcing agreement.",
+      "scope": "First point map: 10–20 reconciled incidents; link area-only incidents without inventing coordinates.",
+      "originalDay": 4,
+      "dependencies": [
+        1,
+        7
+      ],
+      "buildMinutes": [
+        120,
+        150
+      ],
+      "study": [
+        {
+          "course": "C05",
+          "minutes": 90,
+          "finish": false
+        },
+        {
+          "course": "C39",
+          "minutes": 60,
+          "finish": true
+        }
+      ],
+      "studyMinutes": 150,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "war",
+        "logistics"
+      ],
+      "topic": ""
+    },
+    {
+      "day": 9,
+      "short": "Conflict flashpoint map",
+      "title": "Where has reported conflict activity increased?",
+      "format": "Regional hex map + rolling event chart",
+      "mode": "Current operations",
+      "cadence": "At the source’s release cadence, commonly weekly; show coverage-through date separately from refresh time.",
+      "metric": "Events in the latest 28-day window versus the preceding 28 days, by event category; counts and absolute change.",
+      "fields": "event_id, event_date, publication_date_if_available, region, event_type, coordinate_precision, revision",
+      "learn": [
+        [
+          "C05",
+          "Use contextual risk assessment rather than isolated incident reports."
+        ],
+        [
+          "C10",
+          "Preserve provenance and reporting uncertainty."
+        ]
+      ],
+      "overlap": "Contextual risk assessment + provenance create a traceable regional activity comparison.",
+      "deliverable": "A conflict-flashpoint map and trend panel for one ongoing conflict.",
+      "steps": [
+        "Acquire a permitted, bounded event extract and retain original event categories.",
+        "Aggregate to regions or coarse cells and compare matched windows.",
+        "Publish the count change with source coverage and revision notes."
+      ],
+      "practice": "Rolling windows, spatial aggregation, revision tracking, indexed charts.",
+      "data": [
+        [
+          "ACLED access and terms",
+          "https://acleddata.com/faq/how-can-i-access-and-use-acled-data"
+        ],
+        [
+          "UCDP download alternative",
+          "https://ucdp.uu.se/downloads/index.html"
+        ]
+      ],
+      "check": "A rise in reported events does not directly measure troop strength or establish a new frontline.",
+      "dependency": "Days 1, 8",
+      "gate": "ACLED access and public redistribution depend on its terms. If using UCDP, use its actual coverage period and label the result historical when necessary.",
+      "scope": "One conflict and two comparable windows; aggregate to published regions before attempting hex grids.",
+      "originalDay": 3,
+      "dependencies": [
+        1,
+        8
+      ],
+      "buildMinutes": [
+        120,
+        150
+      ],
+      "study": [
+        {
+          "course": "C05",
+          "minutes": 90,
+          "finish": true
+        },
+        {
+          "course": "C02",
+          "minutes": 65,
+          "finish": false
+        }
+      ],
+      "studyMinutes": 155,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "war"
+      ],
+      "topic": ""
+    },
+    {
+      "day": 10,
+      "short": "Assessed battleline changes",
+      "title": "What changed between two public control-of-terrain assessments?",
+      "format": "Dated control-of-terrain map + change small multiples",
+      "mode": "Current operations / after-action review",
+      "cadence": "On each new published assessment; display the assessment date and observation window.",
+      "metric": "Assessed control by region; area changed between comparable snapshots, only where reusable geometry supports calculation.",
+      "fields": "source, assessment_time, geometry_version, control_category, region, source_confidence",
+      "learn": [
+        [
+          "C02",
+          "Analyze actors, context, and changing conflict dynamics."
+        ],
+        [
+          "C09",
+          "Classify incoming assessments consistently."
+        ]
+      ],
+      "overlap": "Conflict analysis + consistent incident information turn public assessments into a change map.",
+      "deliverable": "A current assessed-frontline snapshot with a 7- or 30-day comparison.",
+      "steps": [
+        "Choose one ongoing conflict and two dated public assessments.",
+        "Use permitted geometry or create a sourced regional comparison.",
+        "Show contested areas, source dates, and changes without interpolating unreported advances."
+      ],
+      "practice": "Versioned GeoJSON, overlay comparison, map legends, snapshot exports.",
+      "data": [
+        [
+          "ISW map room",
+          "https://understandingwar.org/analysis/map-room/"
+        ]
+      ],
+      "check": "Assessed control, internationally recognized borders, and claimed control are different layers.",
+      "dependency": "Days 8, 9",
+      "gate": "Verify geometry access and redistribution rights. If unavailable, publish annotated regional comparisons and link the source maps; omit unsupported area totals.",
+      "scope": "Two dated assessments and one region; a sourced annotated comparison is acceptable when geometry cannot be reused.",
+      "originalDay": 2,
+      "dependencies": [
+        8,
+        9
+      ],
+      "buildMinutes": [
+        60,
+        90
+      ],
+      "study": [
+        {
+          "course": "C02",
+          "minutes": 65,
+          "finish": true
+        },
+        {
+          "course": "C37",
+          "minutes": 120,
+          "finish": true
+        }
+      ],
+      "studyMinutes": 185,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "war"
+      ],
+      "topic": ""
+    },
+    {
+      "day": 11,
+      "short": "Western fire impact atlas",
+      "title": "Western fire season: where were the largest reported impacts?",
+      "format": "Proportional-symbol map + ranked impact bars",
+      "mode": "After-action review",
+      "cadence": "Summer 2026 study: fixed date range; provisional reports retained with timestamps.",
+      "metric": "Burned area; daily area growth; structures destroyed; latest reported containment. Keep these as separate measures.",
+      "fields": "incident_id, state, report_time, area_acres, containment_pct, structures_destroyed, perimeter_date",
+      "learn": [
+        [
+          "C37",
+          "Recognize wildfire-response terminology and the basic operating context."
+        ],
+        [
+          "C32",
+          "Connect reported impacts to incident functions and resource categories."
+        ]
+      ],
+      "overlap": "Wildfire orientation + ICS terminology create a dated geographic impact picture.",
+      "deliverable": "A five-incident Oregon–Idaho–Montana fire footprint map with separate acreage and structure-loss bars.",
+      "steps": [
+        "Join five incidents and dated agency perimeters to the Day 6 resource table.",
+        "Keep acreage, containment, and structures destroyed as separate measures.",
+        "Export a map and impact chart; defer explanations of spread until S-190 is complete."
+      ],
+      "practice": "QGIS joins, projected areas, identifiers, proportional symbols; GitHub source log.",
+      "data": [
+        [
+          "NICC situation reporting",
+          "https://www.nifc.gov/nicc"
+        ],
+        [
+          "Public fire updates",
+          "https://inciweb.wildfire.gov/"
+        ]
+      ],
+      "check": "Do not add cumulative values across successive reports or call all affected land high-severity burn.",
+      "dependency": "Days 6, 8",
+      "gate": "2026 burn-severity products may lag. Use reported perimeters and impacts; defer severity classification until a validated product exists.",
+      "scope": "Descriptive impact map only. S-190 study today prepares later interpretation.",
+      "originalDay": 1,
+      "dependencies": [
+        6,
+        8
+      ],
+      "buildMinutes": [
+        90,
+        120
+      ],
+      "study": [
+        {
+          "course": "C36",
+          "minutes": 140,
+          "finish": false
+        }
+      ],
+      "studyMinutes": 140,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "fire"
+      ],
+      "topic": ""
+    },
+    {
+      "day": 12,
+      "short": "Structure-loss comparison",
+      "title": "Which western fires recorded the greatest structure losses?",
+      "format": "Damage map + loss-versus-growth scatterplot",
+      "mode": "After-action review",
+      "cadence": "Incident updates during response; final agency totals when published.",
+      "metric": "Latest reported structures destroyed and damaged; critical-service facilities affected where explicitly reported; loss trajectory by incident.",
+      "fields": "incident_id, report_time, structures_destroyed, structures_damaged, facility_status_source, cumulative_cost_if_available",
+      "learn": [
+        [
+          "C37",
+          "Interpret basic wildfire incident terms without overstating what a perimeter means."
+        ],
+        [
+          "C05",
+          "Separate documented consequences from unmeasured risk."
+        ]
+      ],
+      "overlap": "Wildfire orientation + consequence assessment produce a consistent damage comparison.",
+      "deliverable": "A western-fire infrastructure loss map with incident comparison charts.",
+      "steps": [
+        "Reuse the selected fire campaign and reconcile damage definitions.",
+        "Separate buildings, residences, and other structures where reports distinguish them.",
+        "Compare growth and recorded damage without claiming acreage alone explains losses."
+      ],
+      "practice": "Unit reconciliation, scatterplots, dated joins; no new app or data pipeline.",
+      "data": [
+        [
+          "Public incident reports",
+          "https://inciweb.wildfire.gov/"
+        ],
+        [
+          "NICC statistics",
+          "https://www.nifc.gov/nicc/predictive-services/intelligence"
+        ]
+      ],
+      "check": "Avoid adding repeated cumulative reports; distinguish threatened, damaged, and destroyed assets.",
+      "dependency": "Days 6, 11",
+      "gate": "Use a small incident sample with consistent definitions rather than a misleading all-West total.",
+      "scope": "Reuse the five incidents and existing joins; publish one damage chart and matching map.",
+      "originalDay": 8,
+      "dependencies": [
+        6,
+        11
+      ],
+      "buildMinutes": [
+        90,
+        120
+      ],
+      "study": [
+        {
+          "course": "C36",
+          "minutes": 140,
+          "finish": false
+        }
+      ],
+      "studyMinutes": 140,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "fire"
+      ],
+      "topic": ""
+    },
+    {
+      "day": 13,
+      "short": "Habitat assessment workload",
+      "title": "How much designated habitat overlaps the recorded fire footprint?",
+      "format": "Intersection map + habitat exposure bars",
+      "mode": "After-action review / planning",
+      "cadence": "New validated fire perimeter or habitat release; seasonal review.",
+      "metric": "Area of designated habitat inside the fire footprint; fraction of each habitat unit affected; repeat-burn overlap where available.",
+      "fields": "fire_id, perimeter_date, habitat_unit_id, designation_status, overlap_area, habitat_area, CRS",
+      "learn": [
+        [
+          "C36",
+          "Interpret fuels, weather, and terrain when describing the fire environment."
+        ],
+        [
+          "C22",
+          "Translate the exposed footprint into field-assessment workload and dependencies."
+        ]
+      ],
+      "overlap": "Fire-environment knowledge + response planning define a habitat assessment workload.",
+      "deliverable": "A map ranking habitat units by mapped fire exposure for field-assessment planning.",
+      "steps": [
+        "Choose a bounded western-state habitat and fire dataset.",
+        "Intersect polygons in a suitable projected CRS and reconcile area totals.",
+        "Publish an assessment-workload map with source dates."
+      ],
+      "practice": "Intersections, area accounting, dissolves, raster/vector distinctions.",
+      "data": [
+        [
+          "USFWS critical habitat",
+          "https://ecos.fws.gov/ecp/report/table/critical-habitat.html"
+        ],
+        [
+          "Fire information",
+          "https://inciweb.wildfire.gov/"
+        ]
+      ],
+      "check": "Exposure is not confirmed species mortality or habitat destruction. Designated habitat is not a complete species distribution.",
+      "dependency": "Days 5, 11",
+      "gate": "If 2026 validated boundaries are unavailable, choose a named historical fire and state the year prominently.",
+      "scope": "One fire and one designated habitat layer; exposure is not mortality or validated burn severity.",
+      "originalDay": 5,
+      "dependencies": [
+        5,
+        11
+      ],
+      "buildMinutes": [
+        90,
+        120
+      ],
+      "study": [
+        {
+          "course": "C36",
+          "minutes": 140,
+          "finish": true
+        }
+      ],
+      "studyMinutes": 140,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "fire"
+      ],
+      "topic": "Conservation"
+    },
+    {
+      "day": 14,
+      "short": "Resource-report freshness",
+      "title": "Which incident resource reports are too stale to support a current status board?",
+      "format": "Incident report-age map + missing-field matrix",
+      "mode": "Current operations",
+      "cadence": "Refresh only after a new public report; calculate age relative to a displayed cutoff.",
+      "metric": "Hours since latest reported resource observation; missing personnel/aircraft fields; changed resource counts.",
+      "fields": "incident_id, observation_time, publication_time, cutoff_time, report_age_hours, personnel, aircraft_count, missing_field",
+      "learn": [
+        [
+          "C10",
+          "Retain the observation and publication times of reports."
+        ],
+        [
+          "C09",
+          "Manage incident information without replacing missing values with zero."
+        ]
+      ],
+      "overlap": "Reporting timestamps + information management reveal where the operating picture is incomplete.",
+      "deliverable": "A report-freshness map that exposes missing or outdated staffing and aviation information.",
+      "steps": [
+        "Reuse the Day 6 incident table and retain both observation and publication times.",
+        "Compute report age against a fixed displayed cutoff and flag missing fields.",
+        "Map report age and missingness with an explicit threshold assumption."
+      ],
+      "practice": "Datetime arithmetic, completeness checks, status maps.",
+      "data": [
+        [
+          "NICC reporting",
+          "https://www.nifc.gov/nicc"
+        ],
+        [
+          "2026 IMSR definitions",
+          "https://www.nifc.gov/sites/default/files/NICC/1-Incident%20Information/IMSR/Understanding_the_IMSR_2026.1.pdf"
+        ]
+      ],
+      "check": "A stale report is not proof of resource shortage; a missing count is not zero.",
+      "dependency": "Days 6, 11",
+      "gate": "Use a fixed historical cutoff if a current comparable report series is unavailable.",
+      "scope": "Reuse existing incidents. This is a data-quality operational product, not a new collection project.",
+      "originalDay": 6,
+      "dependencies": [
+        6,
+        11
+      ],
+      "buildMinutes": [
+        90,
+        120
+      ],
+      "study": [
+        {
+          "course": "C38",
+          "minutes": 120,
+          "finish": false
+        },
+        {
+          "course": "C40",
+          "minutes": 60,
+          "finish": true
+        }
+      ],
+      "studyMinutes": 180,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "fire",
+        "logistics"
+      ],
+      "topic": ""
+    },
+    {
+      "day": 15,
+      "short": "Fire resource/outcome review",
+      "title": "What can the early incident records support in an after-action review?",
+      "format": "Aligned resource/growth timelines + lag comparison",
+      "mode": "After-action review",
+      "cadence": "Fixed campaign window, updated when incident reports are corrected.",
+      "metric": "Interval area growth, containment change, personnel/aircraft assignments, and weather context; descriptive lag comparisons only.",
+      "fields": "incident_id, interval_start, interval_end, area_growth, containment_change, resource_counts, weather_source, report_age",
+      "learn": [
+        [
+          "C36",
+          "Recognize fire-environment drivers and confounding factors."
+        ],
+        [
+          "C38",
+          "Examine situational awareness, communication, and decision context."
+        ]
+      ],
+      "overlap": "Fire behavior + human factors support a descriptive incident review without invented causal rankings.",
+      "deliverable": "A post-operation review comparing three fire incidents and their resource trajectories.",
+      "steps": [
+        "Reuse two or three complete incident series from Days 6, 11, and 12.",
+        "Align reporting intervals and annotate documented weather or communication changes.",
+        "Publish a short resource/impact timeline and list questions that the available records cannot resolve."
+      ],
+      "practice": "Lagged alignment, confounding checks, small multiples, after-action annotation.",
+      "data": [
+        [
+          "Incident reporting",
+          "https://inciweb.wildfire.gov/"
+        ],
+        [
+          "NICC",
+          "https://www.nifc.gov/nicc"
+        ]
+      ],
+      "check": "Resources often rise because fires worsen. Do not treat a correlation as aircraft or crew effectiveness.",
+      "dependency": "Days 6, 11, 12, 14",
+      "gate": "If weather or strategy records are missing, label the review descriptive and avoid effectiveness rankings.",
+      "scope": "A first review from existing data; extend it with aviation and spending results in the capstone.",
+      "originalDay": 26,
+      "dependencies": [
+        6,
+        11,
+        12,
+        14
+      ],
+      "buildMinutes": [
+        90,
+        120
+      ],
+      "study": [
+        {
+          "course": "C38",
+          "minutes": 120,
+          "finish": true
+        },
+        {
+          "course": "C41",
+          "minutes": 60,
+          "finish": true
+        }
+      ],
+      "studyMinutes": 180,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "fire"
+      ],
+      "topic": ""
+    },
+    {
+      "day": 16,
+      "short": "Water-bomber allocation",
+      "title": "Where were suppression aircraft assigned, and what activity is actually documented?",
+      "format": "Incident-day aircraft allocation map + deployment timeline",
+      "mode": "Current operations / after-action review",
+      "cadence": "Published assignment updates; summer 2026 reconstruction is a fixed historical study.",
+      "metric": "Documented aircraft assignments by incident and date; published missions, gallons, or drop footprints as separate measures when available.",
+      "fields": "incident_id, report_time, aircraft_category, assigned_count, base_or_incident_geometry, mission_type, drop_geometry_if_published, source",
+      "learn": [
+        [
+          "C36",
+          "Interpret fire conditions relevant to suppression resources."
+        ],
+        [
+          "C32",
+          "Distinguish resource assignments, roles, and reporting categories."
+        ]
+      ],
+      "overlap": "Fire conditions + ICS resource categories clarify what an aircraft assignment map actually shows.",
+      "deliverable": "A western-fire aircraft allocation map; add actual drop footprints only where publicly documented.",
+      "steps": [
+        "Select three to five fires with dated aviation reporting.",
+        "Separate airtankers, scoopers, helicopters, supervision aircraft, water, and retardant where sources permit.",
+        "Map incident assignments and any released drop footprints using different symbols."
+      ],
+      "practice": "Temporal maps, resource typing, spatial precision, assignment versus activity records.",
+      "data": [
+        [
+          "Incident aviation updates",
+          "https://inciweb.wildfire.gov/"
+        ],
+        [
+          "NICC logistics definitions",
+          "https://www.nifc.gov/nicc/logistics"
+        ]
+      ],
+      "check": "Assigned aircraft, sorties, tracks, drops, and gallons are not interchangeable. A flight track is not proof of a drop.",
+      "dependency": "Days 6, 11, 14",
+      "gate": "A complete public 2026 drop-target dataset is not established. If no released footprints exist, publish the assignment map and mark drop locations unavailable.",
+      "scope": "Three to five incidents. Show drop footprints only if released; aircraft assignment is not a drop location.",
+      "originalDay": 11,
+      "dependencies": [
+        6,
+        11,
+        14
+      ],
+      "buildMinutes": [
+        90,
+        120
+      ],
+      "study": [
+        {
+          "course": "C35",
+          "minutes": 120,
+          "finish": false
+        },
+        {
+          "course": "C16",
+          "minutes": 60,
+          "finish": false
+        }
+      ],
+      "studyMinutes": 180,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "fire",
+        "logistics"
+      ],
+      "topic": ""
+    },
+    {
+      "day": 17,
+      "short": "Suppression spending rate",
+      "title": "How quickly did reported suppression expenditure increase?",
+      "format": "Cost burn-rate chart + resource timeline",
+      "mode": "Current operations / after-action review",
+      "cadence": "Every compatible incident cost report; final reconciliation after close-out.",
+      "metric": "Change in cumulative reported suppression cost divided by elapsed days; cumulative cost; concurrent reported resource counts.",
+      "fields": "incident_id, report_time, cumulative_cost, cost_revision, personnel, crews, engines, currency",
+      "learn": [
+        [
+          "C25",
+          "Reconcile emergency budgets, spending, and financial revisions."
+        ],
+        [
+          "C35",
+          "Connect field logistics responsibilities with accountable resource costs."
+        ]
+      ],
+      "overlap": "Emergency budgeting + logistics accountability create a dated cost/resource review.",
+      "deliverable": "A suppression-cost burn-rate graphic for selected summer 2026 fires.",
+      "steps": [
+        "Pair dated cumulative cost reports and flag revisions.",
+        "Compute interval-average spending without treating a negative revision as a refund.",
+        "Align costs with resource assignments and changes in incident scale."
+      ],
+      "practice": "Differencing cumulative series, interval measures, aligned time panels.",
+      "data": [
+        [
+          "Incident reports",
+          "https://inciweb.wildfire.gov/"
+        ],
+        [
+          "NICC",
+          "https://www.nifc.gov/nicc"
+        ]
+      ],
+      "check": "Dollars per acre are not a causal measure of efficiency; structure protection and fire conditions differ.",
+      "dependency": "Days 3, 6, 12, 16",
+      "gate": "If costs are inconsistently reported, compare a small, documented set rather than fabricating daily values.",
+      "scope": "Reuse two or three incidents; show interval-average spending rather than invented daily costs.",
+      "originalDay": 16,
+      "dependencies": [
+        3,
+        6,
+        12,
+        16
+      ],
+      "buildMinutes": [
+        90,
+        120
+      ],
+      "study": [
+        {
+          "course": "C35",
+          "minutes": 120,
+          "finish": true
+        },
+        {
+          "course": "C16",
+          "minutes": 60,
+          "finish": true
+        }
+      ],
+      "studyMinutes": 180,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "fire",
+        "logistics"
+      ],
+      "topic": ""
+    },
+    {
+      "day": 18,
+      "short": "Unfilled resource orders",
+      "title": "Which resource types had the largest unfilled ordering demand?",
+      "format": "Request-to-fill funnel + shortage heatmap",
+      "mode": "Planning / after-action review",
+      "cadence": "Latest published ordering summary; do not label a prior-season report as current.",
+      "metric": "Requests processed, filled, canceled, and unable-to-fill by resource type; UTF share with the report’s stated denominator.",
+      "fields": "season, geography, resource_type, requests_processed, filled, canceled, UTF, reporting_scope",
+      "learn": [
+        [
+          "C30",
+          "Identify resource bottlenecks and the effects on flow."
+        ],
+        [
+          "C35",
+          "Track resource-ordering functions, categories, and accountability."
+        ]
+      ],
+      "overlap": "Supply bottlenecks + field logistics turn ordering outcomes into a measurable shortfall.",
+      "deliverable": "A resource-shortfall chart for aircraft, crews, and engines using the latest complete public season.",
+      "steps": [
+        "Extract ordering outcomes from a NICC annual report.",
+        "Document whether totals cover national coordination or all dispatch activity.",
+        "Compare resource categories using both counts and correctly defined fill shares."
+      ],
+      "practice": "PDF extraction, denominator validation, funnel and heatmap design.",
+      "data": [
+        [
+          "NICC annual and situation reports",
+          "https://www.nifc.gov/nicc/predictive-services/intelligence"
+        ]
+      ],
+      "check": "NICC-processed orders do not represent all local or within-region orders. Do not assume every unfilled request caused additional damage.",
+      "dependency": "Days 6, 16",
+      "gate": "Use 2026 only when its required figures are publicly released; otherwise make a clearly labeled 2025 planning baseline.",
+      "scope": "One complete released season, with year and dispatch scope explicit; no extrapolation to the current day.",
+      "originalDay": 12,
+      "dependencies": [
+        6,
+        16
+      ],
+      "buildMinutes": [
+        90,
+        120
+      ],
+      "study": [
+        {
+          "course": "C31",
+          "minutes": 120,
+          "finish": false
+        }
+      ],
+      "studyMinutes": 120,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "fire",
+        "logistics"
+      ],
+      "topic": ""
+    },
+    {
+      "day": 19,
+      "short": "Competing wildfire demand",
+      "title": "Where did simultaneous fires place the greatest pressure on resources?",
+      "format": "Geographic-area resource heatmap + incident-demand timeline",
+      "mode": "Current operations / planning",
+      "cadence": "Daily incident reporting; fixed summer 2026 reconstruction for the portfolio.",
+      "metric": "Concurrent reported incidents, assigned personnel/engines/crews/helicopters, and documented unfilled orders where published.",
+      "fields": "date, geographic_area, active_reporting_incidents, resource_type, assigned_count, request_count_if_known, fill_status",
+      "learn": [
+        [
+          "C32",
+          "Distinguish incident resources and coordination responsibilities."
+        ],
+        [
+          "C05",
+          "Interpret operational pressure using context and contingency thinking."
+        ]
+      ],
+      "overlap": "ICS resource accounting + contextual risk analysis compare concurrent demands.",
+      "deliverable": "A western-fire campaign resource-pressure board.",
+      "steps": [
+        "Aggregate matched daily incident snapshots to geographic areas.",
+        "Chart simultaneous incidents and resource assignments in separate aligned panels.",
+        "Add measured unfilled requests only where a compatible source exists."
+      ],
+      "practice": "Grouped time series, resource matrices, reporting freshness and coverage.",
+      "data": [
+        [
+          "NICC reporting",
+          "https://www.nifc.gov/nicc"
+        ],
+        [
+          "Annual ordering summaries",
+          "https://www.nifc.gov/nicc/predictive-services/intelligence"
+        ]
+      ],
+      "check": "High assignments alone do not establish fleet utilization or shortage without available-capacity and demand denominators.",
+      "dependency": "Days 6, 16, 18",
+      "gate": "Do not merge 2025 unfilled-order totals into 2026 daily reporting; use the older season only as a separate baseline.",
+      "scope": "Reuse incident-day records. Keep annual unfilled orders separate from current daily assignments.",
+      "originalDay": 21,
+      "dependencies": [
+        6,
+        16,
+        18
+      ],
+      "buildMinutes": [
+        90,
+        120
+      ],
+      "study": [
+        {
+          "course": "C31",
+          "minutes": 120,
+          "finish": false
+        }
+      ],
+      "studyMinutes": 120,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "fire",
+        "logistics"
+      ],
+      "topic": ""
+    },
+    {
+      "day": 20,
+      "short": "Aircraft-hour planning model",
+      "title": "How do two aircraft-hour allocation policies change unmet demand?",
+      "format": "Spreadsheet/Python allocation matrix + comparison map",
+      "mode": "Planning / allocation",
+      "cadence": "On each scenario input change; any real historical inputs retain their original dates.",
+      "metric": "Requested versus allocated aircraft-hours; unmet compatible request-hours; transfer-time assumptions and available-hour constraints.",
+      "fields": "incident_request_hours, aircraft_category, available_hours, compatibility, mobilization_time, scenario_priority, uncertainty",
+      "learn": [
+        [
+          "C31",
+          "Compare response capabilities with resource requirements across incidents."
+        ],
+        [
+          "C35",
+          "Represent accountable resource assignments and logistics constraints."
+        ]
+      ],
+      "overlap": "Emergency-management capabilities + logistics constraints define an explicit allocation exercise.",
+      "deliverable": "A historical wildfire allocation exercise comparing two simple resource-assignment policies.",
+      "steps": [
+        "Define three to five incidents and a small hypothetical aircraft-hour pool.",
+        "Apply compatibility, available hours, and mobilization assumptions; compare unmet request-hours.",
+        "Map incident-level scenario results and state which real aviation constraints are outside the model."
+      ],
+      "practice": "Constraint modeling, transparent objectives, unit tests for resource conservation, comparison maps.",
+      "data": [
+        [
+          "Historical aviation context",
+          "https://www.nifc.gov/nicc/logistics"
+        ],
+        [
+          "Incident reporting",
+          "https://inciweb.wildfire.gov/"
+        ]
+      ],
+      "check": "This is an aircraft-hour planning exercise, not a prescription for safe flight paths, drop targets, or tactical fire suppression.",
+      "dependency": "Days 16, 18, 19",
+      "gate": "Actual request-hours and aircraft availability may not be public. Label the pool and demand synthetic unless independently documented.",
+      "scope": "Three incidents and a small labeled synthetic aircraft-hour pool; compare two policies, no live operational recommendation.",
+      "originalDay": 28,
+      "dependencies": [
+        16,
+        18,
+        19
+      ],
+      "buildMinutes": [
+        120,
+        150
+      ],
+      "study": [
+        {
+          "course": "C31",
+          "minutes": 120,
+          "finish": true
+        }
+      ],
+      "studyMinutes": 120,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "fire",
+        "logistics"
+      ],
+      "topic": ""
+    },
+    {
+      "day": 21,
+      "short": "Shipping reroute economics",
+      "title": "How much time and cost could a civilian shipping reroute add?",
+      "format": "Scenario waterfall + sensitivity chart",
+      "mode": "Planning / allocation",
+      "cadence": "Refresh assumptions when source prices or route scenarios change; this is a model, not observed cost.",
+      "metric": "Additional voyage days; modeled fuel consumption and cost; sensitivity to speed, consumption, and fuel price.",
+      "fields": "route_distance_nm, speed_knots, fuel_tonnes_per_day, fuel_price, fixed_daily_cost, assumption_source",
+      "learn": [
+        [
+          "C30",
+          "Connect transport bottlenecks with disrupted flow."
+        ],
+        [
+          "C21",
+          "Make financial and operational trade-offs explicit."
+        ]
+      ],
+      "overlap": "Supply-chain flow + risk trade-offs produce a transparent rerouting scenario.",
+      "deliverable": "A rerouting cost model with low, central, and high assumptions.",
+      "steps": [
+        "Define two historical or illustrative civilian shipping-route scenarios.",
+        "Calculate time and cost with explicit units and compatible speed assumptions.",
+        "Plot sensitivities and identify unmodeled insurance, port, and disruption costs."
+      ],
+      "practice": "Unit conversion, scenario modeling, waterfall charts, uncertainty ranges.",
+      "data": [
+        [
+          "PortWatch context",
+          "https://portwatch.imf.org/pages/data-and-methodology"
+        ]
+      ],
+      "check": "Do not label modeled expenses as realized losses or use an assumed route as an observed vessel track.",
+      "dependency": "Days 7, 8",
+      "gate": "Where prices or vessel characteristics are unavailable, expose input assumptions rather than using hidden estimates.",
+      "scope": "Two routes and three cost scenarios; use published context and clearly exposed assumptions.",
+      "originalDay": 17,
+      "dependencies": [
+        7,
+        8
+      ],
+      "buildMinutes": [
+        90,
+        120
+      ],
+      "study": [
+        {
+          "course": "C34",
+          "minutes": 120,
+          "finish": false
+        }
+      ],
+      "studyMinutes": 120,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "war",
+        "logistics"
+      ],
+      "topic": ""
+    },
+    {
+      "day": 22,
+      "short": "Incident/loss ledger app",
+      "title": "Can an incident ledger preserve evidence while supporting search and a map?",
+      "format": "Small React/TypeScript app · GitHub + Render · Postgres/Neon when needed",
+      "mode": "Current operations / after-action review",
+      "cadence": "A controlled refresh at the slowest underlying source cadence; corrections versioned.",
+      "metric": "A selected incident’s latest known status, report age, outcome history, and evidence links; totals remain specific to each domain.",
+      "fields": "incident_id, domain, asset_id, event_time, published_time, ingested_time, status, evidence_source, geometry_precision",
+      "learn": [
+        [
+          "C09",
+          "Preserve classification, evidence, and outcome history."
+        ],
+        [
+          "C34",
+          "Use information systems and logistics technology for decision support."
+        ]
+      ],
+      "overlap": "Incident information management + logistics systems thinking define the app requirements.",
+      "deliverable": "A narrow incident-ledger app with map, timeline, filters, and record-level sources.",
+      "steps": [
+        "Reuse the Day 8 maritime ledger and build a small read-only map/table first.",
+        "Use separate event and outcome-history tables; add a minimal server API and database only if required.",
+        "Deploy on Render and retain a CSV snapshot, source links, and data-as-of labels."
+      ],
+      "practice": "Relational schemas, TypeScript, GeoJSON, server-side secrets when needed, GitHub deployment.",
+      "data": [
+        [
+          "Your Day 8 IMO/UKMTO ledger",
+          "https://www.imo.org/en/mediacentre/hottopics/pages/middle-east-highlighted-incidents.aspx"
+        ],
+        [
+          "Render service types",
+          "https://render.com/docs/service-types"
+        ]
+      ],
+      "check": "Do not combine ships, buildings, or people into a single meaningless loss score.",
+      "dependency": "Days 1, 8, 14",
+      "gate": "Public hosting requires suitable source reuse rights. Publish a static sourced summary if raw-record redistribution is restricted.",
+      "scope": "One ledger, one map, one filter. A static JSON-backed first release is a valid app MVP; no login or automatic ingestion.",
+      "originalDay": 10,
+      "dependencies": [
+        1,
+        8,
+        14
+      ],
+      "buildMinutes": [
+        180,
+        240
+      ],
+      "study": [
+        {
+          "course": "C34",
+          "minutes": 120,
+          "finish": true
+        }
+      ],
+      "studyMinutes": 120,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "war",
+        "logistics"
+      ],
+      "topic": ""
+    },
+    {
+      "day": 23,
+      "short": "Aid bottleneck flow graphic",
+      "title": "At which delivery stage is aid accumulating or being delayed?",
+      "format": "Stage-by-stage throughput bars + broad access-status map",
+      "mode": "Current operations / planning",
+      "cadence": "Each logistics-cluster or response situation report; show the covered delivery period.",
+      "metric": "Delivered tonnes or shipments per period; required throughput only where explicitly published; separately documented delays and access interruptions.",
+      "fields": "period, location_aggregate, commodity, quantity, unit, delivered_or_planned, requirement_source, delay_category",
+      "learn": [
+        [
+          "C30",
+          "Identify the stage limiting supply-chain flow."
+        ],
+        [
+          "C27",
+          "Keep assistance quantities, timing, and destination requirements distinct."
+        ]
+      ],
+      "overlap": "Bottleneck analysis + delivery timing reveal a specific throughput constraint.",
+      "deliverable": "An upgraded aid-throughput graphic separating ordered, dispatched, received, and distributed quantities.",
+      "steps": [
+        "Choose one operation with a repeatable published logistics series.",
+        "Normalize units and keep planned, dispatched, received, and distributed quantities separate.",
+        "Show measured shortfalls only against a stated requirement."
+      ],
+      "practice": "Unit normalization, time-series flow measures, target-versus-actual charts.",
+      "data": [
+        [
+          "Logistics Cluster operations and updates",
+          "https://logcluster.org/"
+        ],
+        [
+          "HDX",
+          "https://data.humdata.org/"
+        ]
+      ],
+      "check": "Truck counts are not tonnes and do not measure final household delivery. Do not expose convoy schedules or personnel routes.",
+      "dependency": "Days 2, 7",
+      "gate": "If no requirement is published, show throughput and interruptions; omit a fabricated deficit percentage.",
+      "scope": "Upgrade Day 2 using matched stage counts. Use bars when a Sankey would imply unobserved flows.",
+      "originalDay": 13,
+      "dependencies": [
+        2,
+        7
+      ],
+      "buildMinutes": [
+        90,
+        120
+      ],
+      "study": [
+        {
+          "course": "C03",
+          "minutes": 120,
+          "finish": false
+        }
+      ],
+      "studyMinutes": 120,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "war",
+        "logistics"
+      ],
+      "topic": ""
+    },
+    {
+      "day": 24,
+      "short": "Medical capacity & access",
+      "title": "How much functioning medical capacity is available under reported access constraints?",
+      "format": "Regional service-status map + stacked capacity bars",
+      "mode": "Current operations / planning",
+      "cadence": "Each WHO or health-cluster reporting release; coverage-through date always visible.",
+      "metric": "Operational, partially operational, non-operational, and unknown service units; staffed beds only when a compatible source reports them.",
+      "fields": "region, facility_or_unit_id, assessment_date, functionality, service_type, staffed_beds_if_reported, unknown_status",
+      "learn": [
+        [
+          "C03",
+          "Identify access constraints, coordination barriers, and operational adaptations."
+        ],
+        [
+          "C12",
+          "Distinguish healthcare functionality from physical facility presence."
+        ]
+      ],
+      "overlap": "Humanitarian access + healthcare constraints explain operational service availability.",
+      "deliverable": "A conflict-health capacity snapshot with explicit missing and outdated assessments.",
+      "steps": [
+        "Select one current HeRAMS or health-cluster report.",
+        "Extract consistent regional functionality and service availability categories.",
+        "Show the assessment date, denominator, and unknown share."
+      ],
+      "practice": "Category denominators, freshness labels, spatial aggregation, capacity charts.",
+      "data": [
+        [
+          "WHO HeRAMS reports",
+          "https://www.who.int/initiatives/herams"
+        ],
+        [
+          "Public response reporting",
+          "https://data.humdata.org/"
+        ]
+      ],
+      "check": "Facility count, staffed beds, operating rooms, and surgical throughput are different capacities.",
+      "dependency": "Days 4, 23",
+      "gate": "If only regional aggregates are public, build the regional product; do not invent facility coordinates or bed counts.",
+      "scope": "One region and one reporting period; use regional aggregates if facility detail is unavailable.",
+      "originalDay": 9,
+      "dependencies": [
+        4,
+        23
+      ],
+      "buildMinutes": [
+        90,
+        120
+      ],
+      "study": [
+        {
+          "course": "C03",
+          "minutes": 120,
+          "finish": true
+        }
+      ],
+      "studyMinutes": 120,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "war",
+        "logistics"
+      ],
+      "topic": "Trauma & healthcare"
+    },
+    {
+      "day": 25,
+      "short": "Emergency-power resource gap",
+      "title": "Which critical medical services have documented power-support gaps?",
+      "format": "Service/power status matrix + regional map",
+      "mode": "After-action review",
+      "cadence": "Incident updates during response; final agency totals when published.",
+      "metric": "Facilities reporting power interruption; documented generator availability, fuel constraints, and functional service status.",
+      "fields": "region, facility_or_group, assessment_date, power_status, generator_status, fuel_status, service_functionality, source",
+      "learn": [
+        [
+          "C28",
+          "Identify critical facilities and generator installation, sustainment, and demobilization needs."
+        ],
+        [
+          "C12",
+          "Relate a support-system interruption to healthcare access and service functionality."
+        ]
+      ],
+      "overlap": "Emergency-power lifecycle + healthcare functionality reveal a concrete service-support shortfall.",
+      "deliverable": "A sourced medical-power support gap matrix; aggregate geographically where necessary.",
+      "steps": [
+        "Use public WHO/cluster reporting to find explicit power and generator constraints.",
+        "Keep confirmed, unknown, and not-assessed statuses separate.",
+        "Map regional counts and list documented fuel or support requirements without electrical design advice."
+      ],
+      "practice": "Status matrices, unit checks, regional joins, source freshness.",
+      "data": [
+        [
+          "WHO HeRAMS",
+          "https://www.who.int/initiatives/herams"
+        ],
+        [
+          "Logistics Cluster reporting",
+          "https://logcluster.org/"
+        ]
+      ],
+      "check": "A generator count does not establish electrical capacity or safe connectivity; do not infer equipment sizing.",
+      "dependency": "Days 7, 24",
+      "gate": "When public power information is absent, use a labeled synthetic facility-support inventory rather than invent a real shortage.",
+      "scope": "A small support inventory; use aggregate published statuses, not engineering recommendations.",
+      "originalDay": 8,
+      "dependencies": [
+        7,
+        24
+      ],
+      "buildMinutes": [
+        90,
+        120
+      ],
+      "study": [
+        {
+          "course": "C28",
+          "minutes": 120,
+          "finish": true
+        }
+      ],
+      "studyMinutes": 120,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "war",
+        "logistics"
+      ],
+      "topic": "Trauma & healthcare"
+    },
+    {
+      "day": 26,
+      "short": "Trauma-care backlog model",
+      "title": "What treatment throughput would stop a trauma-referral backlog from growing?",
+      "format": "Queue trajectory + capacity scenarios",
+      "mode": "Current operations / planning",
+      "cadence": "Each service-reporting period; daily only if real daily records exist.",
+      "metric": "Referrals received, completed, pending, and removed; staffing or service slots where reported; scenario days to clear the queue.",
+      "fields": "period, referral_type, opening_backlog, new_referrals, completions, removals, service_slots, workforce_source",
+      "learn": [
+        [
+          "C12",
+          "Identify access and security constraints around healthcare."
+        ],
+        [
+          "C22",
+          "Represent staffing, referral, transport, and service dependencies."
+        ]
+      ],
+      "overlap": "Healthcare access + response dependencies define a non-clinical treatment queue model.",
+      "deliverable": "A conflict-trauma referral backlog chart with alternative capacity scenarios.",
+      "steps": [
+        "Use aggregate published service data or clearly labeled synthetic records.",
+        "Reconcile opening queue + arrivals − completions − removals = closing queue.",
+        "Compare service-capacity scenarios without claiming a treatment outcome forecast."
+      ],
+      "practice": "Queue accounting, scenario modeling, uncertainty ranges, accessible charts.",
+      "data": [
+        [
+          "WHO public health and service reporting",
+          "https://www.who.int/initiatives/herams"
+        ],
+        [
+          "Public humanitarian reporting",
+          "https://data.humdata.org/"
+        ]
+      ],
+      "check": "National clinician counts do not establish local available treatment slots. Queue clearance is not clinical recovery.",
+      "dependency": "Days 4, 7, 24, 25",
+      "gate": "If real referral queues are not public, use an explicitly synthetic staffing exercise; never fabricate a real clinic’s backlog.",
+      "scope": "One referral queue and three service-capacity scenarios; this is operational analysis, not clinical or trauma-treatment certification.",
+      "originalDay": 23,
+      "dependencies": [
+        4,
+        7,
+        24,
+        25
+      ],
+      "buildMinutes": [
+        120,
+        150
+      ],
+      "study": [
+        {
+          "course": "C29",
+          "minutes": 100,
+          "finish": false
+        }
+      ],
+      "studyMinutes": 100,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "war",
+        "logistics"
+      ],
+      "topic": "Trauma & healthcare"
+    },
+    {
+      "day": 27,
+      "short": "Conservation coverage gap",
+      "title": "Where are conservation field-monitoring effort and planned coverage furthest apart?",
+      "format": "Deployment-effort map + coverage matrix",
+      "mode": "Planning / after-action review",
+      "cadence": "Each released monitoring dataset; historical deployment dates remain explicit.",
+      "metric": "Recorded deployment-days by cell; station density; gaps in documented sampling effort, separate from species detections.",
+      "fields": "project_id, deployment_id, start_date, end_date, geometry_precision, sampling_method, detection_count, telemetry_if_available",
+      "learn": [
+        [
+          "C05",
+          "Assess resource needs, context, and contingency gaps."
+        ],
+        [
+          "C22",
+          "Define workload and dependencies needed to cover it."
+        ]
+      ],
+      "overlap": "Contextual resource assessment + response workload support a field-survey allocation scenario.",
+      "deliverable": "A camera-trap monitoring-effort map and proposed survey allocation scenario.",
+      "steps": [
+        "Choose one public Wildlife Insights project and review its metadata.",
+        "Calculate deployment interval-days and aggregate at a privacy-appropriate scale.",
+        "Compare recorded coverage with a clearly stated target-grid scenario."
+      ],
+      "practice": "Interval arithmetic, spatial grids, sampling effort, field-planning scenarios.",
+      "data": [
+        [
+          "Wildlife Insights public downloads",
+          "https://wildlifeinsights.org/get-started/download/public-downloads"
+        ]
+      ],
+      "check": "Deployment duration is not verified camera uptime; few records are not proof of few animals.",
+      "dependency": "Days 5, 13",
+      "gate": "An account and dataset terms apply. Without accessible deployment metadata, analyze a published effort table rather than infer effort from sightings.",
+      "scope": "One camera-trap deployment table and one target grid; use a published effort table if access is unavailable.",
+      "originalDay": 24,
+      "dependencies": [
+        5,
+        13
+      ],
+      "buildMinutes": [
+        90,
+        120
+      ],
+      "study": [
+        {
+          "course": "C29",
+          "minutes": 100,
+          "finish": false
+        }
+      ],
+      "studyMinutes": 100,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "other"
+      ],
+      "topic": "Conservation"
+    },
+    {
+      "day": 28,
+      "short": "Conflict disruption & service recovery",
+      "title": "Which essential services can be restored, in what sequence, and with which dependencies?",
+      "format": "Dated service-status map + restoration timeline + dependency matrix",
+      "mode": "Current operations / after-action review",
+      "cadence": "Each new public assessment; separate observation dates, publication dates, and scenario assumptions.",
+      "metric": "Operational/partially operational/non-operational service units; restoration intervals; documented unfulfilled dependencies; scenario recovery order.",
+      "fields": "region, service_unit, function, assessment_date, functionality, restoration_interval, dependency, owner_if_public, evidence_status",
+      "learn": [
+        [
+          "C29",
+          "Define essential functions, reconstitution roles, phases, and return-to-service requirements."
+        ],
+        [
+          "C16",
+          "Identify public/private providers and operational dependencies in fragile settings."
+        ]
+      ],
+      "overlap": "Reconstitution planning + provider dependencies turn documented disruption into a recovery sequence.",
+      "deliverable": "A regional service-restoration review showing which functions are operating, constrained, or awaiting a dependency.",
+      "steps": [
+        "Reuse public conflict assessments and the Day 24–25 service/power records for one bounded region.",
+        "Compare two dated functionality assessments and record actual reopening intervals; assign dependency owners only where documented.",
+        "Publish a restoration timeline and a clearly labeled planning matrix for unresolved staffing, power, transport, or supplier needs."
+      ],
+      "practice": "Event-history tables, interval censoring, service-status maps, dependency matrices, scenario labeling.",
+      "data": [
+        [
+          "WHO HeRAMS",
+          "https://www.who.int/initiatives/herams"
+        ],
+        [
+          "Public response reporting",
+          "https://data.humdata.org/"
+        ],
+        [
+          "Published control assessments",
+          "https://understandingwar.org/analysis/map-room/"
+        ]
+      ],
+      "check": "Organizational reconstitution is not proof of regional recovery. A planning sequence is not an observed restoration date or a prediction.",
+      "dependency": "Days 10, 21, 24, 25, 26",
+      "gate": "Use regional aggregates and interval dates if facility details are unavailable; missing dependency information remains unknown.",
+      "scope": "One region, two assessment dates, a small service sample. Territorial control remains the Day 10 context; night-light/unrest analysis is an optional extension.",
+      "originalDay": 29,
+      "dependencies": [
+        10,
+        21,
+        24,
+        25,
+        26
+      ],
+      "buildMinutes": [
+        120,
+        180
+      ],
+      "study": [
+        {
+          "course": "C29",
+          "minutes": 100,
+          "finish": true
+        }
+      ],
+      "studyMinutes": 100,
+      "prerequisite": "Before IS-545.A on Day 26: finish Introduction to Continuity and understand COOP plus FCD 1/2 concepts from Days 14–15. The reading budget is a starting allowance, not proof of knowledge.",
+      "categories": [
+        "war",
+        "logistics"
+      ],
+      "topic": "Trauma & healthcare"
+    },
+    {
+      "day": 29,
+      "short": "Supply stress-test app",
+      "title": "How do demand, delay, and transport capacity change supply runway?",
+      "format": "Small interactive scenario app · GitHub + Render",
+      "mode": "Planning / allocation",
+      "cadence": "Recalculate when the user changes stated assumptions; observed context refreshed at its own cadence.",
+      "metric": "Unmet demand, stockout date, delivered quantity, queue length, and buffer remaining under a defined disruption.",
+      "fields": "starting_inventory, demand_per_period, transport_capacity, delay, storage_limit, replenishment, uncertainty_range",
+      "learn": [
+        [
+          "C30",
+          "Represent bottlenecks and resilience under disruption."
+        ],
+        [
+          "C34",
+          "Use systems thinking to expose dependencies and ripple effects."
+        ]
+      ],
+      "overlap": "Supply-chain resilience + systems thinking turn an audited balance model into an interactive tool.",
+      "deliverable": "A civilian aid-supply or port-disruption stress-test app.",
+      "steps": [
+        "Reuse the Day 7 inventory balance and Day 22 frontend components.",
+        "Add only demand, resupply delay, and transport-capacity controls.",
+        "Validate stock conservation and publish assumptions, units, and scenario exports."
+      ],
+      "practice": "Deterministic simulation, input validation, linked charts, deployment.",
+      "data": [
+        [
+          "Your Day 7/23 sourced baseline",
+          "https://logcluster.org/"
+        ]
+      ],
+      "check": "Scenario results are not operational forecasts; keep observed inputs and assumed parameters separate.",
+      "dependency": "Days 7, 21, 22, 23",
+      "gate": "Use a transparent synthetic baseline if public stock data are incomplete; retain real published context separately.",
+      "scope": "A client-side scenario tool is sufficient; no live feed or additional database is required.",
+      "originalDay": 27,
+      "dependencies": [
+        7,
+        21,
+        22,
+        23
+      ],
+      "buildMinutes": [
+        180,
+        240
+      ],
+      "study": [],
+      "studyMinutes": 0,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "logistics"
+      ],
+      "topic": ""
+    },
+    {
+      "day": 30,
+      "short": "Operational atlas & review",
+      "title": "Can the portfolio support current status, planning, and after-action review?",
+      "format": "Capstone app + three concise operational case studies",
+      "mode": "Current operations / planning / after-action review",
+      "cadence": "Declared per panel: source release, refresh time, observations-through date, and stale-data condition.",
+      "metric": "A small set of domain-specific situation, resource, loss, throughput, cost, and shortage measures; no invented universal score.",
+      "fields": "metric_id, unit, geography, event_or_period_time, source_asof, ingested_at, provenance, observed_or_modeled, definition_version",
+      "learn": [
+        [
+          "C32",
+          "Connect each information product to a defined operational role and decision."
+        ],
+        [
+          "C34",
+          "Integrate information, logistics dependencies, and decision-support tools."
+        ]
+      ],
+      "overlap": "ICS responsibilities + logistics systems thinking connect the portfolio to practical operational decisions.",
+      "deliverable": "A public portfolio linking a current status board, a planning tool, and an after-action review with three short case studies.",
+      "steps": [
+        "Link the best existing maps and both apps; reuse shared source and freshness labels.",
+        "Include the Day 28 service-restoration review as the recovery case study, with observations and planning assumptions distinct.",
+        "Publish three case studies with the decision, method, result, limitation, code, and demo."
+      ],
+      "practice": "Portfolio composition, source contracts, reproducibility, GitHub/Render publishing, optional spatial database integration.",
+      "data": [
+        [
+          "Neon PostGIS",
+          "https://neon.com/docs/extensions/postgis"
+        ],
+        [
+          "Your verified source register",
+          "https://www.nifc.gov/nicc"
+        ]
+      ],
+      "check": "A current board shows what is known as of its sources; it does not imply real-time operational authority or predict outcomes unsupported by data.",
+      "dependency": "Days 15, 17, 20, 22, 24, 25, 26, 28, 29",
+      "gate": "Keep separate apps if that produces clearer case studies. A linked portfolio is acceptable; no single universal platform is required.",
+      "scope": "Curation and integration using existing products; include current status, resource planning, and service restoration.",
+      "originalDay": 30,
+      "dependencies": [
+        15,
+        17,
+        20,
+        22,
+        24,
+        25,
+        26,
+        28,
+        29
+      ],
+      "buildMinutes": [
+        180,
+        240
+      ],
+      "study": [],
+      "studyMinutes": 0,
+      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "categories": [
+        "fire",
+        "logistics",
+        "war"
+      ],
+      "topic": ""
+    }
+  ],
+  "studyTotalMinutes": 3455,
+  "rules": [
+    "Two applied learning sources per day; complete them first, then reuse them without retaking.",
+    "Short videos/guides are learning resources, not standalone professional certifications.",
+    "Long courses are split into study sessions; only the finishing day is a planned credential milestone.",
+    "Times are planning estimates. Allow 20–40 minutes for exams, account setup, and completion records when needed.",
+    "If a course takes longer, use the next small-build day to finish it; postpone dependent analysis until completion.",
+    "Course content supplies operational context; GIS, statistics, programming, and database techniques are separate project practice.",
+    "Continuity directive reviews are reading, not certificates. Understand COOP and both directives before starting IS-545.A; extend the review if needed."
+  ],
+  "audit": {
+    "checked": "2026-11-24",
+    "formalPrerequisites": "Seven retained FEMA courses list no prerequisite / no pre-course assignment. Reconstitution Planning requires COOP and FCD 1/2 knowledge: Introduction to Continuity (Day 8), directive reviews (Days 14–15), then IS-545.A (Days 26–28). This is a knowledge-preparation plan, not a claim of portal-enforced clearance.",
+    "portalLimit": "DisasterReady and Wildland Fire Learning Portal descriptions were reviewed earlier; this audit could not independently reopen the selected portal pages. Confirm prerequisites, availability, time, and completion rules on enrollment.",
+    "pedagogicalOrder": "Reporting before incident analysis; short supply introduction before IS-238 and IS-52; ICS before resource planning; S-110 before S-190 and L-180; simple charts before joins, APIs, and apps.",
+    "removedFema": [
+      "IS-75: Military Resources in Emergency Management"
+    ],
+    "optional": [
+      "C14"
+    ],
+    "reconstitutionKnowledgeCheckpoint": "Explain essential functions, continuity responsibilities, operational dependencies, and reconstitution roles/return-to-service requirements before Day 26. Extend reading if unclear.",
+    "verificationSources": [
+      [
+        "FEMA IS-100.C",
+        "https://training.fema.gov/programs/independent-study/courseoverview.aspx?code=IS-100.c&lang=en"
+      ],
+      [
+        "FEMA IS-238",
+        "https://training.fema.gov/programs/independent-study/courseoverview.aspx?code=IS-238&lang=en"
+      ],
+      [
+        "FEMA IS-27",
+        "https://training.fema.gov/programs/independent-study/courseoverview.aspx?code=IS-27&lang=en"
+      ],
+      [
+        "FEMA IS-230.E",
+        "https://training.fema.gov/programs/independent-study/courseoverview.aspx?code=IS-230.e&lang=en"
+      ],
+      [
+        "FEMA IS-52",
+        "https://training.fema.gov/programs/independent-study/courseoverview.aspx?code=IS-52&lang=en"
+      ],
+      [
+        "FEMA IS-815",
+        "https://training.fema.gov/programs/independent-study/courseoverview.aspx?code=IS-815&lang=en"
+      ],
+      [
+        "Introduction to Continuity",
+        "https://training.fema.gov/programs/independent-study/courseoverview.aspx?code=IS-1300.a&lang=en"
+      ],
+      [
+        "Reconstitution Planning requirements",
+        "https://training.fema.gov/programs/independent-study/courseoverview.aspx?code=IS-545.a&lang=en"
+      ],
+      [
+        "FCD 1 reference",
+        "https://www.fema.gov/sites/default/files/2020-07/January2017FCD1.pdf"
+      ],
+      [
+        "FCD 2 reference",
+        "https://www.fema.gov/sites/default/files/2020-07/Federal_Continuity_Directive-2_June132017.pdf"
+      ],
+      [
+        "Security certificate (about 3h)",
+        "https://www.disasterready.org/free-certificate-security-risk-management"
+      ]
+    ]
+  }
+}
