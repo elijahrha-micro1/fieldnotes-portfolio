@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { randomBytes, randomUUID, createHmac, timingSafeEqual } from 'node:crypto';
 import { createStore } from './store.mjs';
 import { projectInput, safeUrl, statuses } from './validation.mjs';
+import { createContextAdapter } from './game-sources.mjs';
 
 const app = express();
 const production = process.env.NODE_ENV === 'production';
@@ -46,6 +47,8 @@ const requireOwner = (req, res, next) => owner(req) ? next() : res.status(401).j
 const signIn = res => { const expiry = String(Date.now() + 12 * 60 * 60 * 1000); res.set('Set-Cookie', `fieldnotes_owner=${expiry}.${sign(expiry)}; HttpOnly; SameSite=Strict; Path=/; Max-Age=43200${production ? '; Secure' : ''}`); res.json({ owner: true }); };
 app.get('/api/health', async (_req, res) => { await store.query('SELECT 1'); res.json({ ok: true }); });
 app.get('/api/session', (req, res) => res.json({ owner: owner(req), local: isLocal(req) }));
+const gameContext = createContextAdapter();
+app.get('/api/games/context', async (_req, res) => res.json(await gameContext()));
 app.post('/api/auth/local', (req, res) => isLocal(req) ? signIn(res) : res.status(403).json({ error: 'Local access is unavailable.' }));
 const attempts = new Map();
 app.post('/api/auth/login', (req, res) => {
