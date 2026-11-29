@@ -11,7 +11,7 @@ Elijah Aikens' operational portfolio and 30-day progress tracker. React + TypeSc
 - Course progress and optional earned credential links. Reading reviews and short modules are not labeled as professional certifications.
 - Progress export, HTTP-only owner sessions, write-origin checks, and private drafts.
 
-Nothing is seeded as completed or published. Card motifs are labeled illustrative. This app is the portfolio host, not one of the completed challenge deliverables.
+The [Boise Fire Archive](https://boise-fire-archive.onrender.com/) is featured as a preliminary project on Overview and Projects. The challenge starts at Day 1 and its progress counts cover only the 30 scheduled projects. No challenge day is seeded as completed or published. Planned project card motifs are labeled illustrative.
 
 ## Run locally
 
