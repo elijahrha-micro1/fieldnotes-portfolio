@@ -15,12 +15,26 @@ const labels: Record<Category,string> = {fire:'Fire',logistics:'Logistics',war:'
 const colors: Record<Category,string> = {fire:'#dd672f',logistics:'#ca9e39',war:'#3c6a50',other:'#a18c6b'};
 const icons = {fire:Flame,logistics:Truck,war:Shield,other:Sprout};
 const statusNames = {planned:'Planned','in-progress':'In progress',complete:'Complete'};
-const fireArchive = {
-  title: 'Boise Fire Archive',
-  summary: 'Replay wildfire operations across Idaho, Oregon, and Washington from July through September 2026. Follow aircraft alongside dated fire perimeters, smoke, wind, and published crew work areas.',
-  mapUrl: 'https://boise-fire-archive.onrender.com/',
-  sourceUrl: 'https://github.com/elijahrha-micro1/boise-fire-archive',
-};
+const preliminaryProjects: {id:string; title:string; summary:string; categories:Category[]; mapLabel:string; mapUrl:string; sourceUrl:string}[] = [
+  {
+    id: 'boise-fire-archive',
+    title: 'Boise Fire Archive',
+    summary: 'Replay wildfire operations across Idaho, Oregon, and Washington from July through September 2026. Follow aircraft alongside dated fire perimeters, smoke, wind, and published crew work areas.',
+    categories: ['fire'],
+    mapLabel: 'Open wildfire map',
+    mapUrl: 'https://boise-fire-archive.onrender.com/',
+    sourceUrl: 'https://github.com/elijahrha-micro1/boise-fire-archive',
+  },
+  {
+    id: 'hormuz-maritime-replay',
+    title: 'Hormuz Maritime Replay',
+    summary: 'Replay the 2026 disruption to commercial shipping through the Strait of Hormuz. Compare port traffic against pre-conflict averages and explore archived incident reports and seafarer evacuations.',
+    categories: ['logistics', 'war'],
+    mapLabel: 'Open Hormuz replay',
+    mapUrl: 'https://hormuz-maritime-pilot.onrender.com/',
+    sourceUrl: 'https://github.com/elijahrha-micro1/hormuz-maritime-pilot',
+  },
+];
 const empty = (day:number):Progress => ({day,status:'planned',published:0,summary:'',notes:'',artifact_url:'',repo_url:'',evidence_url:''});
 const cleanTitle = (title:string) => title.replace(/^(FEMA|NWCG)\s+[A-Z]+-[\d.A-Z]+:\s*/, '').replace(/ \(Online\).*$/, '');
 const minutes = (value:number) => value >= 60 ? `${Math.floor(value/60)}h${value%60 ? ` ${value%60}m` : ''}` : `${value}m`;
@@ -64,20 +78,21 @@ function ArtifactImage({url,project,compact=false}:{url:string;project:Project;c
   const [failed,setFailed] = useState(false);
   return !failed ? <div className="artifact-image"><img src={url} alt={`Published artifact for ${project.short}`} onError={()=>setFailed(true)}/></div> : <div className="artifact-link"><Layers3/><p>Project artifact</p>{!compact&&<a className="button primary" href={url} target="_blank" rel="noreferrer">Open artifact <ArrowUpRight size={16}/></a>}</div>;
 }
-function FireArchiveProject() {
+function PreliminaryProject({project}:{project:typeof preliminaryProjects[number]}) {
+  const heading = project.id + '-title';
   return (
-    <section className="preliminary-project" id="boise-fire-archive" aria-labelledby="fire-archive-title">
+    <section className="preliminary-project" id={project.id} aria-labelledby={heading}>
       <div className="preliminary-project-meta">
         <span className="section-kicker">PRELIMINARY PROJECT</span>
-        <CategoryBadge categories={['fire']} />
+        <CategoryBadge categories={project.categories} />
       </div>
-      <h2 id="fire-archive-title">{fireArchive.title}</h2>
-      <p>{fireArchive.summary}</p>
+      <h2 id={heading}>{project.title}</h2>
+      <p>{project.summary}</p>
       <div className="preliminary-project-links">
-        <a className="button primary" href={fireArchive.mapUrl} target="_blank" rel="noreferrer">
-          Open wildfire map <ArrowUpRight size={16} aria-hidden="true" />
+        <a className="button primary" href={project.mapUrl} target="_blank" rel="noreferrer">
+          {project.mapLabel} <ArrowUpRight size={16} aria-hidden="true" />
         </a>
-        <a className="button secondary" href={fireArchive.sourceUrl} target="_blank" rel="noreferrer">
+        <a className="button secondary" href={project.sourceUrl} target="_blank" rel="noreferrer">
           Source and methods <ExternalLink size={14} aria-hidden="true" />
         </a>
       </div>
@@ -107,9 +122,8 @@ function App() {
   useEffect(()=>{refresh().catch(e=>setFailure(e.message));},[]);
   const loaded = Boolean(portfolio);
   useEffect(() => {
-    if (loaded && location.hash === '#boise-fire-archive') {
-      document.getElementById('boise-fire-archive')?.scrollIntoView();
-    }
+    const anchor = preliminaryProjects.find(project => location.hash === '#' + project.id);
+    if (loaded && anchor) document.getElementById(anchor.id)?.scrollIntoView();
   }, [loaded, view]);
   useEffect(()=>{const pop=()=>{const query=new URLSearchParams(location.search);setView(viewFromUrl());setSelected(Number(query.get('day'))||null);setEditor(false);};window.addEventListener('popstate',pop);return()=>window.removeEventListener('popstate',pop);},[]);
   useEffect(()=>{if(!selected&&!login&&!courseEditor)return;const previousFocus=document.activeElement as HTMLElement|null;const elements=()=>Array.from(document.querySelectorAll<HTMLElement>('[role="dialog"] button:not(:disabled),[role="dialog"] a[href],[role="dialog"] input:not(:disabled),[role="dialog"] textarea,[role="dialog"] select'));const focus=setTimeout(()=>elements()[0]?.focus(),0);const key=(event:KeyboardEvent)=>{if(event.key==='Escape'){closeProject();setLogin(false);setCourseEditor(null);}if(event.key==='Tab'){const nodes=elements();const first=nodes[0],last=nodes.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}}};window.addEventListener('keydown',key);const prior=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{clearTimeout(focus);window.removeEventListener('keydown',key);document.body.style.overflow=prior;previousFocus?.focus();};},[selected,login,courseEditor]);
@@ -132,9 +146,11 @@ function App() {
   const scheduledCourses=plan.courses.filter(c=>c.plannedFinish).sort((a,b)=>(a.plannedFinish||0)-(b.plannedFinish||0));
   const completedLearning=portfolio.courseProgress.filter(c=>c.status==='complete').length;
   const searchTerm = search.trim().toLowerCase();
-  const showFireArchive = (filter === 'all' || filter === 'fire') &&
-    `${fireArchive.title} ${fireArchive.summary} GIS map`.toLowerCase().includes(searchTerm);
-  const filtered=projects.filter(p=>(filter==='all'||(filter==='mixed'?p.categories.length>1:p.categories.includes(filter as Category)))&&(!publishedOnly||progress(p.day).published)&&`${p.title} ${p.topic} ${p.format}`.toLowerCase().includes(searchTerm));
+  const matchesCategory = (categories:Category[]) => filter === 'all' ||
+    (filter === 'mixed' ? categories.length > 1 : categories.includes(filter as Category));
+  const visiblePreliminary = preliminaryProjects.filter(project => matchesCategory(project.categories) &&
+    `${project.title} ${project.summary} GIS map`.toLowerCase().includes(searchTerm));
+  const filtered=projects.filter(p=>matchesCategory(p.categories)&&(!publishedOnly||progress(p.day).published)&&`${p.title} ${p.topic} ${p.format}`.toLowerCase().includes(searchTerm));
   const current=projects.find(p=>p.day===selected);
   const currentProgress=current?progress(current.day):null;
   const navigation = [{id:'overview' as View,label:'Overview',Icon:Compass},{id:'projects' as View,label:'Projects',Icon:LayoutGrid},{id:'roadmap' as View,label:'30-day roadmap',Icon:Map},{id:'learning' as View,label:'Learning & credentials',Icon:BookOpen}];
@@ -163,7 +179,7 @@ function App() {
             <div className="hero-footer"><span>WILDFIRE</span><span>CONFLICT</span><span>LOGISTICS</span><span>CONSERVATION & RECOVERY</span><ArrowUpRight size={17}/></div>
           </section>
           <div className="metrics-strip"><div><span className="metric-label">PROJECTS COMPLETED</span><strong>{String(complete).padStart(2,'0')}<small>/ 30</small></strong></div><div><span className="metric-label">CHALLENGE WORK PUBLISHED</span><strong>{String(published.length).padStart(2,'0')}<small>artifacts</small></strong></div><div><span className="metric-label">LEARNING COMPLETED</span><strong>{String(completedLearning).padStart(2,'0')}<small>sources</small></strong></div><div className="metric-note"><Layers3 size={20}/><p>A practical portfolio.<br/><strong>Evidence over assumptions.</strong></p></div></div>
-          <FireArchiveProject />
+          {preliminaryProjects.map(project => <PreliminaryProject key={project.id} project={project} />)}
           <section className="current-focus"><div><div className="section-kicker">NEXT ON THE BOARD</div><h2>Day {String(active.day).padStart(2,'0')}<span>{active.short}</span></h2><p>{active.deliverable}</p><div className="focus-bottom"><CategoryBadge categories={active.categories}/><span>{minutes(active.studyMinutes)} study · {minutes(active.buildMinutes[0])}–{minutes(active.buildMinutes[1])} build</span></div></div><button className="round-arrow" aria-label={`Open Day ${active.day} brief`} onClick={()=>openProject(active)}><ArrowUpRight size={25}/></button></section>
           <section className="work-section"><div className="section-heading"><div><div className="section-kicker">THE PROJECT COLLECTION</div><h2>From questions to evidence.</h2></div><button className="text-button" onClick={()=>route('projects')}>All 30 projects <ArrowRight size={16}/></button></div><p className="section-intro">Planned projects appear here until finished work is ready to publish.</p><div className="legend"><span><i style={{background:colors.fire}}/>Fire</span><span><i style={{background:colors.logistics}}/>Logistics</span><span><i style={{background:colors.war}}/>Conflict</span><span><i className="mixed-swatch"/>Cross-domain blends</span></div><div className="projects-grid">{projects.slice(0,6).map(card)}</div></section>
           <section className="method-band"><div className="method-mark"><Layers3 size={30}/></div><div><div className="section-kicker">THE METHOD</div><h2>Coursework applied to real problems.</h2><p>Each project applies two learning sources to a specific operational question, with links to the supporting evidence.</p></div><button className="text-button" onClick={()=>route('learning')}>Explore the learning <ArrowUpRight size={17}/></button></section>
@@ -171,10 +187,10 @@ function App() {
         {view==='projects'&&<>
           <div className="page-heading"><span className="section-kicker">THE PROJECT COLLECTION</span><h1>Operational work,<br/><em>one question at a time.</em></h1><p>Explore the full plan and published work. A blended color marks a project that crosses domains.</p></div>
           <div className="collection-controls"><div className="filter-group" role="group" aria-label="Filter projects by domain">{[['all','All projects'],['fire','Fire'],['logistics','Logistics'],['war','Conflict'],['mixed','Cross-domain'],['other','Other']].map(([id,label])=><button key={id} aria-pressed={filter===id} className={`filter ${filter===id?'chosen':''}`} onClick={()=>setFilter(id)}>{label}</button>)}</div><label className="search-box"><Search size={17}/><input placeholder="Find a project…" value={search} onChange={e=>setSearch(e.target.value)} aria-label="Search projects"/></label></div>
-          <div className="collection-subline"><span>{filtered.length} challenge {filtered.length===1?'project':'projects'}{showFireArchive?' · 1 preliminary project':''}</span><label><input type="checkbox" checked={publishedOnly} onChange={e=>setPublishedOnly(e.target.checked)}/>Published work only</label></div>
-          {showFireArchive && <FireArchiveProject />}
+          <div className="collection-subline"><span>{filtered.length} challenge {filtered.length===1?'project':'projects'}{visiblePreliminary.length > 0 && ` · ${visiblePreliminary.length} preliminary ${visiblePreliminary.length === 1 ? 'project' : 'projects'}`}</span><label><input type="checkbox" checked={publishedOnly} onChange={e=>setPublishedOnly(e.target.checked)}/>Published work only</label></div>
+          {visiblePreliminary.map(project => <PreliminaryProject key={project.id} project={project} />)}
           {filtered.length>0 && <div className="projects-grid">{filtered.map(card)}</div>}
-          {!showFireArchive && filtered.length===0 && <div className="empty-state"><Layers3 size={28}/><h2>{publishedOnly?'No matching published projects.':'No matching projects.'}</h2><p>{publishedOnly?'Adjust the filters or view the full project plan.':'Try another domain or search term.'}</p><button className="button secondary" onClick={()=>{setFilter('all');setSearch('');setPublishedOnly(false);}}>View the project plan</button></div>}
+          {visiblePreliminary.length===0 && filtered.length===0 && <div className="empty-state"><Layers3 size={28}/><h2>{publishedOnly?'No matching published projects.':'No matching projects.'}</h2><p>{publishedOnly?'Adjust the filters or view the full project plan.':'Try another domain or search term.'}</p><button className="button secondary" onClick={()=>{setFilter('all');setSearch('');setPublishedOnly(false);}}>View the project plan</button></div>}
         </>}
         {view==='roadmap'&&<>
           <div className="page-heading"><span className="section-kicker">THE BUILD SEQUENCE</span><h1>Thirty days.<br/><em>A deliberate progression.</em></h1><p>The sequence starts with short courses and builds toward more demanding projects.</p></div>
