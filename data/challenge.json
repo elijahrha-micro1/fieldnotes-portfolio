@@ -1,70 +1,18 @@
 {
-  "version": "sequenced-2026-11-24-expanded-reconstitution",
+  "version": "sequenced-2026-12-01-retained-courses",
   "courses": [
-    {
-      "id": "C01",
-      "title": "Humanitarian Basics",
-      "url": "https://ready.csod.com/ui/lms-learning-details/app/course/a7ba827a-e192-49fc-ada6-b1a328781d14",
-      "duration": "1h 30m",
-      "kind": "Online class",
-      "focus": "Humanitarian context, principles, standards, and field dilemmas.",
-      "plannedFinish": null,
-      "studyMinutes": 0,
-      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
-      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
-      "durationBasis": "Duration from the previously reviewed selected course description."
-    },
-    {
-      "id": "C02",
-      "title": "Building Conflict Sensitive Interventions for Management and Support Staff",
-      "url": "https://ready.csod.com/ui/lms-learning-details/app/curriculum/270d5438-f0ba-48a5-a0c0-a4ae57b43a9b",
-      "duration": "2h 10m",
-      "kind": "Curriculum",
-      "focus": "Conflict analysis, listening to communities, program impact, and adaptation.",
-      "plannedFinish": 10,
-      "studyMinutes": 130,
-      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
-      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
-      "durationBasis": "Duration from the previously reviewed selected course description."
-    },
-    {
-      "id": "C03",
-      "title": "Unlocking Humanitarian Access",
-      "url": "https://ready.csod.com/ui/lms-learning-details/app/curriculum/ba263f5b-a027-46b2-a275-0060fd225599",
-      "duration": "4h",
-      "kind": "Curriculum",
-      "focus": "Access constraints, principled engagement, program adaptation, coordination, and advocacy.",
-      "plannedFinish": 24,
-      "studyMinutes": 240,
-      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
-      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
-      "durationBasis": "Duration from the previously reviewed selected course description."
-    },
-    {
-      "id": "C04",
-      "title": "Negotiating for Humanitarian Access",
-      "url": "https://ready.csod.com/ui/lms-learning-details/app/course/b1435bc3-72ce-41e7-8115-9547ed78a3cc",
-      "duration": "1h",
-      "kind": "Online class",
-      "focus": "Stakeholder power and relationships, negotiation elements, and engagement decisions.",
-      "plannedFinish": null,
-      "studyMinutes": 0,
-      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
-      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
-      "durationBasis": "Duration from the previously reviewed selected course description."
-    },
     {
       "id": "C05",
       "title": "Security Risk Management Essentials Certificate",
       "url": "https://ready.csod.com/ui/lms-learning-details/app/curriculum/0e5fd3ed-016a-4ce3-b852-e015bba13456",
-      "duration": "About 3h (current public provider page)",
+      "duration": "About 3h total",
       "kind": "Assessed certificate + badge",
       "focus": "Context, risk assessment, security strategy, contingency planning, and incident management; 80% test score required.",
       "plannedFinish": 9,
-      "studyMinutes": 180,
-      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "studyMinutes": 152,
+      "prerequisiteStatus": "Complete nine modules to unlock the test, then score at least 80%. Managing Security Incidents was reported complete on Day 1. Verify that the curriculum credits it before taking the test.",
       "credential": "Assessed certificate and digital badge; only earned after all required courses and assessment are passed.",
-      "durationBasis": "Public DisasterReady page rounds the course to 3h; budget increased from the earlier portal total of 2h 47m.",
+      "durationBasis": "The portal lists 135 minutes of modules and a 32-minute test. The plan reserves 152 minutes from Day 7 onward after the 15-minute Day 1 module.",
       "verificationUrl": "https://www.disasterready.org/free-certificate-security-risk-management"
     },
     {
@@ -76,35 +24,9 @@
       "focus": "Travel, vehicles, field communications, high-risk environments, and inclusion; ten short courses plus a test.",
       "plannedFinish": 4,
       "studyMinutes": 155,
-      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "prerequisiteStatus": "The ten courses precede the 30-question test. Allow 30 minutes for the test.",
       "credential": "Assessed certificate and digital badge; only earned after all required courses and assessment are passed.",
-      "durationBasis": "Duration from the previously reviewed selected course description."
-    },
-    {
-      "id": "C07",
-      "title": "Achieving Safe Operations Through Acceptance: Challenges and Opportunities for Security Risk Management",
-      "url": "https://ready.csod.com/ui/lms-learning-details/app/material/e6dd8cc3-2278-4a96-9b3a-2e2fd6efb6ee",
-      "duration": "4h",
-      "kind": "85-page guide",
-      "focus": "Acceptance, relationships, digital risks, negotiations, and counter-terrorism constraints.",
-      "plannedFinish": null,
-      "studyMinutes": 0,
-      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
-      "credential": "Short learning resource; do not count as a standalone professional certification.",
-      "durationBasis": "Duration from the previously reviewed selected course description."
-    },
-    {
-      "id": "C08",
-      "title": "Kidnapping and Hostage Survival",
-      "url": "https://ready.csod.com/ui/lms-learning-details/app/course/1e6b4433-04f9-4dc6-bf33-a4bc7b8327ad",
-      "duration": "1h",
-      "kind": "Online class",
-      "focus": "Exposure awareness, vulnerability reduction, incident phases, and post-incident follow-up.",
-      "plannedFinish": null,
-      "studyMinutes": 0,
-      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
-      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
-      "durationBasis": "Duration from the previously reviewed selected course description."
+      "durationBasis": "The portal advertises about 2.5 hours. Its individual modules and test add up to 155 minutes."
     },
     {
       "id": "C09",
@@ -133,19 +55,6 @@
       "durationBasis": "Duration from the previously reviewed selected course description."
     },
     {
-      "id": "C11",
-      "title": "Introduction to Travel Safety and Personal Security",
-      "url": "https://ready.csod.com/ui/lms-learning-details/app/course/d5c0effa-71ce-406c-8b1c-304342b98baf",
-      "duration": "1h",
-      "kind": "Online class",
-      "focus": "Destination research, security awareness, and a personal safety plan.",
-      "plannedFinish": null,
-      "studyMinutes": 0,
-      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
-      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
-      "durationBasis": "Duration from the previously reviewed selected course description."
-    },
-    {
       "id": "C12",
       "title": "Emergency Healthcare in Insecure Settings",
       "url": "https://ready.csod.com/ui/lms-learning-details/app/course/177e7215-9cde-42f3-bbd3-93deeade787b",
@@ -154,9 +63,9 @@
       "focus": "Healthcare access, community acceptance, and security risks during a public-health response.",
       "plannedFinish": 2,
       "studyMinutes": 10,
-      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "prerequisiteStatus": "Reviewed the signed-in course details. Check the portal for current completion requirements.",
       "credential": "Short learning resource; do not count as a standalone professional certification.",
-      "durationBasis": "Duration from the previously reviewed selected course description."
+      "durationBasis": "Duration or module estimates verified in signed-in Safari on December 1, 2026."
     },
     {
       "id": "C13",
@@ -165,89 +74,11 @@
       "duration": "2h 35m",
       "kind": "Curriculum",
       "focus": "Nationality, identification, causes and consequences of statelessness, rights, and durable solutions.",
-      "plannedFinish": null,
-      "studyMinutes": 0,
-      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "plannedFinish": 23,
+      "studyMinutes": 155,
+      "prerequisiteStatus": "Reviewed the signed-in course details. Check the portal for current completion requirements.",
       "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
-      "durationBasis": "Duration from the previously reviewed selected course description."
-    },
-    {
-      "id": "C14",
-      "title": "Protection in Humanitarian Action",
-      "url": "https://ready.csod.com/ui/lms-learning-details/app/course/49d1332b-a357-4fc8-bd90-a649991f1d67",
-      "duration": "3h",
-      "kind": "Online class",
-      "focus": "Protection responsibilities, mainstreaming, integrated programming, and centrality of protection.",
-      "plannedFinish": null,
-      "studyMinutes": 0,
-      "prerequisiteStatus": "Optional extension: retained in the original register, but not necessary for the technical capacity and backlog deliverables in this revision.",
-      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
-      "durationBasis": "Duration from the previously reviewed selected course description."
-    },
-    {
-      "id": "C15",
-      "title": "Human Trafficking in Emergencies",
-      "url": "https://ready.csod.com/ui/lms-learning-details/app/course/534ac97d-95c8-462e-8404-df38c11cb066",
-      "duration": "10m",
-      "kind": "Mobile guide / online class",
-      "focus": "Recognizing concerns and engaging or responding to survivors safely and appropriately.",
-      "plannedFinish": null,
-      "studyMinutes": 0,
-      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
-      "credential": "Short learning resource; do not count as a standalone professional certification.",
-      "durationBasis": "Duration from the previously reviewed selected course description."
-    },
-    {
-      "id": "C16",
-      "title": "Private Sector Engagement in Fragile and Conflict-Affected Areas",
-      "url": "https://ready.csod.com/ui/lms-learning-details/app/course/f5cd9b4a-6935-4e43-a317-1b106355e9fb",
-      "duration": "2h",
-      "kind": "Online class",
-      "focus": "Context, disaster-management planning, and meaningful engagement with business and public stakeholders.",
-      "plannedFinish": 17,
-      "studyMinutes": 120,
-      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
-      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
-      "durationBasis": "Duration from the previously reviewed selected course description."
-    },
-    {
-      "id": "C17",
-      "title": "From Contributors to Co-Producers: a Guide to Participatory Production",
-      "url": "https://ready.csod.com/ui/lms-learning-details/app/material/a1330888-281d-404e-bb42-e02f36899ce8",
-      "duration": "45m",
-      "kind": "49-page toolkit",
-      "focus": "Shared editorial control, sensitive stories, representation, and participatory production.",
-      "plannedFinish": null,
-      "studyMinutes": 0,
-      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
-      "credential": "Short learning resource; do not count as a standalone professional certification.",
-      "durationBasis": "Duration from the previously reviewed selected course description."
-    },
-    {
-      "id": "C18",
-      "title": "Introduction to Cash and Voucher Assistance (CVA)",
-      "url": "https://ready.csod.com/ui/lms-learning-details/app/course/f329e2de-b950-40b4-9b9f-a3def29b47f6",
-      "duration": "45m",
-      "kind": "Online class",
-      "focus": "CVA prerequisites, suitability, advantages, and disadvantages.",
-      "plannedFinish": null,
-      "studyMinutes": 0,
-      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
-      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
-      "durationBasis": "Duration from the previously reviewed selected course description."
-    },
-    {
-      "id": "C19",
-      "title": "Cash for Work (CFW)",
-      "url": "https://ready.csod.com/ui/lms-learning-details/app/course/7d86cded-15d8-49e6-b0b6-62c86b662bbe",
-      "duration": "45m",
-      "kind": "Online class",
-      "focus": "Community selection, inclusion of vulnerable groups, delivery, and limitations of CFW.",
-      "plannedFinish": null,
-      "studyMinutes": 0,
-      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
-      "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
-      "durationBasis": "Duration from the previously reviewed selected course description."
+      "durationBasis": "Duration or module estimates verified in signed-in Safari on December 1, 2026."
     },
     {
       "id": "C20",
@@ -256,24 +87,11 @@
       "duration": "10m",
       "kind": "Mobile guide / online class",
       "focus": "Operational risks and selecting or engaging externally funded partner organizations.",
-      "plannedFinish": null,
-      "studyMinutes": 0,
-      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
-      "credential": "Short learning resource; do not count as a standalone professional certification.",
-      "durationBasis": "Duration from the previously reviewed selected course description."
-    },
-    {
-      "id": "C21",
-      "title": "Humanitarian Action & Risk Management",
-      "url": "https://ready.csod.com/ui/lms-learning-details/app/video/36602afd-c8f9-41e5-b6b6-a76023db58d6",
-      "duration": "9m",
-      "kind": "Video",
-      "focus": "Fiduciary, ethical, operational, and reputational risk trade-offs.",
       "plannedFinish": 3,
-      "studyMinutes": 9,
-      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "studyMinutes": 10,
+      "prerequisiteStatus": "Reviewed the signed-in course details. Check the portal for current completion requirements.",
       "credential": "Short learning resource; do not count as a standalone professional certification.",
-      "durationBasis": "Duration from the previously reviewed selected course description."
+      "durationBasis": "Duration or module estimates verified in signed-in Safari on December 1, 2026."
     },
     {
       "id": "C22",
@@ -282,24 +100,11 @@
       "duration": "1h",
       "kind": "Online class",
       "focus": "Response phases, operational components, dependencies, and external stakeholders.",
-      "plannedFinish": 5,
+      "plannedFinish": 2,
       "studyMinutes": 60,
-      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "prerequisiteStatus": "Reviewed the signed-in course details. Check the portal for current completion requirements.",
       "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
-      "durationBasis": "Duration from the previously reviewed selected course description."
-    },
-    {
-      "id": "C23",
-      "title": "Understanding Restricted Funds",
-      "url": "https://ready.csod.com/ui/lms-learning-details/app/video/8995173a-8820-4811-8778-57c6028ba006",
-      "duration": "3m",
-      "kind": "Video",
-      "focus": "Purpose and time restrictions, unrestricted funds, and consequences for budgets.",
-      "plannedFinish": 3,
-      "studyMinutes": 3,
-      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
-      "credential": "Short learning resource; do not count as a standalone professional certification.",
-      "durationBasis": "Duration from the previously reviewed selected course description."
+      "durationBasis": "Duration or module estimates verified in signed-in Safari on December 1, 2026."
     },
     {
       "id": "C24",
@@ -308,11 +113,11 @@
       "duration": "2h 20m",
       "kind": "Curriculum",
       "focus": "Traditional and emerging funding streams and NGO funding-access challenges.",
-      "plannedFinish": null,
-      "studyMinutes": 0,
-      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "plannedFinish": 5,
+      "studyMinutes": 140,
+      "prerequisiteStatus": "Reviewed the signed-in course details. Check the portal for current completion requirements.",
       "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
-      "durationBasis": "Duration from the previously reviewed selected course description."
+      "durationBasis": "Duration or module estimates verified in signed-in Safari on December 1, 2026."
     },
     {
       "id": "C25",
@@ -321,37 +126,11 @@
       "duration": "1h",
       "kind": "Online class",
       "focus": "Team budgeting, financial management, spending controls, and field financial risk.",
-      "plannedFinish": 5,
+      "plannedFinish": 3,
       "studyMinutes": 60,
-      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
+      "prerequisiteStatus": "Reviewed the signed-in course details. Check the portal for current completion requirements.",
       "credential": "Course / curriculum completion record where the provider offers one; not an operational qualification.",
-      "durationBasis": "Duration from the previously reviewed selected course description."
-    },
-    {
-      "id": "C26",
-      "title": "Good Shelter Distributions",
-      "url": "https://ready.csod.com/ui/lms-learning-details/app/course/b737c4c7-29e2-4508-83e6-9e62e18c08c0",
-      "duration": "10m",
-      "kind": "Mobile guide / online class",
-      "focus": "Distribution processes that protect health, safety, privacy, and dignity; not PFA or GBV-response training.",
-      "plannedFinish": null,
-      "studyMinutes": 0,
-      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
-      "credential": "Short learning resource; do not count as a standalone professional certification.",
-      "durationBasis": "Duration from the previously reviewed selected course description."
-    },
-    {
-      "id": "C27",
-      "title": "Logistics and Supply Chains in Emergencies",
-      "url": "https://ready.csod.com/ui/lms-learning-details/app/video/e04d9fc4-25b3-469a-9354-fe80e8ab7db2",
-      "duration": "3m",
-      "kind": "Video",
-      "focus": "The right assistance, at the right time, for the intended recipients.",
-      "plannedFinish": 2,
-      "studyMinutes": 3,
-      "prerequisiteStatus": "Previously reviewed portal description; prerequisites were not independently reverified in this audit. Confirm on enrollment.",
-      "credential": "Short learning resource; do not count as a standalone professional certification.",
-      "durationBasis": "Duration from the previously reviewed selected course description."
+      "durationBasis": "Duration or module estimates verified in signed-in Safari on December 1, 2026."
     },
     {
       "id": "C28",
@@ -495,7 +274,7 @@
       "duration": "1h",
       "kind": "Independent Study",
       "focus": "Foundational continuity concepts, benefits of planning, and organizational/community resilience.",
-      "plannedFinish": 8,
+      "plannedFinish": 9,
       "studyMinutes": 60,
       "prerequisiteStatus": "FEMA lists no prerequisite / no pre-course assignment; rechecked 24 Nov 2026.",
       "credential": "FEMA Independent Study completion certificate after passing the final examination; FEMA SID required.",
@@ -526,13 +305,39 @@
       "prerequisiteStatus": "Background reading supporting IS-545.A; not a course, exam, certification, or formal FEMA determination that prerequisite knowledge has been met.",
       "credential": "Reading only — no certificate. Review until the required concepts are understood.",
       "durationBasis": "A 60-minute targeted initial review allowance, not an official duration or guaranteed full-document completion time. Extend before IS-545.A if needed."
+    },
+    {
+      "id": "C42",
+      "title": "Core Humanitarian Essentials",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/curriculum/9eacbd84-f604-4646-95f8-c37a6cdd01e0",
+      "duration": "6h 30m",
+      "kind": "Curriculum / certification preparation",
+      "focus": "Humanitarian project cycle, financing, legal frameworks, duty of care, information management, and professional practice.",
+      "prerequisiteStatus": "Read the nine-module curriculum in the portal. The separate Core Humanitarian Certification assessment has its own requirements.",
+      "credential": "Curriculum completion. The separate Core Humanitarian Certification requires its own assessment.",
+      "durationBasis": "Nine module durations listed in the signed-in DisasterReady curriculum total 6h 30m.",
+      "plannedFinish": 20,
+      "studyMinutes": 390
+    },
+    {
+      "id": "C43",
+      "title": "Financial Management Essentials Certificate (DisasterReady)",
+      "url": "https://ready.csod.com/ui/lms-learning-details/app/curriculum/41d16850-e661-48ea-8500-41181a1cd43d",
+      "duration": "2h 45m",
+      "kind": "Assessed certificate + badge",
+      "focus": "Read nonprofit financial statements and distinguish full operating costs, cash versus accrual, and liquidity.",
+      "prerequisiteStatus": "Complete the three 45-minute courses in order to unlock the 30-minute exam. The portal requires an 80% passing score.",
+      "credential": "Certificate and badge after the course sequence and passing the exam.",
+      "durationBasis": "Three 45-minute courses and a 30-minute assessment, verified in the portal.",
+      "plannedFinish": 8,
+      "studyMinutes": 165
     }
   ],
   "phases": [
     {
       "title": "Quick starts",
       "range": "Days 1–5",
-      "skill": "Short resources, an early badge, and simple operational charts"
+      "skill": "Start with the retained short courses and complete the personal safety assessment"
     },
     {
       "title": "Core credentials",
@@ -634,12 +439,12 @@
       "fields": "period, location_aggregate, commodity, quantity, unit, delivered_or_planned, requirement_source, delay_category",
       "learn": [
         [
-          "C27",
-          "Separate supply-chain stages and delivery timing."
+          "C22",
+          "Map intake, dispatch, receipt, and handoffs to the operational component responsible."
         ],
         [
           "C12",
-          "Relate delivery interruptions to healthcare access constraints."
+          "Code reported security-related delivery interruptions while preserving an unknown category."
         ]
       ],
       "overlap": "Delivery stages + healthcare-access constraints explain an operational supply gap.",
@@ -674,17 +479,19 @@
       ],
       "study": [
         {
-          "course": "C27",
-          "minutes": 3,
-          "finish": true
-        },
-        {
           "course": "C12",
           "minutes": 10,
-          "finish": true
+          "finish": true,
+          "focus": "Healthcare access and responder safety"
+        },
+        {
+          "course": "C22",
+          "minutes": 60,
+          "finish": true,
+          "focus": "Response phases and component dependencies"
         }
       ],
-      "studyMinutes": 13,
+      "studyMinutes": 70,
       "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
       "categories": [
         "war",
@@ -703,20 +510,20 @@
       "fields": "plan, requirements, reported_funding, reporting_date, cash_available_if_known, restriction, daily_cost_assumption",
       "learn": [
         [
-          "C23",
-          "Distinguish purpose and timing restrictions on funding."
+          "C25",
+          "Reconcile the response-plan requirement and received amounts on the same cutoff date."
         ],
         [
-          "C21",
-          "Make financial and operational trade-offs explicit."
+          "C20",
+          "Add a small partner risk table showing disclosed restrictions, verification needs, and ownership."
         ]
       ],
-      "overlap": "Funding restrictions + operational risk show why headline funding is not interchangeable capacity.",
-      "deliverable": "A concise response-plan funding-gap graphic; a separate restriction example only if documented.",
+      "overlap": "Emergency budgeting measures the gap. Partner risk management identifies which uncertainties deserve follow-up.",
+      "deliverable": "A response-plan funding-gap graphic and a small funding-partner risk table.",
       "steps": [
         "Select one response plan and date from OCHA FTS.",
         "Reconcile requirements and receipts; do not treat pledges as available cash.",
-        "Export the gap graphic with dates and a note on any undisclosed restrictions."
+        "Add a partner-risk table with the public evidence, disclosed restrictions, and unknowns."
       ],
       "practice": "Financial categories, bar-chart reconciliation, source logging.",
       "data": [
@@ -739,22 +546,19 @@
       ],
       "study": [
         {
-          "course": "C23",
-          "minutes": 3,
-          "finish": true
+          "course": "C20",
+          "minutes": 10,
+          "finish": true,
+          "focus": "Funding partner risk and selection"
         },
         {
-          "course": "C21",
-          "minutes": 9,
-          "finish": true
-        },
-        {
-          "course": "C06",
-          "minutes": 75,
-          "finish": false
+          "course": "C25",
+          "minutes": 60,
+          "finish": true,
+          "focus": "Field budget and spending controls"
         }
       ],
-      "studyMinutes": 87,
+      "studyMinutes": 70,
       "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
       "categories": [
         "war",
@@ -774,14 +578,14 @@
       "learn": [
         [
           "C12",
-          "Identify healthcare access and security constraints."
+          "Identify documented security and access constraints in the aggregate patient queue."
         ],
         [
           "C06",
-          "Apply transport, field-communication, and personal-security awareness to interpreting evacuation constraints."
+          "Distinguish transport, communications, and staff-safety constraints in the public reporting."
         ]
       ],
-      "overlap": "Healthcare access + transport/security awareness frame a non-clinical queue analysis.",
+      "overlap": "Healthcare access and field-safety reporting help explain where the aggregate queue accumulates.",
       "deliverable": "A dated public evacuation backlog and departure-count chart; no clinical prioritization.",
       "steps": [
         "Extract a small, consistently defined public patient queue and departure series.",
@@ -814,11 +618,12 @@
       "study": [
         {
           "course": "C06",
-          "minutes": 80,
-          "finish": true
+          "minutes": 155,
+          "finish": true,
+          "focus": "Complete the ten safety modules, then take the 30-question test."
         }
       ],
-      "studyMinutes": 80,
+      "studyMinutes": 155,
       "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
       "categories": [
         "war",
@@ -874,17 +679,13 @@
       ],
       "study": [
         {
-          "course": "C22",
-          "minutes": 60,
-          "finish": true
-        },
-        {
-          "course": "C25",
-          "minutes": 60,
-          "finish": true
+          "course": "C24",
+          "minutes": 140,
+          "finish": true,
+          "focus": "Complete the financing landscape video, webinar, and reading materials."
         }
       ],
-      "studyMinutes": 120,
+      "studyMinutes": 140,
       "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
       "categories": [
         "logistics"
@@ -903,14 +704,14 @@
       "learn": [
         [
           "C32",
-          "Distinguish ICS functions and accountable resource categories."
+          "Use ICS roles to distinguish resource assignment and reporting responsibilities."
         ],
         [
-          "C09",
-          "Use dated, consistently classified incident reports."
+          "C22",
+          "Show the equipment, personnel, and support dependencies behind the response workload."
         ]
       ],
-      "overlap": "ICS resource categories + disciplined incident reporting create a comparable resource inventory.",
+      "overlap": "ICS responsibilities and response dependencies give each resource count an operational context.",
       "deliverable": "A resource-commitment chart for three Oregon, Idaho, or Montana fires.",
       "steps": [
         "Extract two or three dated public reports for three incidents.",
@@ -967,11 +768,11 @@
       "learn": [
         [
           "C30",
-          "Represent bottlenecks and disrupted supply-chain flow."
+          "Identify which replenishment or transport stage controls days of cover."
         ],
         [
-          "C27",
-          "Relate delivery timing to the assistance requirement."
+          "C22",
+          "Write the handoff assumptions for resupply and identify the owner of each scenario input."
         ]
       ],
       "overlap": "Supply-chain bottlenecks + delivery timing produce a stock-balance model.",
@@ -1009,9 +810,15 @@
           "course": "C30",
           "minutes": 120,
           "finish": true
+        },
+        {
+          "course": "C05",
+          "minutes": 75,
+          "finish": false,
+          "focus": "Define and assess risk, then study security strategy, security plans, and contingency plans."
         }
       ],
-      "studyMinutes": 120,
+      "studyMinutes": 195,
       "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
       "categories": [
         "logistics"
@@ -1029,15 +836,15 @@
       "fields": "incident_id, IMO_number, event_date, report_date, location_precision, outcome, outcome_asof, attribution, attribution_source",
       "learn": [
         [
-          "C09",
-          "Maintain incident classifications and outcome revisions."
+          "C06",
+          "Code documented impacts on civilian crews and disruptions to communications when the source supports them."
         ],
         [
           "C30",
-          "Connect maritime disruption to supply-chain bottlenecks."
+          "Separate incident counts from resulting route or port throughput disruption."
         ]
       ],
-      "overlap": "Incident evidence + supply-chain context produce an operational maritime ledger.",
+      "overlap": "Crew impact describes the human consequences of an incident. Supply-chain context documents the operational effect.",
       "deliverable": "A sourced Hormuz and nearby-waters attack/loss map with distinct event and vessel counts.",
       "steps": [
         "Reconcile IMO and UKMTO incident references using IMO numbers when available.",
@@ -1070,17 +877,13 @@
       ],
       "study": [
         {
-          "course": "C05",
-          "minutes": 90,
-          "finish": false
-        },
-        {
-          "course": "C39",
-          "minutes": 60,
-          "finish": true
+          "course": "C43",
+          "minutes": 165,
+          "finish": true,
+          "focus": "Take Introduction to Financial Management, True Operating Performance, and Liquidity Status in that order. Then take the exam."
         }
       ],
-      "studyMinutes": 150,
+      "studyMinutes": 165,
       "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
       "categories": [
         "war",
@@ -1100,11 +903,11 @@
       "learn": [
         [
           "C05",
-          "Use contextual risk assessment rather than isolated incident reports."
+          "Define exposure and consequence categories and preserve the date and confidence attached to each historical observation."
         ],
         [
-          "C10",
-          "Preserve provenance and reporting uncertainty."
+          "C22",
+          "Show which public civilian services or supply handoffs are affected by each reported disruption."
         ]
       ],
       "overlap": "Contextual risk assessment + provenance create a traceable regional activity comparison.",
@@ -1140,17 +943,25 @@
       ],
       "study": [
         {
-          "course": "C05",
-          "minutes": 90,
-          "finish": true
+          "course": "C39",
+          "minutes": 60,
+          "finish": true,
+          "focus": "Introduction to Continuity before the directive reviews"
         },
         {
-          "course": "C02",
-          "minutes": 65,
-          "finish": false
+          "course": "C05",
+          "minutes": 77,
+          "finish": true,
+          "focus": "Study digital security, managing people, and contracting providers. Verify the Day 1 module is credited, then take the test."
+        },
+        {
+          "course": "C42",
+          "minutes": 45,
+          "finish": false,
+          "focus": "Humanitarian Basics, first half"
         }
       ],
-      "studyMinutes": 155,
+      "studyMinutes": 182,
       "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
       "categories": [
         "war"
@@ -1168,15 +979,15 @@
       "fields": "source, assessment_time, geometry_version, control_category, region, source_confidence",
       "learn": [
         [
-          "C02",
-          "Analyze actors, context, and changing conflict dynamics."
+          "C05",
+          "Keep source date, confidence, and contested assessments explicit in the comparison."
         ],
         [
-          "C09",
-          "Classify incoming assessments consistently."
+          "C06",
+          "State what the public comparison does and does not establish about civilian staff exposure or service continuity."
         ]
       ],
-      "overlap": "Conflict analysis + consistent incident information turn public assessments into a change map.",
+      "overlap": "Contextual risk assessment identifies what changed between reports. Staff safety awareness helps qualify the implications.",
       "deliverable": "A current assessed-frontline snapshot with a 7- or 30-day comparison.",
       "steps": [
         "Choose one ongoing conflict and two dated public assessments.",
@@ -1205,17 +1016,18 @@
       ],
       "study": [
         {
-          "course": "C02",
-          "minutes": 65,
-          "finish": true
-        },
-        {
           "course": "C37",
           "minutes": 120,
           "finish": true
+        },
+        {
+          "course": "C42",
+          "minutes": 45,
+          "finish": false,
+          "focus": "Humanitarian Basics, second half"
         }
       ],
-      "studyMinutes": 185,
+      "studyMinutes": 165,
       "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
       "categories": [
         "war"
@@ -1425,15 +1237,15 @@
       "fields": "incident_id, observation_time, publication_time, cutoff_time, report_age_hours, personnel, aircraft_count, missing_field",
       "learn": [
         [
-          "C10",
-          "Retain the observation and publication times of reports."
+          "C32",
+          "Assign report ownership, reporting period, and handoff dates according to ICS roles."
         ],
         [
-          "C09",
-          "Manage incident information without replacing missing values with zero."
+          "C22",
+          "Flag which response components are affected by missing or outdated resource reports."
         ]
       ],
-      "overlap": "Reporting timestamps + information management reveal where the operating picture is incomplete.",
+      "overlap": "Reporting responsibilities and response dependencies show why the age of a resource report matters.",
       "deliverable": "A report-freshness map that exposes missing or outdated staffing and aviation information.",
       "steps": [
         "Reuse the Day 6 incident table and retain both observation and publication times.",
@@ -1613,12 +1425,13 @@
           "finish": false
         },
         {
-          "course": "C16",
-          "minutes": 60,
-          "finish": false
+          "course": "C42",
+          "minutes": 75,
+          "finish": false,
+          "focus": "International legal framework and cross-cutting issues"
         }
       ],
-      "studyMinutes": 180,
+      "studyMinutes": 195,
       "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
       "categories": [
         "fire",
@@ -1637,19 +1450,19 @@
       "fields": "incident_id, report_time, cumulative_cost, cost_revision, personnel, crews, engines, currency",
       "learn": [
         [
-          "C25",
-          "Reconcile emergency budgets, spending, and financial revisions."
+          "C43",
+          "Distinguish reported costs and accruals from actual cash timing, and flag items the source cannot resolve."
         ],
         [
           "C35",
-          "Connect field logistics responsibilities with accountable resource costs."
+          "Relate field resource assignments to the cost drivers that the incident actually reports."
         ]
       ],
-      "overlap": "Emergency budgeting + logistics accountability create a dated cost/resource review.",
+      "overlap": "Financial statements clarify the timing of cost and cash. Logistics reporting connects those amounts to resource assignments.",
       "deliverable": "A suppression-cost burn-rate graphic for selected summer 2026 fires.",
       "steps": [
         "Pair dated cumulative cost reports and flag revisions.",
-        "Compute interval-average spending without treating a negative revision as a refund.",
+        "Compute average reported cost per interval and flag revisions. Track cash payment dates only when the source provides them.",
         "Align costs with resource assignments and changes in incident scale."
       ],
       "practice": "Differencing cumulative series, interval measures, aligned time panels.",
@@ -1685,12 +1498,13 @@
           "finish": true
         },
         {
-          "course": "C16",
-          "minutes": 60,
-          "finish": true
+          "course": "C42",
+          "minutes": 75,
+          "finish": false,
+          "focus": "Humanitarian financing and grant proposal development"
         }
       ],
-      "studyMinutes": 180,
+      "studyMinutes": 195,
       "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
       "categories": [
         "fire",
@@ -1749,9 +1563,15 @@
           "course": "C31",
           "minutes": 120,
           "finish": false
+        },
+        {
+          "course": "C42",
+          "minutes": 45,
+          "finish": false,
+          "focus": "Humanitarian project cycle"
         }
       ],
-      "studyMinutes": 120,
+      "studyMinutes": 165,
       "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
       "categories": [
         "fire",
@@ -1815,9 +1635,15 @@
           "course": "C31",
           "minutes": 120,
           "finish": false
+        },
+        {
+          "course": "C42",
+          "minutes": 60,
+          "finish": false,
+          "focus": "Safety, security, and duty of care"
         }
       ],
-      "studyMinutes": 120,
+      "studyMinutes": 180,
       "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
       "categories": [
         "fire",
@@ -1881,9 +1707,15 @@
           "course": "C31",
           "minutes": 120,
           "finish": true
+        },
+        {
+          "course": "C42",
+          "minutes": 45,
+          "finish": true,
+          "focus": "Information and data, then professionalism"
         }
       ],
-      "studyMinutes": 120,
+      "studyMinutes": 165,
       "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
       "categories": [
         "fire",
@@ -1903,11 +1735,11 @@
       "learn": [
         [
           "C30",
-          "Connect transport bottlenecks with disrupted flow."
+          "Connect additional days at sea with the civilian transport bottleneck."
         ],
         [
-          "C21",
-          "Make financial and operational trade-offs explicit."
+          "C25",
+          "Build a cost baseline and a sensitivity range with stated fuel, time, and price assumptions."
         ]
       ],
       "overlap": "Supply-chain flow + risk trade-offs produce a transparent rerouting scenario.",
@@ -1963,12 +1795,12 @@
       "fields": "incident_id, domain, asset_id, event_time, published_time, ingested_time, status, evidence_source, geometry_precision",
       "learn": [
         [
-          "C09",
-          "Preserve classification, evidence, and outcome history."
+          "C42",
+          "Apply the information management and duty-of-care modules to source provenance, revision history, and what the public ledger exposes."
         ],
         [
           "C34",
-          "Use information systems and logistics technology for decision support."
+          "Use logistics information-system concepts to make status and evidence searchable."
         ]
       ],
       "overlap": "Incident information management + logistics systems thinking define the app requirements.",
@@ -2030,11 +1862,11 @@
       "learn": [
         [
           "C30",
-          "Identify the stage limiting supply-chain flow."
+          "Find the supply-chain stage limiting flow by using compatible inputs and time windows."
         ],
         [
-          "C27",
-          "Keep assistance quantities, timing, and destination requirements distinct."
+          "C42",
+          "Connect the bottleneck to a humanitarian project-cycle stage and the monitoring data needed to test it."
         ]
       ],
       "overlap": "Bottleneck analysis + delivery timing reveal a specific throughput constraint.",
@@ -2070,12 +1902,13 @@
       ],
       "study": [
         {
-          "course": "C03",
-          "minutes": 120,
-          "finish": false
+          "course": "C13",
+          "minutes": 155,
+          "finish": true,
+          "focus": "Complete the curriculum on legal status, identification, prevention, and protection."
         }
       ],
-      "studyMinutes": 120,
+      "studyMinutes": 155,
       "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
       "categories": [
         "war",
@@ -2091,23 +1924,23 @@
       "mode": "Current operations / planning",
       "cadence": "Each WHO or health-cluster reporting release; coverage-through date always visible.",
       "metric": "Operational, partially operational, non-operational, and unknown service units; staffed beds only when a compatible source reports them.",
-      "fields": "region, facility_or_unit_id, assessment_date, functionality, service_type, staffed_beds_if_reported, unknown_status",
+      "fields": "region, facility_or_unit_id, assessment_date, functionality, service_type, staffed_beds_if_reported, access_barrier_if_reported, denominator, unknown_status",
       "learn": [
         [
-          "C03",
-          "Identify access constraints, coordination barriers, and operational adaptations."
+          "C12",
+          "Distinguish physical facility presence, functionality, and care that people can reach."
         ],
         [
-          "C12",
-          "Distinguish healthcare functionality from physical facility presence."
+          "C13",
+          "Label separately documented legal or eligibility barriers and preserve unknown coverage and denominators."
         ]
       ],
-      "overlap": "Humanitarian access + healthcare constraints explain operational service availability.",
-      "deliverable": "A conflict-health capacity snapshot with explicit missing and outdated assessments.",
+      "overlap": "Health-response reporting measures usable capacity. Statelessness training helps identify eligibility barriers as a separate evidence question.",
+      "deliverable": "A conflict-health capacity graphic with a separate panel for documented enrollment or documentation barriers.",
       "steps": [
         "Select one current HeRAMS or health-cluster report.",
         "Extract consistent regional functionality and service availability categories.",
-        "Show the assessment date, denominator, and unknown share."
+        "Place documented enrollment or documentation rules alongside the capacity chart. Keep capacity and access denominators separate."
       ],
       "practice": "Category denominators, freshness labels, spatial aggregation, capacity charts.",
       "data": [
@@ -2120,9 +1953,9 @@
           "https://data.humdata.org/"
         ]
       ],
-      "check": "Facility count, staffed beds, operating rooms, and surgical throughput are different capacities.",
+      "check": "Facility count and staffed beds measure different capacities. Nationality, documentation, eligibility, and ability to reach care are distinct.",
       "dependency": "Days 4, 23",
-      "gate": "If only regional aggregates are public, build the regional product; do not invent facility coordinates or bed counts.",
+      "gate": "Show only aggregated public data. Record access requirements as documented and leave counts unknown if the source provides no compatible denominator or no access assessment.",
       "scope": "One region and one reporting period; use regional aggregates if facility detail is unavailable.",
       "originalDay": 9,
       "dependencies": [
@@ -2133,14 +1966,8 @@
         90,
         120
       ],
-      "study": [
-        {
-          "course": "C03",
-          "minutes": 120,
-          "finish": true
-        }
-      ],
-      "studyMinutes": 120,
+      "study": [],
+      "studyMinutes": 0,
       "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
       "categories": [
         "war",
@@ -2352,19 +2179,19 @@
       "learn": [
         [
           "C29",
-          "Define essential functions, reconstitution roles, phases, and return-to-service requirements."
+          "Define essential functions, reconstitution roles, and the requirements to restore service."
         ],
         [
-          "C16",
-          "Identify public/private providers and operational dependencies in fragile settings."
+          "C24",
+          "Add a funding-dependency column that distinguishes documented sources and disbursements from scenario assumptions."
         ]
       ],
-      "overlap": "Reconstitution planning + provider dependencies turn documented disruption into a recovery sequence.",
-      "deliverable": "A regional service-restoration review showing which functions are operating, constrained, or awaiting a dependency.",
+      "overlap": "Reconstitution planning sets the restoration sequence. Financing analysis identifies which dependencies need confirmed funding before work can proceed.",
+      "deliverable": "A regional restoration timeline and a dependency matrix that identifies confirmed versus assumed funding needs.",
       "steps": [
         "Reuse public conflict assessments and the Day 24–25 service/power records for one bounded region.",
         "Compare two dated functionality assessments and record actual reopening intervals; assign dependency owners only where documented.",
-        "Publish a restoration timeline and a clearly labeled planning matrix for unresolved staffing, power, transport, or supplier needs."
+        "Publish the restoration timeline and a planning matrix. Mark whether each staffing, power, transport, or financing dependency is documented or a modeled assumption."
       ],
       "practice": "Event-history tables, interval censoring, service-status maps, dependency matrices, scenario labeling.",
       "data": [
@@ -2536,27 +2363,25 @@
       "topic": ""
     }
   ],
-  "studyTotalMinutes": 3455,
+  "studyTotalMinutes": 3782,
   "rules": [
     "Two applied learning sources per day; complete them first, then reuse them without retaking.",
-    "Short videos/guides are learning resources, not standalone professional certifications.",
-    "Long courses are split into study sessions; only the finishing day is a planned credential milestone.",
+    "Mobile guides and curriculum completions are recorded as learning. Assessed certificate milestones require passing the provider's assessment.",
+    "Schedule courses under three hours in one day. Split courses advertised at three hours or longer. Finish required assessments before applying the course.",
     "Times are planning estimates. Allow 20–40 minutes for exams, account setup, and completion records when needed.",
     "If a course takes longer, use the next small-build day to finish it; postpone dependent analysis until completion.",
     "Course content supplies operational context; GIS, statistics, programming, and database techniques are separate project practice.",
     "Continuity directive reviews are reading, not certificates. Understand COOP and both directives before starting IS-545.A; extend the review if needed."
   ],
   "audit": {
-    "checked": "2026-11-24",
-    "formalPrerequisites": "Seven retained FEMA courses list no prerequisite / no pre-course assignment. Reconstitution Planning requires COOP and FCD 1/2 knowledge: Introduction to Continuity (Day 8), directive reviews (Days 14–15), then IS-545.A (Days 26–28). This is a knowledge-preparation plan, not a claim of portal-enforced clearance.",
-    "portalLimit": "DisasterReady and Wildland Fire Learning Portal descriptions were reviewed earlier; this audit could not independently reopen the selected portal pages. Confirm prerequisites, availability, time, and completion rules on enrollment.",
-    "pedagogicalOrder": "Reporting before incident analysis; short supply introduction before IS-238 and IS-52; ICS before resource planning; S-110 before S-190 and L-180; simple charts before joins, APIs, and apps.",
+    "checked": "2026-12-01",
+    "formalPrerequisites": "Seven retained FEMA courses list no prerequisite / no pre-course assignment. Reconstitution Planning requires COOP and FCD 1/2 knowledge: Introduction to Continuity (Day 9), directive reviews (Days 14–15), then IS-545.A (Days 26–28). This is a knowledge-preparation plan, not a claim of portal-enforced clearance.",
+    "portalLimit": "Reviewed all ten retained DisasterReady listings in signed-in Safari. The existing NWCG and FEMA sequence and their prior prerequisite review are carried forward.",
+    "pedagogicalOrder": "Complete the short response and funding courses before applying them. Follow required assessment gates, including the ordered Financial Management Essentials sequence. ICS precedes resource planning, and S-110 precedes S-190 and L-180.",
     "removedFema": [
       "IS-75: Military Resources in Emergency Management"
     ],
-    "optional": [
-      "C14"
-    ],
+    "optional": [],
     "reconstitutionKnowledgeCheckpoint": "Explain essential functions, continuity responsibilities, operational dependencies, and reconstitution roles/return-to-service requirements before Day 26. Extend reading if unclear.",
     "verificationSources": [
       [
@@ -2603,6 +2428,25 @@
         "Security certificate (about 3h)",
         "https://www.disasterready.org/free-certificate-security-risk-management"
       ]
+    ],
+    "removedDisasterReady": [
+      "Humanitarian Basics",
+      "Building Conflict Sensitive Interventions for Management and Support Staff",
+      "Unlocking Humanitarian Access",
+      "Negotiating for Humanitarian Access",
+      "Achieving Safe Operations Through Acceptance: Challenges and Opportunities for Security Risk Management",
+      "Kidnapping and Hostage Survival",
+      "Introduction to Travel Safety and Personal Security",
+      "Protection in Humanitarian Action",
+      "Human Trafficking in Emergencies",
+      "Private Sector Engagement in Fragile and Conflict-Affected Areas",
+      "From Contributors to Co-Producers: a Guide to Participatory Production",
+      "Introduction to Cash and Voucher Assistance (CVA)",
+      "Cash for Work (CFW)",
+      "Humanitarian Action & Risk Management",
+      "Understanding Restricted Funds",
+      "Good Shelter Distributions",
+      "Logistics and Supply Chains in Emergencies"
     ]
   }
 }
