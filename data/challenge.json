@@ -368,41 +368,49 @@
   "days": [
     {
       "day": 1,
-      "short": "Combat-loss outcome chart",
-      "title": "Documented equipment losses: what is destroyed, damaged, or captured?",
-      "format": "Static ranked bar chart + small evidence table",
-      "mode": "Current operations / after-action review",
-      "cadence": "At each source update; maintain revisions and a fixed publication cutoff.",
-      "metric": "Distinct documented equipment losses by type, outcome, side, and period; independently evidenced minima versus separately labeled official claims.",
-      "fields": "record_id, equipment_class, event_date_precision, evidence_date, outcome, evidence_URL, duplicate_group, claim_source",
+      "short": "Weekly IFV & military loss trends",
+      "title": "How did documented IFV losses and military deaths change by week?",
+      "format": "Weekly trend chart with a panel for each side and an aggregate CSV",
+      "mode": "Historical after-action review",
+      "cadence": "Fixed study window. Record the source snapshot and preserve revisions.",
+      "metric": "Weekly net Oryx IFV record additions and named military deaths by recorded death date, for Russia and Ukraine.",
+      "fields": "week_start, week_end, russia_ifv_net_added, ukraine_ifv_net_added, russia_military_deaths, ukraine_military_deaths, russia_ifv_cumulative, ukraine_ifv_cumulative",
       "learn": [
         [
           "C10",
-          "Report evidence, dates, and uncertainty consistently."
+          "Record the two date conventions, source snapshot, and limits of public coverage."
         ],
         [
           "C09",
-          "Classify and deduplicate loss outcomes."
+          "Filter to one equipment category and reconcile weekly changes to the ending snapshot."
         ]
       ],
-      "overlap": "Consistent reporting + incident classification produce a defensible loss count.",
-      "deliverable": "One equipment class, one bounded historical period, 20–30 documented records, one loss-outcome chart.",
+      "overlap": "Consistent reporting and record classification make the weekly comparison traceable.",
+      "deliverable": "Two aligned weekly overlays for Russia and Ukraine covering February 2022 to February 2026, with the source counts and a short interpretation.",
       "steps": [
-        "Create a spreadsheet and GitHub repository; retain source links and observation dates.",
-        "Deduplicate a small permitted sample and classify loss outcomes.",
-        "Export one chart, its source table, and a three-sentence interpretation."
+        "Use the same Oryx IFV category for both sides. Difference successive week-end snapshots and retain negative revisions.",
+        "Match the named military death counts to the same Thursday–Wednesday weeks. Use full weeks through February 25, 2026.",
+        "Plot each side on common dates and scales. Export the chart and weekly counts."
       ],
-      "practice": "Data cleaning, categorical charts, CSV, GitHub commit; no database or app.",
+      "practice": "Date alignment, snapshot differencing, source reconciliation, and dual-axis charting.",
       "data": [
         [
-          "Oryx documented equipment-loss inventory",
-          "https://www.oryxspioenkop.com/2022/02/attack-on-europe-documenting-equipment.html"
+          "Oryx snapshot archive",
+          "https://github.com/leedrake5/Russia-Ukraine/tree/47b3a61203b032445d7961bd0703da8822a92395/data/byType"
+        ],
+        [
+          "Mediazona and BBC Russian named military deaths",
+          "https://en.zona.media/article/2022/05/20/casualties_eng"
+        ],
+        [
+          "UA/200 recorded deaths by week",
+          "https://ua200.observer/"
         ]
       ],
-      "check": "Documented losses are a minimum, not total losses. Do not compute a loss percentage without a defensible starting inventory.",
+      "check": "IFV additions use snapshot dates and can lag events. Named deaths use recorded death dates and cover multiple military branches. Read each series on its labeled scale.",
       "dependency": "No earlier project required.",
-      "gate": "Check the source’s current coverage and reuse terms. Do not fill missing photographs or locations with guesses.",
-      "scope": "One class and one chart. Expand to a map on Day 8; never present the sample as total war losses.",
+      "gate": "Keep dates and source definitions explicit. Use aggregate counts and report how corrections affect the IFV series.",
+      "scope": "209 complete weeks. One equipment category and one overlay per side.",
       "originalDay": 7,
       "dependencies": [],
       "buildMinutes": [
