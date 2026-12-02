@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowUpRight, ArrowRight, BookOpen, Check, ChevronRight, Compass, Download, ExternalLink, Flame, Layers3, LayoutGrid, LockKeyhole, Map, Menu, Plus, Search, Shield, Sprout, Truck, Upload, X } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, BookOpen, Check, ChevronRight, Compass, Download, ExternalLink, Flame, Layers3, LayoutGrid, LockKeyhole, Map, Maximize, Menu, Minus, Plus, Search, Shield, Sprout, Truck, Upload, X } from 'lucide-react';
 import './styles.css';
 
 type Category = 'fire' | 'logistics' | 'war' | 'other';
@@ -75,9 +75,64 @@ function Preview({project,large=false}:{project:Project;large?:boolean}) {
     <span className="preview-day">{String(project.day).padStart(2,'0')}</span>
   </div>;
 }
-function ArtifactImage({url,project,compact=false}:{url:string;project:Project;compact?:boolean}) {
+function ArtifactImage({url,project,onLoad}:{url:string;project:Project;onLoad?:()=>void}) {
   const [failed,setFailed] = useState(false);
-  return !failed ? <div className="artifact-image"><img src={url} alt={`Published artifact for ${project.short}`} onError={()=>setFailed(true)}/></div> : <div className="artifact-link"><Layers3/><p>Project artifact</p>{!compact&&<a className="button primary" href={url} target="_blank" rel="noreferrer">Open artifact <ArrowUpRight size={16}/></a>}</div>;
+  return !failed ? <div className="artifact-image"><img src={url} alt={`Published artifact for ${project.short}`} onLoad={onLoad} onError={()=>setFailed(true)}/></div> : <div className="artifact-link"><Layers3/><p>Project artifact</p></div>;
+}
+function ArtifactViewer({ url, project, onClose }: { url: string; project: Project; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [zoom, setZoom] = useState(1);
+
+  useEffect(() => {
+    const viewer = dialog.current;
+    viewer?.showModal();
+    return () => viewer?.close();
+  }, []);
+
+  return (
+    <dialog className="artifact-viewer" aria-labelledby="artifact-viewer-title" ref={dialog}
+      onClose={onClose} onKeyDown={event => event.stopPropagation()}>
+      <header className="artifact-viewer-toolbar">
+        <h2 id="artifact-viewer-title">{project.short}</h2>
+        <div className="artifact-viewer-controls">
+          <button className="icon-button" aria-label="Zoom out" disabled={zoom === 1} onClick={() => setZoom(zoom - 0.5)}>
+            <Minus size={18} aria-hidden="true"/>
+          </button>
+          <output aria-label="Chart zoom" aria-live="polite">{zoom}×</output>
+          <button className="icon-button" aria-label="Zoom in" disabled={zoom === 4} onClick={() => setZoom(zoom + 0.5)}>
+            <Plus size={18} aria-hidden="true"/>
+          </button>
+          <button className="button secondary" onClick={() => setZoom(1)}>Fit width</button>
+          <button className="icon-button" aria-label="Close chart viewer" onClick={() => dialog.current?.close()}>
+            <X size={20} aria-hidden="true"/>
+          </button>
+        </div>
+      </header>
+      <div className="artifact-viewer-scroll" tabIndex={0} role="region" aria-label="Scrollable chart">
+        <img src={url} alt={`Published artifact for ${project.short}`} style={{ width: `${zoom * 100}%` }}/>
+      </div>
+    </dialog>
+  );
+}
+function PublishedArtifact({ url, project, sourceUrl }: { url: string; project: Project; sourceUrl: string }) {
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const [viewerOpen, setViewerOpen] = useState(false);
+
+  return <>
+    <div className="artifact-actions">
+      {imageLoaded && <button className="button primary" onClick={() => setViewerOpen(true)}>
+        View chart <Maximize size={16} aria-hidden="true"/>
+      </button>}
+      <a className={`button ${imageLoaded ? 'secondary' : 'primary'}`} href={url} target="_blank" rel="noreferrer">
+        Open original <ArrowUpRight size={17} aria-hidden="true"/>
+      </a>
+      {sourceUrl && <a className="button secondary" href={sourceUrl} target="_blank" rel="noreferrer">
+        View source <ExternalLink size={15} aria-hidden="true"/>
+      </a>}
+    </div>
+    <ArtifactImage url={url} project={project} onLoad={() => setImageLoaded(true)}/>
+    {viewerOpen && <ArtifactViewer url={url} project={project} onClose={() => setViewerOpen(false)}/>}
+  </>;
 }
 function PublishedSummary({ summary }: { summary: string }) {
   const content: React.ReactNode[] = [];
@@ -87,7 +142,7 @@ function PublishedSummary({ summary }: { summary: string }) {
     const [citation, label, url] = match;
     content.push(summary.slice(previousEnd, match.index));
     content.push(
-      <a key={match.index} href={url} target="_blank" rel="noreferrer" style={{ textDecoration: 'underline' }}>
+      <a key={match.index} href={url} target="_blank" rel="noreferrer">
         {label}
       </a>,
     );
@@ -174,7 +229,7 @@ function App() {
   const navigation = [{id:'overview' as View,label:'Overview',Icon:Compass},{id:'projects' as View,label:'Projects',Icon:LayoutGrid},{id:'roadmap' as View,label:'30-day roadmap',Icon:Map},{id:'learning' as View,label:'Learning & credentials',Icon:BookOpen}];
   const card=(project:Project)=><button key={project.day} className="project-card" onClick={()=>openProject(project)} style={categoryStyle(project.categories)}>
     <div className="category-rail"/>
-    {progress(project.day).published&&progress(project.day).artifact_url?<ArtifactImage url={progress(project.day).artifact_url} project={project} compact/>:<Preview project={project}/>}
+    {progress(project.day).published&&progress(project.day).artifact_url?<ArtifactImage url={progress(project.day).artifact_url} project={project}/>:<Preview project={project}/>}
     <div className="project-card-body"><div className="card-eyebrow"><span>DAY {String(project.day).padStart(2,'0')}</span><StatusBadge status={progress(project.day).status} published={Boolean(progress(project.day).published)}/></div><h3>{project.short}</h3><p>{progress(project.day).published&&progress(project.day).summary?progress(project.day).summary:project.deliverable}</p><div className="card-bottom"><CategoryBadge categories={project.categories}/><ArrowUpRight size={19}/></div></div>
   </button>;
   return <div className="app-shell">
@@ -226,7 +281,7 @@ function App() {
     </div>
     {current&&currentProgress&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)closeProject();}}><section className="project-dialog" role="dialog" aria-modal="true" aria-labelledby="project-title"><div className="dialog-top"><span className="section-kicker">FIELD REPORT / DAY {String(current.day).padStart(2,'0')}</span><button className="icon-button" aria-label="Close project" onClick={closeProject}><X size={22}/></button></div><div className="dialog-title"><CategoryBadge categories={current.categories}/><h2 id="project-title">{current.title}</h2><StatusBadge status={currentProgress.status} published={Boolean(currentProgress.published)}/></div>
       {editor&&draft?<form className="editor-form" onSubmit={saveProject}><div className="form-pair"><label>Project status<select value={draft.status} onChange={e=>setDraft({...draft,status:e.target.value as Status,published:e.target.value==='complete'?draft.published:0})}>{(['planned','in-progress','complete'] as Status[]).map(s=><option key={s} value={s}>{statusNames[s]}</option>)}</select></label><label>Artifact / demo URL<input type="text" value={draft.artifact_url} onChange={e=>setDraft({...draft,artifact_url:e.target.value})} placeholder="https://… or upload below"/></label></div><label className="upload-area"><Upload size={19}/><span>{busy?'Working…':'Upload a project file'}<small>PNG, JPEG, WebP, PDF · up to 8 MB</small></span><input type="file" accept="image/png,image/jpeg,image/webp,application/pdf" disabled={busy} onChange={e=>{if(e.target.files?.[0])upload(e.target.files[0]);}}/></label><label>Public project write-up<textarea rows={5} value={draft.summary} onChange={e=>setDraft({...draft,summary:e.target.value})} placeholder="Explain the finding and how you reached it. Cite sources with [name](https://…)." maxLength={5000}/></label><div className="form-pair"><label>GitHub source URL<input value={draft.repo_url} onChange={e=>setDraft({...draft,repo_url:e.target.value})} placeholder="https://github.com/…"/></label><label>Evidence / data source URL<input value={draft.evidence_url} onChange={e=>setDraft({...draft,evidence_url:e.target.value})} placeholder="https://…"/></label></div><label>Private progress notes<textarea rows={3} value={draft.notes||''} onChange={e=>setDraft({...draft,notes:e.target.value})} placeholder="Keep working notes here. Only visible in owner mode." maxLength={15000}/></label><label className="publish-check"><input type="checkbox" checked={Boolean(draft.published)} onChange={e=>setDraft({...draft,published:e.target.checked?1:0})}/><span>Publish this completed project<small>Requires a completed status and an artifact. Draft notes remain private.</small></span></label><div className="form-actions"><button className="button secondary" type="button" onClick={()=>setEditor(false)}>Cancel</button><button className="button primary" disabled={busy} type="submit">{busy?'Saving…':'Save project'}<Check size={16}/></button></div></form>:<>
-        {currentProgress.published&&currentProgress.artifact_url?<><ArtifactImage url={currentProgress.artifact_url} project={current}/><div className="artifact-actions"><a className="button primary" href={currentProgress.artifact_url} target="_blank" rel="noreferrer">Open published artifact <ArrowUpRight size={17}/></a>{currentProgress.repo_url&&<a className="button secondary" href={currentProgress.repo_url} target="_blank" rel="noreferrer">View source <ExternalLink size={15}/></a>}</div><PublishedSummary summary={currentProgress.summary}/></>:<div className="planned-notice"><Layers3 size={21}/><div><strong>{currentProgress.status==='complete'?'Complete · awaiting publication':currentProgress.status==='in-progress'?'This project is underway.':'This is a planned project.'}</strong><p>{current.deliverable}</p></div></div>}
+        {currentProgress.published&&currentProgress.artifact_url?<><PublishedArtifact key={currentProgress.artifact_url} project={current} url={currentProgress.artifact_url} sourceUrl={currentProgress.repo_url}/><PublishedSummary summary={currentProgress.summary}/></>:<div className="planned-notice"><Layers3 size={21}/><div><strong>{currentProgress.status==='complete'?'Complete · awaiting publication':currentProgress.status==='in-progress'?'This project is underway.':'This is a planned project.'}</strong><p>{current.deliverable}</p></div></div>}
         <div className="brief-grid"><div><span className="section-kicker">THE OUTPUT</span><p>{current.format}</p></div><div><span className="section-kicker">THE BUILD BUDGET</span><p>{minutes(current.studyMinutes)} study + {minutes(current.buildMinutes[0])}–{minutes(current.buildMinutes[1])} build</p></div></div><div className="brief-section"><span className="section-kicker">LEARNING → APPLICATION</span>{current.learn.map(([id,concept])=><div className="source-row" key={id}><BookOpen size={17}/><div><a href={courseById[id].url} target="_blank" rel="noreferrer">{cleanTitle(courseById[id].title)}<ArrowUpRight size={14}/></a><p>{concept}</p><small>Planned finish · Day {courseById[id].plannedFinish} · reuse thereafter</small></div></div>)}</div>
         {current.study.length > 0 && (
           <div className="brief-section">
