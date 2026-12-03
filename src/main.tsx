@@ -16,7 +16,7 @@ const labels: Record<Category,string> = {fire:'Fire',logistics:'Logistics',war:'
 const colors: Record<Category,string> = {fire:'#dd672f',logistics:'#ca9e39',war:'#3c6a50',other:'#a18c6b'};
 const icons = {fire:Flame,logistics:Truck,war:Shield,other:Sprout};
 const statusNames = {planned:'Planned','in-progress':'In progress',complete:'Complete'};
-const preliminaryProjects: {id:string; title:string; summary:string; categories:Category[]; mapLabel:string; mapUrl:string; sourceUrl:string}[] = [
+const preliminaryProjects: {id:string; title:string; summary:string; categories:Category[]; mapLabel:string; mapUrl:string; sourceUrl:string; hidden?:boolean}[] = [
   {
     id: 'boise-fire-archive',
     title: 'Boise Fire Archive',
@@ -28,6 +28,7 @@ const preliminaryProjects: {id:string; title:string; summary:string; categories:
   },
   {
     id: 'hormuz-maritime-replay',
+    hidden: true,
     title: 'Hormuz Maritime Replay',
     summary: 'Replay the 2026 disruption to commercial shipping through the Strait of Hormuz. Compare port traffic against pre-conflict averages and explore archived incident reports and seafarer evacuations.',
     categories: ['logistics', 'war'],
@@ -36,6 +37,7 @@ const preliminaryProjects: {id:string; title:string; summary:string; categories:
     sourceUrl: 'https://github.com/elijahrha-micro1/hormuz-maritime-pilot',
   },
 ];
+const listedPreliminaryProjects = preliminaryProjects.filter(project => !project.hidden);
 const empty = (day:number):Progress => ({day,status:'planned',published:0,summary:'',notes:'',artifact_url:'',repo_url:'',evidence_url:''});
 const cleanTitle = (title:string) => title.replace(/^(FEMA|NWCG)\s+[A-Z]+-[\d.A-Z]+:\s*/, '').replace(/ \(Online\).*$/, '');
 const minutes = (value:number) => value >= 60 ? `${Math.floor(value/60)}h${value%60 ? ` ${value%60}m` : ''}` : `${value}m`;
@@ -223,7 +225,7 @@ function App() {
   useEffect(()=>{refresh().catch(e=>setFailure(e.message));},[]);
   const loaded = Boolean(portfolio);
   useEffect(() => {
-    const anchor = preliminaryProjects.find(project => location.hash === '#' + project.id);
+    const anchor = listedPreliminaryProjects.find(project => location.hash === '#' + project.id);
     if (loaded && anchor) document.getElementById(anchor.id)?.scrollIntoView();
   }, [loaded, view]);
   useEffect(()=>{const pop=()=>{const query=new URLSearchParams(location.search);setView(viewFromUrl());setSelected(Number(query.get('day'))||null);setEditor(false);};window.addEventListener('popstate',pop);return()=>window.removeEventListener('popstate',pop);},[]);
@@ -249,7 +251,7 @@ function App() {
   const searchTerm = search.trim().toLowerCase();
   const matchesCategory = (categories:Category[]) => filter === 'all' ||
     (filter === 'mixed' ? categories.length > 1 : categories.includes(filter as Category));
-  const visiblePreliminary = preliminaryProjects.filter(project => matchesCategory(project.categories) &&
+  const visiblePreliminary = listedPreliminaryProjects.filter(project => matchesCategory(project.categories) &&
     `${project.title} ${project.summary} GIS map`.toLowerCase().includes(searchTerm));
   const filtered = projects.filter(project =>
     matchesCategory(project.categories) &&
@@ -327,7 +329,7 @@ function App() {
           </section>}
           <section className="preliminary-section">
             <h2>Preliminary projects</h2>
-            {preliminaryProjects.map(project => <PreliminaryProject key={project.id} project={project}/>)}
+            {listedPreliminaryProjects.map(project => <PreliminaryProject key={project.id} project={project}/>)}
           </section>
         </>}
         {view === 'projects' && <>
