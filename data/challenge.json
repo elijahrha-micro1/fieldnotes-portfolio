@@ -1,5 +1,5 @@
 {
-  "version": "sequenced-2026-12-01-retained-courses",
+  "version": "sequenced-2026-12-05-abridged-block",
   "courses": [
     {
       "id": "C05",
@@ -22,7 +22,7 @@
       "duration": "2h 35m",
       "kind": "Assessed certificate + badge",
       "focus": "Travel, vehicles, field communications, high-risk environments, and inclusion; ten short courses plus a test.",
-      "plannedFinish": 4,
+      "plannedFinish": null,
       "studyMinutes": 155,
       "prerequisiteStatus": "The ten courses precede the 30-question test. Allow 30 minutes for the test.",
       "credential": "Assessed certificate and digital badge; only earned after all required courses and assessment are passed.",
@@ -87,7 +87,7 @@
       "duration": "10m",
       "kind": "Mobile guide / online class",
       "focus": "Operational risks and selecting or engaging externally funded partner organizations.",
-      "plannedFinish": 3,
+      "plannedFinish": null,
       "studyMinutes": 10,
       "prerequisiteStatus": "Reviewed the signed-in course details. Check the portal for current completion requirements.",
       "credential": "Short learning resource; do not count as a standalone professional certification.",
@@ -337,7 +337,7 @@
     {
       "title": "Quick starts",
       "range": "Days 1–5",
-      "skill": "Start with the retained short courses and complete the personal safety assessment"
+      "skill": "Start with small builds, then combine response planning and financing in one case study"
     },
     {
       "title": "Core credentials",
@@ -509,196 +509,84 @@
     },
     {
       "day": 3,
-      "short": "Funding-gap graphic",
-      "title": "Which response requirements are funded, and which funds are restricted?",
-      "format": "Funding requirement / received / shortfall bars",
-      "mode": "Planning / allocation",
-      "cadence": "On new financing and cost reports; each figure retains its own date.",
-      "metric": "Reported requirement, funding received, and gap for one matching response-plan scope; restrictions only where disclosed.",
-      "fields": "plan, requirements, reported_funding, reporting_date, cash_available_if_known, restriction, daily_cost_assumption",
+      "short": "Hurricane Melissa recovery funding",
+      "title": "What would you fund first after Hurricane Melissa?",
+      "format": "One funding-gap bar and a short decision note",
+      "mode": "Recovery planning",
+      "cadence": "Snapshot from the IFRC update of October 27, 2026.",
+      "metric": "IFRC appeal requirement and funded share, with the remaining share calculated from the same update.",
+      "fields": "appeal_chf, funded_percent, funding_gap_percent, proposed_activity, units, assumed_cost_per_unit, funding_route",
       "learn": [
         [
-          "C25",
-          "Reconcile the response-plan requirement and received amounts on the same cutoff date."
+          "C22",
+          "Choose a recovery activity for farming or fishing households and name the partner who would deliver it."
         ],
         [
-          "C20",
-          "Add a small partner risk table showing disclosed restrictions, verification needs, and ownership."
+          "C25",
+          "Estimate one cost as units times cost per unit. Label the assumption and keep its currency explicit."
+        ],
+        [
+          "C24",
+          "Identify a funding route that fits the activity and explain who can apply or deliver it."
         ]
       ],
-      "overlap": "Emergency budgeting measures the gap. Partner risk management identifies which uncertainties deserve follow-up.",
-      "deliverable": "A response-plan funding-gap graphic and a small funding-partner risk table.",
+      "overlap": "Prioritize a recovery activity, price it, and choose a funding route that can support it.",
+      "deliverable": "One funding-gap chart for the Red Cross Hurricane Melissa appeal in Jamaica, plus a short note on what you would fund first.",
       "steps": [
-        "Select one response plan and date from OCHA FTS.",
-        "Reconcile requirements and receipts; do not treat pledges as available cash.",
-        "Add a partner-risk table with the public evidence, disclosed restrictions, and unknowns."
+        "Chart the CHF 19 million appeal as 62.18% funded and 37.82% remaining on October 27, 2026.",
+        "Pick one way to help farming or fishing households restart work. Name who would deliver it and estimate one cost using a stated unit price.",
+        "Choose one funding route and explain why it fits the activity."
       ],
-      "practice": "Financial categories, bar-chart reconciliation, source logging.",
+      "practice": "Use one dated funding snapshot and label the assumptions behind your budget.",
       "data": [
         [
-          "OCHA FTS",
-          "https://fts.unocha.org/"
+          "IFRC one-year update and funding baseline",
+          "https://www.ifrc.org/press-release/hurricane-melissa-one-year-jamaica-red-cross-assists-91000-people-record-breaking"
+        ],
+        [
+          "IFRC Hurricane Melissa appeal",
+          "https://www.ifrc.org/emergency/jamaica-hurricane-melissa"
         ]
       ],
-      "check": "Funding coverage is not cash on hand or a measured operating runway.",
-      "dependency": "Days 1",
-      "gate": "If restrictions are not public, mark them unknown; never infer them from the funding-gap total.",
-      "scope": "Measured funding gap only; cash-runway modeling is an optional later extension.",
-      "originalDay": 19,
+      "check": "The funding gap covers the entire appeal. Budget your proposed activity separately.",
+      "dependency": "Day 2",
+      "gate": "If a unit price is unavailable, show the cost formula and label the price as an assumption.",
+      "scope": "One chart and a short decision note. Focus on restoring livelihoods in Jamaica.",
       "dependencies": [
-        1
+        2
       ],
       "buildMinutes": [
-        60,
-        90
+        45,
+        60
       ],
       "study": [
         {
-          "course": "C20",
-          "minutes": 10,
-          "finish": true,
-          "focus": "Funding partner risk and selection"
+          "course": "C22",
+          "minutes": 0,
+          "finish": false,
+          "review": true,
+          "focus": "Reuse Day 2 response planning."
         },
         {
           "course": "C25",
           "minutes": 60,
           "finish": true,
-          "focus": "Field budget and spending controls"
-        }
-      ],
-      "studyMinutes": 70,
-      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
-      "categories": [
-        "war",
-        "logistics"
-      ],
-      "topic": ""
-    },
-    {
-      "day": 4,
-      "short": "Medical evacuation queue",
-      "title": "Medical evacuation: how large is the queue and how quickly is it moving?",
-      "format": "Backlog timeline + departure flow bars",
-      "mode": "Current operations / planning",
-      "cadence": "Each WHO or health-cluster release, using matched dates.",
-      "metric": "Patients awaiting evacuation as a dated stock; patients evacuated per period as a flow; queue change only when stocks are comparable.",
-      "fields": "asof_date, awaiting_patients, evacuated_patients, period_start, period_end, companions, definitions, approval_stage_if_reported",
-      "learn": [
-        [
-          "C12",
-          "Identify documented security and access constraints in the aggregate patient queue."
-        ],
-        [
-          "C06",
-          "Distinguish transport, communications, and staff-safety constraints in the public reporting."
-        ]
-      ],
-      "overlap": "Healthcare access and field-safety reporting help explain where the aggregate queue accumulates.",
-      "deliverable": "A dated public evacuation backlog and departure-count chart; no clinical prioritization.",
-      "steps": [
-        "Extract a small, consistently defined public patient queue and departure series.",
-        "Separate patients, companions, and cumulative evacuations.",
-        "Chart the backlog and throughput; list transport or access constraints only when explicitly reported."
-      ],
-      "practice": "Stocks versus flows, date alignment, queue charts.",
-      "data": [
-        [
-          "WHO medical evacuation information",
-          "https://www.emro.who.int/opt/information-resources/medical-evacuation-of-patients-from-the-gaza-strip.html"
-        ],
-        [
-          "OCHA reported impacts",
-          "https://www.ochaopt.org/"
-        ]
-      ],
-      "check": "Backlog divided by recent departures is a scenario runway, not an observed median wait or a forecast.",
-      "dependency": "Days 2",
-      "gate": "If new referrals, deaths, or removals are unknown, do not claim the net queue-change mechanism is fully explained.",
-      "scope": "One queue chart. Defer clearance simulations until the inventory model is available.",
-      "originalDay": 14,
-      "dependencies": [
-        2
-      ],
-      "buildMinutes": [
-        90,
-        120
-      ],
-      "study": [
-        {
-          "course": "C06",
-          "minutes": 155,
-          "finish": true,
-          "focus": "Complete the ten safety modules, then take the 30-question test."
-        }
-      ],
-      "studyMinutes": 155,
-      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
-      "categories": [
-        "war",
-        "logistics"
-      ],
-      "topic": "Trauma & healthcare"
-    },
-    {
-      "day": 5,
-      "short": "Wildlife rescue surge",
-      "title": "Wildlife rescue surge: where do intake volumes exceed reported capacity?",
-      "format": "Intake/capacity bars + small resource-cost table",
-      "mode": "Planning / after-action review",
-      "cadence": "Published facility or agency reporting cycle; annual data remain explicitly historical.",
-      "metric": "Intakes by species group and period; admissions per facility; occupied places and utilization only with compatible capacity data.",
-      "fields": "facility, period, intake_species_group, admissions, discharges, staffed_capacity_if_reported, service_area",
-      "learn": [
-        [
-          "C22",
-          "Specify response components, dependencies, and service workload."
-        ],
-        [
-          "C25",
-          "Translate workload into a transparent resource and cost requirement."
-        ]
-      ],
-      "overlap": "Response workload + emergency budgeting turn rescue intake into a resource problem.",
-      "deliverable": "A wildlife rehabilitation surge and resource-gap graphic.",
-      "steps": [
-        "Choose a public agency snapshot or rehabilitation center annual report.",
-        "Plot intake volume and service locations at a suitable scale.",
-        "Add a capacity comparison only for facilities that publish compatible staffing or occupancy figures."
-      ],
-      "practice": "Facility joins, grouped bars, capacity denominators, reporting-period checks.",
-      "data": [
-        [
-          "CDFW rehabilitation reporting",
-          "https://wildlife.ca.gov/Conservation/Laboratories/Wildlife-Health/Rehab/Highlights"
-        ]
-      ],
-      "check": "Annual admissions per facility are workload, not simultaneous occupancy or proof of understaffing.",
-      "dependency": "Days 2, 3",
-      "gate": "The verified CDFW snapshot uses 2022 data. Use a newer sourced facility report if available; otherwise retain the historical year.",
-      "scope": "One published rehabilitation report. Use labeled scenarios when staffing or capacity is not public.",
-      "originalDay": 15,
-      "dependencies": [
-        2,
-        3
-      ],
-      "buildMinutes": [
-        90,
-        120
-      ],
-      "study": [
+          "focus": "Budget the activity and state your cost assumption."
+        },
         {
           "course": "C24",
           "minutes": 140,
           "finish": true,
-          "focus": "Complete the financing landscape video, webinar, and reading materials."
+          "focus": "Compare funding routes for the activity."
         }
       ],
-      "studyMinutes": 140,
-      "prerequisite": "Apply both linked sources only after their planned completion. The order between otherwise independent courses is a learning recommendation, not a provider requirement.",
+      "studyMinutes": 200,
+      "prerequisite": "Reuse the Day 2 response course. Allow one study session each for the two funding courses.",
       "categories": [
         "logistics"
       ],
-      "topic": "Conservation"
+      "topic": "Disaster recovery",
+      "endDay": 5
     },
     {
       "day": 6,
@@ -844,8 +732,8 @@
       "fields": "incident_id, IMO_number, event_date, report_date, location_precision, outcome, outcome_asof, attribution, attribution_source",
       "learn": [
         [
-          "C06",
-          "Code documented impacts on civilian crews and disruptions to communications when the source supports them."
+          "C22",
+          "Describe the documented disruption to civilian services and the response handoff it affected."
         ],
         [
           "C30",
@@ -991,8 +879,8 @@
           "Keep source date, confidence, and contested assessments explicit in the comparison."
         ],
         [
-          "C06",
-          "State what the public comparison does and does not establish about civilian staff exposure or service continuity."
+          "C22",
+          "Describe the documented disruption to civilian services and the response handoff it affected."
         ]
       ],
       "overlap": "Contextual risk assessment identifies what changed between reports. Staff safety awareness helps qualify the implications.",
@@ -1208,12 +1096,12 @@
         ]
       ],
       "check": "Exposure is not confirmed species mortality or habitat destruction. Designated habitat is not a complete species distribution.",
-      "dependency": "Days 5, 11",
+      "dependency": "Days 3, 11",
       "gate": "If 2026 validated boundaries are unavailable, choose a named historical fire and state the year prominently.",
       "scope": "One fire and one designated habitat layer; exposure is not mortality or validated burn severity.",
       "originalDay": 5,
       "dependencies": [
-        5,
+        3,
         11
       ],
       "buildMinutes": [
@@ -1962,12 +1850,12 @@
         ]
       ],
       "check": "Facility count and staffed beds measure different capacities. Nationality, documentation, eligibility, and ability to reach care are distinct.",
-      "dependency": "Days 4, 23",
+      "dependency": "Days 2, 23",
       "gate": "Show only aggregated public data. Record access requirements as documented and leave counts unknown if the source provides no compatible denominator or no access assessment.",
       "scope": "One region and one reporting period; use regional aggregates if facility detail is unavailable.",
       "originalDay": 9,
       "dependencies": [
-        4,
+        2,
         23
       ],
       "buildMinutes": [
@@ -2086,12 +1974,12 @@
         ]
       ],
       "check": "National clinician counts do not establish local available treatment slots. Queue clearance is not clinical recovery.",
-      "dependency": "Days 4, 7, 24, 25",
+      "dependency": "Days 2, 7, 24, 25",
       "gate": "If real referral queues are not public, use an explicitly synthetic staffing exercise; never fabricate a real clinic’s backlog.",
       "scope": "One referral queue and three service-capacity scenarios; this is operational analysis, not clinical or trauma-treatment certification.",
       "originalDay": 23,
       "dependencies": [
-        4,
+        2,
         7,
         24,
         25
@@ -2149,12 +2037,12 @@
         ]
       ],
       "check": "Deployment duration is not verified camera uptime; few records are not proof of few animals.",
-      "dependency": "Days 5, 13",
+      "dependency": "Days 3, 13",
       "gate": "An account and dataset terms apply. Without accessible deployment metadata, analyze a published effort table rather than infer effort from sightings.",
       "scope": "One camera-trap deployment table and one target grid; use a published effort table if access is unavailable.",
       "originalDay": 24,
       "dependencies": [
-        5,
+        3,
         13
       ],
       "buildMinutes": [
@@ -2371,9 +2259,9 @@
       "topic": ""
     }
   ],
-  "studyTotalMinutes": 3782,
+  "studyTotalMinutes": 3617,
   "rules": [
-    "Two applied learning sources per day; complete them first, then reuse them without retaking.",
+    "Apply at least two learning sources per assignment. Reuse completed coursework when it fits.",
     "Mobile guides and curriculum completions are recorded as learning. Assessed certificate milestones require passing the provider's assessment.",
     "Schedule courses under three hours in one day. Split courses advertised at three hours or longer. Finish required assessments before applying the course.",
     "Times are planning estimates. Allow 20–40 minutes for exams, account setup, and completion records when needed.",
@@ -2389,7 +2277,10 @@
     "removedFema": [
       "IS-75: Military Resources in Emergency Management"
     ],
-    "optional": [],
+    "optional": [
+      "Personal Safety and Security Certificate",
+      "Risk Management and Funding Partnerships"
+    ],
     "reconstitutionKnowledgeCheckpoint": "Explain essential functions, continuity responsibilities, operational dependencies, and reconstitution roles/return-to-service requirements before Day 26. Extend reading if unclear.",
     "verificationSources": [
       [
