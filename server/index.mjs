@@ -9,6 +9,7 @@ import { projectInput, safeUrl, statuses } from './validation.mjs';
 const app = express();
 const production = process.env.NODE_ENV === 'production';
 const plan = JSON.parse(readFileSync(new URL('../data/challenge.json', import.meta.url)));
+const projectDays = new Set(plan.days.map(project => project.day));
 const store = await createStore();
 const scheduledIds = new Set(plan.courses.filter(c => c.plannedFinish).map(c => c.id));
 let adminKey = process.env.ADMIN_KEY;
@@ -68,7 +69,7 @@ app.get('/api/portfolio', async (req, res) => {
 });
 app.put('/api/projects/:day', requireOwner, async (req, res) => {
   const day = Number(req.params.day);
-  if (!Number.isInteger(day) || day < 1 || day > 30) return res.status(404).json({ error: 'Project not found.' });
+  if (!projectDays.has(day)) return res.status(404).json({ error: 'Project not found.' });
   let p;
   try { p = projectInput(req.body); } catch (e) { return res.status(400).json({ error: e.message }); }
   const stamp = new Date().toISOString();
