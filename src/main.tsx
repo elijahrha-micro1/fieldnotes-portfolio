@@ -6,8 +6,8 @@ import './styles.css';
 type Category = 'fire' | 'logistics' | 'war' | 'other';
 type Status = 'planned' | 'in-progress' | 'complete';
 type Course = { id: string; title: string; url: string; kind: string; duration: string; focus: string; plannedFinish: number | null; credential: string; prerequisiteStatus: string };
-type StudyBlock = { course: string; minutes: number; finish: boolean; focus?: string };
-type Project = { day: number; short: string; title: string; format: string; categories: Category[]; topic: string; deliverable: string; scope: string; metric: string; practice: string; steps: string[]; dependencies: number[]; learn: [string,string][]; study: StudyBlock[]; studyMinutes: number; buildMinutes: number[]; data: [string,string][]; check: string; gate: string; mode: string };
+type StudyBlock = { course: string; minutes: number; finish: boolean; focus?: string; review?: boolean };
+type Project = { day: number; endDay?: number; short: string; title: string; format: string; categories: Category[]; topic: string; deliverable: string; scope: string; metric: string; practice: string; steps: string[]; dependencies: number[]; learn: [string,string][]; study: StudyBlock[]; studyMinutes: number; buildMinutes: number[]; data: [string,string][]; check: string; gate: string; mode: string };
 type Progress = { day: number; status: Status; published: number; summary: string; notes?: string; artifact_url: string; repo_url: string; evidence_url: string; updated_at?: string };
 type CourseProgress = { id: string; status: Status; credential_url: string; completed_at: string };
 type Portfolio = { plan: { days: Project[]; courses: Course[]; phases: {title:string;range:string;skill:string}[]; studyTotalMinutes:number }; progress:Progress[]; courseProgress:CourseProgress[]; owner:boolean };
@@ -38,6 +38,8 @@ const preliminaryProjects: {id:string; title:string; summary:string; categories:
   },
 ];
 const listedPreliminaryProjects = preliminaryProjects.filter(project => !project.hidden);
+const dayRange = (project: Project) => project.endDay ? `${project.day}–${project.endDay}` : String(project.day);
+const dayLabel = (project: Project) => `${project.endDay ? 'Days' : 'Day'} ${dayRange(project)}`;
 const empty = (day:number):Progress => ({day,status:'planned',published:0,summary:'',notes:'',artifact_url:'',repo_url:'',evidence_url:''});
 const cleanTitle = (title:string) => title.replace(/^(FEMA|NWCG)\s+[A-Z]+-[\d.A-Z]+:\s*/, '').replace(/ \(Online\).*$/, '');
 const minutes = (value:number) => value >= 60 ? `${Math.floor(value/60)}h${value%60 ? ` ${value%60}m` : ''}` : `${value}m`;
@@ -169,7 +171,7 @@ function ProjectPlan({ project, courses, onOpenDay }: {
       <h3>Study</h3>
       {project.study.map(block => <div className="study-row" key={block.course}>
         <a href={courses[block.course].url} target="_blank" rel="noreferrer">{cleanTitle(courses[block.course].title)}</a>
-        <span>{minutes(block.minutes)} · {block.finish ? 'Finish or review' : 'Continue'}</span>
+        <span>{block.review ? 'Reuse prior study' : `${minutes(block.minutes)} · ${block.finish ? 'Finish or review' : 'Continue'}`}</span>
       </div>)}
     </section>}
     <section className="brief-section">
@@ -241,13 +243,19 @@ function App() {
   if(!portfolio)return <main className="connection-error"><Compass size={40}/><p>Opening Fieldnotes…</p></main>;
   const {plan}=portfolio;
   const projects=plan.days;
+  const projectForDay = (day: number | null) => day === null ? undefined :
+    projects.find(project => project.day <= day && day <= (project.endDay ?? project.day));
+  const openDay = (day: number) => {
+    const project = projectForDay(day);
+    if (project) openProject(project);
+  };
   const courseById=Object.fromEntries(plan.courses.map(c=>[c.id,c]));
   const progress=(day:number)=>({...empty(day),...portfolio.progress.find(p=>p.day===day)});
   const complete=projects.filter(p=>progress(p.day).status==='complete').length;
   const published=projects.filter(p=>progress(p.day).published);
-  const active=projects.find(p=>progress(p.day).status==='in-progress')||projects.find(p=>progress(p.day).status!=='complete')||projects[29];
+  const active=projects.find(p=>progress(p.day).status==='in-progress')||projects.find(p=>progress(p.day).status!=='complete')||projects[projects.length - 1];
   const scheduledCourses=plan.courses.filter(c=>c.plannedFinish).sort((a,b)=>(a.plannedFinish||0)-(b.plannedFinish||0));
-  const completedLearning=portfolio.courseProgress.filter(c=>c.status==='complete').length;
+  const completedLearning=portfolio.courseProgress.filter(c=>c.status==='complete' && courseById[c.id]?.plannedFinish).length;
   const searchTerm = search.trim().toLowerCase();
   const matchesCategory = (categories:Category[]) => filter === 'all' ||
     (filter === 'mixed' ? categories.length > 1 : categories.includes(filter as Category));
@@ -258,7 +266,7 @@ function App() {
     (!publishedOnly || progress(project.day).published) &&
     `${project.short} ${project.title} ${project.topic} ${project.format}`.toLowerCase().includes(searchTerm)
   );
-  const current=projects.find(p=>p.day===selected);
+  const current=projectForDay(selected);
   const currentProgress=current?progress(current.day):null;
   const navigation = [
     { id: 'overview' as View, label: 'Overview', Icon: Compass },
@@ -272,7 +280,7 @@ function App() {
       <div className="category-rail"/>
       {Boolean(record.published) && record.artifact_url && <ArtifactImage url={record.artifact_url} project={project}/>}
       <div className="project-card-body">
-        <div className="card-eyebrow"><span>Day {project.day}</span><StatusBadge status={record.status} published={Boolean(record.published)}/></div>
+        <div className="card-eyebrow"><span>{dayLabel(project)}</span><StatusBadge status={record.status} published={Boolean(record.published)}/></div>
         <h3>{project.short}</h3>
         <p>{project.deliverable}</p>
         <div className="card-bottom"><CategoryBadge categories={project.categories}/><ArrowUpRight size={18} aria-hidden="true"/></div>
@@ -312,7 +320,7 @@ function App() {
               <p>A portfolio on how disasters and conflict strain essential resources.</p>
               <div className="overview-next">
                 <button className="button light" onClick={() => openProject(active)}>
-                  {complete === 30 ? 'Review Day 30' : `Day ${active.day} · ${active.short}`} <ArrowUpRight size={17} aria-hidden="true"/>
+                  {complete === projects.length ? `Review ${dayLabel(active)}` : `${dayLabel(active)} · ${active.short}`} <ArrowUpRight size={17} aria-hidden="true"/>
                 </button>
                 <span>{complete} of {projects.length} complete</span>
               </div>
@@ -370,10 +378,10 @@ function App() {
           </label>
           {plan.phases.map((item,index) => (phase === -1 || phase === index) && <section className="phase-section" key={item.title}>
             <div className="phase-heading"><div><h2>{item.title}</h2><p>{item.range} · {item.skill}</p></div></div>
-            <div className="roadmap-rows">{projects.slice(index*5,index*5+5).map(project => {
+            <div className="roadmap-rows">{projects.filter(project => Math.floor((project.day - 1) / 5) === index).map(project => {
               const record = progress(project.day);
               return <button className="roadmap-row" key={project.day} style={categoryStyle(project.categories)} onClick={() => openProject(project)}>
-                <span className="roadmap-day">{project.day}</span>
+                <span className="roadmap-day">{dayRange(project)}</span>
                 <span className="roadmap-title">{project.short}</span>
                 <StatusBadge status={record.status} published={Boolean(record.published)}/>
                 <ArrowUpRight size={18} aria-hidden="true"/>
@@ -388,10 +396,11 @@ function App() {
           <div className="learning-list">{scheduledCourses.map(course => {
             const record = portfolio.courseProgress.find(item => item.id === course.id);
             const applied = projects.filter(project => project.learn.some(([id]) => id === course.id));
+            const plannedProject = projectForDay(course.plannedFinish);
             return <article className="learning-row" key={course.id}>
               <div>
                 <h3><a href={course.url} target="_blank" rel="noreferrer">{cleanTitle(course.title)} <ArrowUpRight size={16} aria-hidden="true"/></a></h3>
-                <p>Planned finish on Day {course.plannedFinish}</p>
+                <p>{plannedProject?.endDay ? `Planned finish during ${dayLabel(plannedProject)}` : `Planned finish on Day ${course.plannedFinish}`}</p>
                 {record?.status === 'complete' && record.credential_url && <a className="credential-link" href={record.credential_url} target="_blank" rel="noreferrer">
                   View credential <ExternalLink size={14} aria-hidden="true"/>
                 </a>}
@@ -399,7 +408,7 @@ function App() {
                   <summary>Course details</summary>
                   <p>{course.kind} · {course.duration}</p>
                   <p>{course.focus}</p>
-                  {applied.length > 0 && <p>Applied on Days {applied.map(project => project.day).join(', ')}.</p>}
+                  {applied.length > 0 && <p>Applied on {applied.map(dayLabel).join(', ')}.</p>}
                 </details>
               </div>
               <div className="learning-actions">
@@ -415,7 +424,7 @@ function App() {
         <footer>Fieldnotes · Elijah Aikens</footer>
       </main>
     </div>
-    {current&&currentProgress&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)closeProject();}}><section key={current.day} className="project-dialog" role="dialog" aria-modal="true" aria-labelledby="project-title"><div className="dialog-top"><span className="dialog-day">Day {current.day}</span>
+    {current&&currentProgress&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)closeProject();}}><section key={current.day} className="project-dialog" role="dialog" aria-modal="true" aria-labelledby="project-title"><div className="dialog-top"><span className="dialog-day">{dayLabel(current)}</span>
     <div className="dialog-controls">
       {session.owner && !editor && <button className="text-button" onClick={() => { setDraft(currentProgress); setEditor(true); }}>Edit project</button>}
       <button className="icon-button" aria-label="Close project" onClick={closeProject}><X size={22}/></button>
@@ -427,9 +436,9 @@ function App() {
           <PublishedSummary summary={currentProgress.summary}/>
           <details className="brief-disclosure">
             <summary>Project plan</summary>
-            <ProjectPlan project={current} courses={courseById} onOpenDay={day => openProject(projects[day - 1])}/>
+            <ProjectPlan project={current} courses={courseById} onOpenDay={openDay}/>
           </details>
-        </> : <ProjectPlan project={current} courses={courseById} onOpenDay={day => openProject(projects[day - 1])}/>}
+        </> : <ProjectPlan project={current} courses={courseById} onOpenDay={openDay}/>}
 
         {session.owner && currentProgress.notes && <details className="brief-disclosure owner-notes">
           <summary>Private notes</summary>
