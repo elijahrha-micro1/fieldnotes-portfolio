@@ -19,7 +19,11 @@ test('owner writes persist, drafts remain private, and publication requires a re
     const request = (path, options = {}) => fetch(origin + path, { ...options, headers: { Origin: origin, 'Content-Type': 'application/json', ...options.headers } });
     let response = await request('/api/portfolio');
     const initial = await response.json();
-    assert.equal(initial.plan.days.length, 30);
+    const calendarDays = initial.plan.days.flatMap(project =>
+      Array.from({ length: (project.endDay ?? project.day) - project.day + 1 }, (_, index) => project.day + index));
+    assert.deepEqual(calendarDays, Array.from({ length: 30 }, (_, index) => index + 1));
+    assert.deepEqual(initial.plan.days.find(project => project.day === 3).study.map(block => block.course),
+      ['C22', 'C25', 'C24']);
     assert.equal(initial.plan.courses.some(c => c.id === 'C33'), false);
     const draft = { status: 'in-progress', published: false, summary: 'Private draft summary', notes: 'Private working notes', artifact_url: '', repo_url: '', evidence_url: '' };
     response = await request('/api/projects/1', { method: 'PUT', body: JSON.stringify(draft) });
@@ -27,6 +31,8 @@ test('owner writes persist, drafts remain private, and publication requires a re
     response = await request('/api/auth/local', { method: 'POST' });
     assert.equal(response.status, 200);
     const cookie = response.headers.get('set-cookie').split(';')[0];
+    response = await request('/api/projects/4', { method: 'PUT', headers: { Cookie: cookie }, body: JSON.stringify(draft) });
+    assert.equal(response.status, 404);
     const ownerRequest = (path, options = {}) => request(path, { ...options, headers: { Cookie: cookie, ...options.headers } });
     response = await ownerRequest('/api/projects/1', { method: 'PUT', body: JSON.stringify(draft) });
     assert.equal(response.status, 200);
