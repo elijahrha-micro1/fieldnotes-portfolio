@@ -13,6 +13,7 @@ type Progress = { day: number; status: Status; published: number; summary: strin
 type CourseProgress = { id: string; status: Status; credential_url: string; completed_at: string };
 type Portfolio = { plan: { days: Project[]; courses: Course[]; phases: {title:string;range:string;skill:string}[]; studyTotalMinutes:number }; progress:Progress[]; courseProgress:CourseProgress[]; owner:boolean };
 const EventPlanner = React.lazy(() => import('./EventPlanner'));
+const KantoTheorem = React.lazy(() => import('./KantoTheorem'));
 const requestedPlanner = new URLSearchParams(location.search).get('owner') === 'events';
 
 type View = 'overview' | 'projects' | 'roadmap' | 'learning' | 'kanto-theorem' | 'about';
@@ -365,6 +366,7 @@ function App() {
             {listedPreliminaryProjects.map(project => <PreliminaryProject key={project.id} project={project}/>)}
           </section>
         </>}
+        {view === 'kanto-theorem' && <React.Suspense fallback={<p>Opening Kanto Theorem…</p>}><KantoTheorem/></React.Suspense>}
         {view === 'about' && <section className="author-bio" aria-labelledby="author-name">
           <header className="page-heading author-bio-heading">
             <h1 id="author-name">Elijah Aikens</h1>
