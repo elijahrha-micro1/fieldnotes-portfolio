@@ -370,7 +370,7 @@ function App() {
           </header>
           <figure className="author-portrait">
             <img src={ruralPortrait} width={1024} height={1536} alt="Black-and-white portrait of Elijah Aikens with his camera on a hillside in rural Ukraine."/>
-            <figcaption>Rural Ukraine · AI-edited portrait</figcaption>
+            <figcaption>Elijah Aikens, Rural Ukraine 2023</figcaption>
           </figure>
           <div className="author-bio-copy">
             <p>I’m a Human Data Manager at micro1, where I manage reviewer operations supporting hundreds of experts. My work includes onboarding, reviewer guidance, quality systems, performance reporting, and workflow automation.</p>
