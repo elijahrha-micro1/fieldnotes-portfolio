@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowUpRight, ArrowRight, BookOpen, Check, Compass, Download, ExternalLink, Flame, Layers3, LayoutGrid, LockKeyhole, Map, Maximize, Menu, Minus, Plus, Search, Shield, Sprout, Truck, Upload, X } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, BookOpen, Check, Compass, Download, ExternalLink, Flame, Layers3, LayoutGrid, LockKeyhole, Map, Maximize, Menu, Minus, Plus, Search, Shield, Sprout, Truck, Upload, UserRound, X } from 'lucide-react';
 import './styles.css';
+import ruralPortrait from './rural-ukraine-portrait.jpg';
 
 type Category = 'fire' | 'logistics' | 'war' | 'other';
 type Status = 'planned' | 'in-progress' | 'complete';
@@ -14,7 +15,7 @@ type Portfolio = { plan: { days: Project[]; courses: Course[]; phases: {title:st
 const EventPlanner = React.lazy(() => import('./EventPlanner'));
 const requestedPlanner = new URLSearchParams(location.search).get('owner') === 'events';
 
-type View = 'overview' | 'projects' | 'roadmap' | 'learning';
+type View = 'overview' | 'projects' | 'roadmap' | 'learning' | 'about';
 const labels: Record<Category,string> = {fire:'Fire',logistics:'Logistics',war:'Conflict',other:'Conservation'};
 const colors: Record<Category,string> = {fire:'#dd672f',logistics:'#ca9e39',war:'#3c6a50',other:'#a18c6b'};
 const icons = {fire:Flame,logistics:Truck,war:Shield,other:Sprout};
@@ -46,7 +47,12 @@ const dayLabel = (project: Project) => `${project.endDay ? 'Days' : 'Day'} ${day
 const empty = (day:number):Progress => ({day,status:'planned',published:0,summary:'',notes:'',artifact_url:'',repo_url:'',evidence_url:''});
 const cleanTitle = (title:string) => title.replace(/^(FEMA|NWCG)\s+[A-Z]+-[\d.A-Z]+:\s*/, '').replace(/ \(Online\).*$/, '');
 const minutes = (value:number) => value >= 60 ? `${Math.floor(value/60)}h${value%60 ? ` ${value%60}m` : ''}` : `${value}m`;
-const viewFromUrl = ():View => {const value=new URLSearchParams(location.search).get('view');return ['overview','projects','roadmap','learning'].includes(value||'')?value as View:'overview';};
+const isLegacyBioLink = (view: string | null, hash: string) => (view === null || view === 'overview') && hash === '#about';
+const viewFromUrl = (): View => {
+  const value = new URLSearchParams(location.search).get('view');
+  if (isLegacyBioLink(value, location.hash)) return 'about';
+  return ['overview', 'projects', 'roadmap', 'learning', 'about'].includes(value ?? '') ? value as View : 'overview';
+};
 const blend = (categories:Category[]) => categories.length===1 ? colors[categories[0]] : `linear-gradient(110deg, ${categories.map(c=>colors[c]).join(', ')})`;
 const categoryStyle = (categories:Category[]) => ({'--category':colors[categories[0]],'--blend':blend(categories)}) as React.CSSProperties;
 async function api(path:string,options:RequestInit={}) {
@@ -234,8 +240,11 @@ function App() {
   const loaded = Boolean(portfolio);
   useEffect(() => {
     if (!loaded) return;
-    if (view === 'overview' && location.hash === '#about') {
-      document.getElementById('about')?.scrollIntoView();
+    const url = new URL(location.href);
+    if (view === 'about' && isLegacyBioLink(url.searchParams.get('view'), url.hash)) {
+      url.searchParams.set('view', 'about');
+      url.hash = '';
+      history.replaceState(history.state, '', url);
       return;
     }
     const anchor = listedPreliminaryProjects.find(project => location.hash === '#' + project.id);
@@ -284,6 +293,7 @@ function App() {
     { id: 'projects' as View, label: 'Projects', Icon: LayoutGrid },
     { id: 'roadmap' as View, label: 'Roadmap', Icon: Map },
     { id: 'learning' as View, label: 'Learning', Icon: BookOpen },
+    { id: 'about' as View, label: 'About the Maker', Icon: UserRound },
   ];
   const card = (project: Project) => {
     const record = progress(project.day);
@@ -307,7 +317,7 @@ function App() {
         {navigation.map(({id, label, Icon}) => <button key={id} className={`nav-item ${view === id ? 'active' : ''}`}
           onClick={() => route(id)} aria-current={view === id ? 'page' : undefined}><Icon size={19} aria-hidden="true"/><span>{label}</span></button>)}
       </nav>
-      <a className="sidebar-bottom" href="/?view=overview#about" aria-label="About Elijah Aikens" onClick={() => setMobileMenu(false)}>
+      <a className="sidebar-bottom" href="/?view=about" aria-label="About Elijah Aikens">
         <span className="avatar" aria-hidden="true">EA</span><strong>Elijah Aikens</strong>
       </a>
     </aside>
@@ -353,20 +363,24 @@ function App() {
             <h2>Preliminary projects</h2>
             {listedPreliminaryProjects.map(project => <PreliminaryProject key={project.id} project={project}/>)}
           </section>
-          <section className="author-bio" id="about" aria-labelledby="author-name">
-            <div>
-              <h2 id="author-name">About Elijah Aikens</h2>
-              <a className="text-button" href="https://www.linkedin.com/in/elijahaikens/" target="_blank" rel="noreferrer">
-                LinkedIn <ExternalLink size={15} aria-hidden="true"/>
-              </a>
-            </div>
-            <div className="author-bio-copy">
-              <p>I’m a Human Data Manager at micro1, where I manage reviewer operations supporting hundreds of experts. My work includes onboarding, reviewer guidance, quality systems, performance reporting, and workflow automation.</p>
-              <p>From 2022 to 2025, I worked as a photojournalist in wartime Ukraine. Living with air raid alerts and daily uncertainty gave me a sharper understanding of resilience and the human side of policy. That experience still shapes how I approach leadership, data, and communication.</p>
-              <p>My background is in political science, and I work with GIS, SQL, and spreadsheets. I’ve built tools to track travel, map personal history, and analyze environmental and economic patterns. On Fieldnotes, I use those same tools to study how disasters and conflict affect the resources people depend on.</p>
-            </div>
-          </section>
         </>}
+        {view === 'about' && <section className="author-bio" aria-labelledby="author-name">
+          <header className="page-heading author-bio-heading">
+            <h1 id="author-name">Elijah Aikens</h1>
+          </header>
+          <figure className="author-portrait">
+            <img src={ruralPortrait} width={1024} height={1536} alt="Black-and-white portrait of Elijah Aikens with his camera on a hillside in rural Ukraine."/>
+            <figcaption>Rural Ukraine · AI-edited portrait</figcaption>
+          </figure>
+          <div className="author-bio-copy">
+            <p>I’m a Human Data Manager at micro1, where I manage reviewer operations supporting hundreds of experts. My work includes onboarding, reviewer guidance, quality systems, performance reporting, and workflow automation.</p>
+            <p>From 2022 to 2025, I worked as a photojournalist in wartime Ukraine. Living with air raid alerts and daily uncertainty gave me a sharper understanding of resilience and the human side of policy. That experience still shapes how I approach leadership, data, and communication.</p>
+            <p>My background is in political science, and I work with GIS, SQL, and spreadsheets. I’ve built tools to track travel, map personal history, and analyze environmental and economic patterns. On Fieldnotes, I use those same tools to study how disasters and conflict affect the resources people depend on.</p>
+            <a className="text-button" href="https://www.linkedin.com/in/elijahaikens/" target="_blank" rel="noreferrer">
+              LinkedIn <ExternalLink size={15} aria-hidden="true"/>
+            </a>
+          </div>
+        </section>}
         {view === 'projects' && <>
           <div className="page-heading"><h1>Projects</h1></div>
           <div className="collection-controls">
