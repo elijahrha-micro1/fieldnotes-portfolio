@@ -57,9 +57,13 @@ function today() {
   return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
-async function plannerRequest(body?: string): Promise<{ version: number; events: PlannerEvent[] }> {
+type PlannerResponse = { version: number; events: PlannerEvent[] };
+type PlannerAppendResponse = { added: PlannerEvent[] };
+async function plannerRequest(body?: string, append?: false): Promise<PlannerResponse>;
+async function plannerRequest(body: string, append: true): Promise<PlannerAppendResponse>;
+async function plannerRequest(body?: string, append = false): Promise<PlannerResponse | PlannerAppendResponse> {
   const response = await fetch('/api/event-planner', body === undefined ? { cache: 'no-store' } : {
-    method: 'PUT', headers: { 'Content-Type': 'application/json' }, body, cache: 'no-store',
+    method: append ? 'POST' : 'PUT', headers: { 'Content-Type': 'application/json' }, body, cache: 'no-store',
   });
   if (response.status === 401) {
     location.replace('/?owner=events');
@@ -165,7 +169,7 @@ export default function EventPlanner() {
     showMonth(key(new Date(Date.UTC(year, index - 1 + delta, 1))));
   }
 
-  async function importFile(event: ChangeEvent<HTMLInputElement>) {
+  async function importFile(event: ChangeEvent<HTMLInputElement>, append: boolean) {
     const file = event.target.files?.[0];
     event.target.value = '';
     if (!file) return;
@@ -173,15 +177,24 @@ export default function EventPlanner() {
       setNotice('Choose a planner JSON file smaller than 32 KB.');
       return;
     }
-    if (events?.length && !confirm('Replace the existing planner with the events in this file?')) return;
+    if (!append && events?.length && !confirm('Replace the existing planner with the events in this file?')) return;
     setImporting(true);
     setNotice('');
     try {
-      const data = await plannerRequest(await file.text());
-      setEvents(data.events);
-      setDay(undefined);
-      setActive(undefined);
-      setNotice(`Imported ${data.events.length} planner entries.`);
+      const contents = await file.text();
+      if (append) {
+        const { added } = await plannerRequest(contents, true);
+        setEvents(current => [...(current ?? []), ...added]);
+        const firstDate = added.filter(event => event.start).sort(compareDate)[0]?.start;
+        if (firstDate) showMonth(firstDate);
+        setNotice(added.length ? 'Added ' + added.length + ' planner entries.' : 'No new planner entries to add.');
+      } else {
+        const { events } = await plannerRequest(contents);
+        setEvents(events);
+        setDay(undefined);
+        setActive(undefined);
+        setNotice('Imported ' + events.length + ' planner entries.');
+      }
     } catch (error) {
       setNotice((error as Error).message);
     } finally {
@@ -231,7 +244,10 @@ export default function EventPlanner() {
       <div className="planner-title">
         <div><span className="planner-private"><LockKeyhole size={14}/>Owner workspace</span><h1>Event planner</h1>
           <p>{nextThirty ? 'Next 30 days' : monthLabel.format(toDate(monthStart))} · {shortDate.format(toDate(start))} – {shortDate.format(toDate(end))}</p></div>
-        <label className="planner-import"><Upload size={16}/>{importing ? 'Importing…' : 'Import events'}<input type="file" accept=".json,application/json" aria-label="Import events" disabled={importing || editing || !events} onChange={importFile}/></label>
+        <div className="planner-file-actions">
+          <label className="planner-import"><Upload size={16}/>Add events<input type="file" accept=".json,application/json" aria-label="Add events" disabled={importing || editing || !events} onChange={event => void importFile(event, true)}/></label>
+          <label className="planner-import">Replace from file<input type="file" accept=".json,application/json" aria-label="Replace from file" disabled={importing || editing || !events} onChange={event => void importFile(event, false)}/></label>
+        </div>
       </div>
       {notice && <p className="planner-notice" role="status">{notice}</p>}
       {!events ? <p className="planner-pending">{notice ? 'Refresh the page to retry.' : 'Loading your planner…'}</p> : <>

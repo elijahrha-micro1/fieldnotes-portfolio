@@ -93,6 +93,14 @@ test('owner writes persist, drafts remain private, and publication requires a re
     assert.deepEqual(await (await append([{ ...newEvent, id: 'reposted', url: 'https://m.facebook.com/groups/test/posts/1234/?ref=group' }])).json(), { added: [] });
     const afterRemoval = await (await ownerRequest('/api/event-planner')).json();
     assert.deepEqual(afterRemoval.events.map(entry => entry.id).sort(), [event.id, nextEvent.id, lastEvent.id].sort());
+    const canadianEvent = { ...event, id: 'jasper-spring', title: 'Jasper spring gathering', state: 'AB', location: 'Jasper, AB',
+      coordinates: [52.88, -118.08], url: 'https://example.com/jasper-spring' };
+    const ownerAppend = { method: 'POST', body: JSON.stringify({ version: 1, events: [canadianEvent, newEvent] }) };
+    assert.equal((await request('/api/event-planner', { ...ownerAppend, headers: alertHeaders })).status, 401);
+    assert.deepEqual(await (await ownerRequest('/api/event-planner', ownerAppend)).json(), { added: [canadianEvent] });
+    const afterAppend = await (await ownerRequest('/api/event-planner')).json();
+    assert.deepEqual(afterAppend.events, [...afterRemoval.events, canadianEvent]);
+    assert.deepEqual(await (await ownerRequest('/api/event-planner', ownerAppend)).json(), { added: [] });
     assert.equal((await ownerRequest(accessRoute, { method: 'PUT', body: JSON.stringify({ digest: null }) })).status, 200);
     assert.equal((await append([newEvent])).status, 401);
     const publicView = await (await request('/api/portfolio')).json();

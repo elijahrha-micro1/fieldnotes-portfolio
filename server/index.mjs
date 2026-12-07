@@ -202,6 +202,14 @@ app.post('/api/event-planner/append', async (req, res) => {
   } catch (error) {
     return res.status(400).json({ error: error.message });
   }
+  return appendPlanner(res, events);
+});
+app.post('/api/event-planner', requireOwner, async (req, res) => {
+  let events;
+  try { events = plannerInput(req.body); } catch (error) { return res.status(400).json({ error: error.message }); }
+  return appendPlanner(res, events);
+});
+async function appendPlanner(res, events) {
   if (!events.length) return res.json({ added: [] });
 
   const added = await changePlanner((existing, removed) => {
@@ -211,7 +219,7 @@ app.post('/api/event-planner/append', async (req, res) => {
   });
   if (!added) return plannerConflict(res);
   res.json({ added });
-});
+}
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Endpoint not found.' }));
 app.get('/events', (req, res, next) => {
   res.set('Cache-Control', 'private, no-store');

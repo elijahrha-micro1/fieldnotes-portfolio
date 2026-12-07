@@ -6,6 +6,7 @@ import type { PlannerEvent } from './EventPlanner';
 const radians = Math.PI / 180;
 const mercator = (latitude: number) => Math.log(Math.tan(Math.PI / 4 + latitude * radians / 2)) / radians;
 const defaultView = { latitude: 42.4, longitude: -113.9, zoom: 1 };
+const crossBorderView = { latitude: 48.1, longitude: -115.8, zoom: 0.85 };
 type View = typeof defaultView;
 
 export default function PlannerMap({ events, active, color, onSelect }: {
@@ -18,7 +19,9 @@ export default function PlannerMap({ events, active, color, onSelect }: {
   const surface = useRef<HTMLCanvasElement>(null);
   const drag = useRef<{ x: number; y: number; view: View } | null>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
-  const [view, setView] = useState(defaultView);
+  const homeView = events.some(event => event.state === 'BC' || event.state === 'AB') ? crossBorderView : defaultView;
+  const [view, setView] = useState(homeView);
+  useEffect(() => setView(homeView), [homeView]);
 
   useEffect(() => {
     const element = viewport.current;
@@ -72,7 +75,7 @@ export default function PlannerMap({ events, active, color, onSelect }: {
           else ctx.lineTo(x, y);
         });
         ctx.closePath();
-        ctx.fillStyle = ['OR','WA','ID','MT','WY','UT','CO'].includes(state.label) ? '#eef0df' : '#e7ebdf';
+        ctx.fillStyle = ['AB','BC','OR','WA','ID','MT','WY','UT','CO'].includes(state.label) ? '#eef0df' : '#e7ebdf';
         ctx.fill();
         ctx.strokeStyle = '#adbca9';
         ctx.stroke();
@@ -103,7 +106,7 @@ export default function PlannerMap({ events, active, color, onSelect }: {
   const pan = (from: View, x: number, y: number) => {
     if (!scale) return;
     const latitude = Math.atan(Math.sinh((mercator(from.latitude) + y / scale) * radians)) / radians;
-    setView({ ...from, latitude: Math.min(53, Math.max(29, latitude)), longitude: Math.min(-97, Math.max(-129, from.longitude - x / scale)) });
+    setView({ ...from, latitude: Math.min(57, Math.max(29, latitude)), longitude: Math.min(-97, Math.max(-129, from.longitude - x / scale)) });
   };
   const zoom = (amount: number) => setView(current => ({ ...current, zoom: Math.max(.75, Math.min(4, current.zoom * amount)) }));
 
@@ -143,8 +146,8 @@ export default function PlannerMap({ events, active, color, onSelect }: {
     <div className="planner-map-tools">
       <button type="button" onClick={() => zoom(1.35)} aria-label="Zoom in"><Plus size={17}/></button>
       <button type="button" onClick={() => zoom(1 / 1.35)} aria-label="Zoom out"><Minus size={17}/></button>
-      <button type="button" onClick={() => setView(defaultView)} aria-label="Reset map"><Maximize size={15}/></button>
+      <button type="button" onClick={() => setView(homeView)} aria-label="Reset map"><Maximize size={15}/></button>
     </div>
-    <span className="planner-attribution">U.S. Census boundaries · pins approximate</span>
+    <span className="planner-attribution">U.S. Census / Natural Earth · pins approximate</span>
   </div>;
 }
