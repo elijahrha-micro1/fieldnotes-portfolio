@@ -38,9 +38,27 @@ test('owner writes persist, drafts remain private, and publication requires a re
     assert.equal(response.status, 200);
     const privateView = await (await ownerRequest('/api/portfolio')).json();
     assert.equal(privateView.progress[0].notes, 'Private working notes');
+    const event = { id: 'test-event', title: 'Owner-only test event', location: 'Bend, OR',
+      state: 'OR', interest: 'photo', status: 'scheduled', start: '2027-01-14', end: '2027-01-15',
+      coordinates: [44.06, -121.31], url: 'https://example.com/event', note: '' };
+    const planner = { version: 1, events: [event] };
+    response = await request('/events', { redirect: 'manual' });
+    assert.equal(response.status, 302);
+    assert.equal(response.headers.get('location'), '/?owner=events');
+    assert.match(response.headers.get('x-robots-tag'), /noindex/);
+    assert.equal((await request('/api/event-planner')).status, 401);
+    assert.equal((await request('/api/event-planner', { method: 'PUT', body: JSON.stringify(planner) })).status, 401);
+    assert.equal((await ownerRequest('/api/event-planner', { method: 'PUT', body: JSON.stringify(planner) })).status, 200);
+    response = await ownerRequest('/api/event-planner', { method: 'PUT', body: JSON.stringify({ version: 1, events: [{ ...event, start: '2027-02-29' }] }) });
+    assert.equal(response.status, 400);
+    response = await ownerRequest('/api/event-planner');
+    assert.equal(response.headers.get('cache-control'), 'no-store');
+    assert.deepEqual(await response.json(), planner);
+    assert.equal((await request('/api/event-planner')).status, 401);
     const publicView = await (await request('/api/portfolio')).json();
     assert.equal(publicView.progress[0].notes, undefined);
     assert.equal(publicView.progress[0].summary, '');
+    assert.equal(JSON.stringify(publicView).includes(event.title), false);
     response = await ownerRequest('/api/projects/1', { method: 'PUT', body: JSON.stringify({ ...draft, status: 'complete', published: true }) });
     assert.equal(response.status, 400);
     response = await ownerRequest('/api/projects/1', { method: 'PUT', body: JSON.stringify({ ...draft, artifact_url: 'javascript:alert(1)' }) });
