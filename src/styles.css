@@ -667,3 +667,48 @@ footer {
   font-size: 15px;
   color: var(--body-muted);
 }
+
+.sidebar-bottom:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.author-bio {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) minmax(0, 2.6fr);
+  gap: clamp(20px, 4vw, 54px);
+  margin-top: 36px;
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fdfcf8;
+  scroll-margin-top: 20px;
+}
+
+.author-bio h2 {
+  margin-bottom: 12px;
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.author-bio .text-button {
+  min-height: 36px;
+  font-size: 15px;
+}
+
+.author-bio-copy {
+  display: grid;
+  gap: 14px;
+  max-width: 70ch;
+  color: var(--body-muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+@media (max-width: 720px) {
+  .author-bio {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
