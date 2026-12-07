@@ -5,12 +5,17 @@ import { resolve } from 'node:path';
 import { randomBytes, randomUUID, createHmac, timingSafeEqual } from 'node:crypto';
 import { createStore } from './store.mjs';
 import { projectInput, safeUrl, statuses } from './validation.mjs';
+import { plannerInput } from './planner.mjs';
 
 const app = express();
 const production = process.env.NODE_ENV === 'production';
 const plan = JSON.parse(readFileSync(new URL('../data/challenge.json', import.meta.url)));
 const projectDays = new Set(plan.days.map(project => project.day));
 const store = await createStore();
+if (process.env.FIELDNOTES_PLANNER_SEED) {
+  const initialEvents = plannerInput(JSON.parse(process.env.FIELDNOTES_PLANNER_SEED));
+  await store.query('INSERT INTO event_planner(id,payload) VALUES(1,$1) ON CONFLICT(id) DO NOTHING', [JSON.stringify(initialEvents)]);
+}
 const scheduledIds = new Set(plan.courses.filter(c => c.plannedFinish).map(c => c.id));
 let adminKey = process.env.ADMIN_KEY;
 if (!adminKey && production) throw new Error('ADMIN_KEY is required in production.');
@@ -115,7 +120,23 @@ app.get('/assets/uploads/:id', async (req, res) => {
   res.send(Buffer.from(file.data));
 });
 app.get('/api/export', requireOwner, async (_req, res) => res.attachment('fieldnotes-progress.json').json({ version: 1, exportedAt: new Date().toISOString(), projects: await store.query('SELECT * FROM projects'), courses: await store.query('SELECT * FROM courses') }));
+app.get('/api/event-planner', requireOwner, async (_req, res) => {
+  const [planner] = await store.query('SELECT payload FROM event_planner WHERE id=1');
+  res.json({ version: 1, events: planner ? JSON.parse(planner.payload) : [] });
+});
+app.put('/api/event-planner', requireOwner, async (req, res) => {
+  let events;
+  try { events = plannerInput(req.body); } catch (error) { return res.status(400).json({ error: error.message }); }
+  await store.query('INSERT INTO event_planner(id,payload) VALUES(1,$1) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload', [JSON.stringify(events)]);
+  res.json({ version: 1, events });
+});
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Endpoint not found.' }));
+app.get('/events', (req, res, next) => {
+  res.set('Cache-Control', 'private, no-store');
+  res.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+  if (!owner(req)) return res.redirect('/?owner=events');
+  next();
+});
 app.use(express.static(resolve('dist')));
 app.get(/.*/, (_req, res) => existsSync(resolve('dist/index.html')) ? res.sendFile(resolve('dist/index.html')) : res.status(503).send('Frontend is not built. Run the development server or pnpm build.'));
 app.use((err, _req, res, _next) => {
