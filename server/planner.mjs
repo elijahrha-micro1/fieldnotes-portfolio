@@ -38,10 +38,35 @@ export function plannerInput(input) {
       coordinates[0] < 25 || coordinates[0] > 52 || coordinates[1] < -128 || coordinates[1] > -101)) {
       throw new Error('Check the event coordinates.');
     }
+    if (event.priority !== undefined && typeof event.priority !== 'boolean') throw new Error('Check the event priority.');
+    const priority = event.priority ? { priority: true } : {};
     const title = label(event.title, 140);
     const location = label(event.location, 140);
     const url = safeUrl(label(event.url, 600));
     const note = event.note ? label(event.note, 320) : '';
-    return { id: event.id, title, location, state: event.state, interest: event.interest, status: event.status, start, end, coordinates, url, note };
+    return { id: event.id, title, location, state: event.state, interest: event.interest, status: event.status, start, end, coordinates, url, note, ...priority };
+  });
+}
+
+const normalized = (value) => value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '');
+export const eventKeys = (event) => {
+  const title = normalized(event.title);
+  const location = normalized(event.location);
+  const parts = event.url ? new URL(event.url) : null;
+  const source = parts ? parts.hostname.replace(/^(www|m)\./, '') + parts.pathname.replace(/\/$/, '') : '';
+  return [
+    event.id,
+    'event:' + event.start + ':' + title + ':' + location + ':' + event.state,
+    ...(source ? ['source:' + event.start + ':' + source] : []),
+  ];
+};
+
+export function newPlannerEvents(existing, removed, incoming) {
+  const known = new Set([...removed, ...existing.flatMap(eventKeys)]);
+  return incoming.filter(event => {
+    const keys = eventKeys(event);
+    if (keys.some(key => known.has(key))) return false;
+    for (const key of keys) known.add(key);
+    return true;
   });
 }

@@ -2,10 +2,10 @@ import express from 'express';
 import multer from 'multer';
 import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { randomBytes, randomUUID, createHmac, timingSafeEqual } from 'node:crypto';
+import { randomBytes, randomUUID, createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { createStore } from './store.mjs';
 import { projectInput, safeUrl, statuses } from './validation.mjs';
-import { plannerInput } from './planner.mjs';
+import { eventKeys, newPlannerEvents, plannerInput } from './planner.mjs';
 
 const app = express();
 const production = process.env.NODE_ENV === 'production';
@@ -129,6 +129,88 @@ app.put('/api/event-planner', requireOwner, async (req, res) => {
   try { events = plannerInput(req.body); } catch (error) { return res.status(400).json({ error: error.message }); }
   await store.query('INSERT INTO event_planner(id,payload) VALUES(1,$1) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload', [JSON.stringify(events)]);
   res.json({ version: 1, events });
+});
+async function changePlanner(change) {
+  await store.query("INSERT INTO event_planner(id,payload) VALUES(1,'[]') ON CONFLICT(id) DO NOTHING");
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const [current] = await store.query('SELECT payload, removed FROM event_planner WHERE id=1');
+    const events = JSON.parse(current.payload);
+    const removed = JSON.parse(current.removed);
+    const { next, result } = change(events, removed);
+    if (!next) return result;
+    const updated = await store.query(
+      'UPDATE event_planner SET payload=$1, removed=$2 WHERE id=1 AND payload=$3 AND removed=$4 RETURNING id',
+      [JSON.stringify(next.events), JSON.stringify(next.removed), current.payload, current.removed]);
+    if (updated.length) return result;
+  }
+  return undefined;
+}
+const plannerConflict = res => res.status(409).json({ error: 'The planner changed during the update. Try again.' });
+app.patch('/api/event-planner/events/:id', requireOwner, async (req, res) => {
+  const { priority } = req.body ?? {};
+  if (typeof priority !== 'boolean') return res.status(400).json({ error: 'Choose an event priority.' });
+  const updated = await changePlanner((events, removed) => {
+    const index = events.findIndex(event => event.id === req.params.id);
+    if (index === -1) return { result: null };
+    const event = { ...events[index], priority };
+    return { next: { events: events.with(index, event), removed }, result: event };
+  });
+  if (updated === undefined) return plannerConflict(res);
+  if (updated === null) return res.status(404).json({ error: 'Event not found.' });
+  res.json({ event: updated });
+});
+app.delete('/api/event-planner/events/:id', requireOwner, async (req, res) => {
+  const deleted = await changePlanner((events, removed) => {
+    const index = events.findIndex(event => event.id === req.params.id);
+    if (index === -1) return { result: false };
+    const next = {
+      events: events.toSpliced(index, 1),
+      removed: [...new Set([...removed, ...eventKeys(events[index])])],
+    };
+    return { next, result: true };
+  });
+  if (deleted === undefined) return plannerConflict(res);
+  if (!deleted) return res.status(404).json({ error: 'Event not found.' });
+  res.json({ ok: true });
+});
+app.put('/api/event-planner/alert-access', requireOwner, async (req, res) => {
+  const { digest } = req.body ?? {};
+  if (digest === null) {
+    await store.query('DELETE FROM event_planner_alert WHERE id=1');
+  } else if (typeof digest === 'string' && /^[a-f0-9]{64}$/.test(digest)) {
+    await store.query('INSERT INTO event_planner_alert(id,digest) VALUES(1,$1) ON CONFLICT(id) DO UPDATE SET digest=excluded.digest', [digest]);
+  } else {
+    return res.status(400).json({ error: 'Enter a valid SHA-256 credential fingerprint.' });
+  }
+  res.json({ enabled: digest !== null });
+});
+app.post('/api/event-planner/append', async (req, res) => {
+  const token = /^Bearer ([a-f0-9]{64})$/.exec(req.get('authorization') || '')?.[1];
+  if (!token) return res.status(401).json({ error: 'Planner alert credential required.' });
+  const [credential] = await store.query('SELECT digest FROM event_planner_alert WHERE id=1');
+  const digest = createHash('sha256').update(token).digest('hex');
+  if (!credential || !equal(credential.digest, digest)) {
+    return res.status(401).json({ error: 'Planner alert credential required.' });
+  }
+  let events;
+  try {
+    events = plannerInput(req.body);
+    const isFacebookEvent = /^https:\/\/(?:www\.|m\.)?facebook\.com\/(?:events\/\d+|groups\/[^/]+\/(?:posts|permalink)\/\d+)(?:[/?#]|$)/i;
+    if (events.length > 20 || events.some(event => event.status !== 'scheduled' || event.priority || !isFacebookEvent.test(event.url))) {
+      throw new Error('Send up to 20 scheduled events with direct Facebook event or group post links.');
+    }
+  } catch (error) {
+    return res.status(400).json({ error: error.message });
+  }
+  if (!events.length) return res.json({ added: [] });
+
+  const added = await changePlanner((existing, removed) => {
+    const added = newPlannerEvents(existing, removed, events);
+    const next = added.length ? { events: [...existing, ...added], removed } : undefined;
+    return { next, result: added };
+  });
+  if (!added) return plannerConflict(res);
+  res.json({ added });
 });
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Endpoint not found.' }));
 app.get('/events', (req, res, next) => {
