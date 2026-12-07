@@ -361,9 +361,9 @@ function App() {
               </a>
             </div>
             <div className="author-bio-copy">
-              <p>I manage reviewer operations for AI data projects at micro1. At Invisible Technologies, I trained and coached reviewers on AI evaluation. When the same quality issue keeps showing up, I trace it back to a rule or handoff so the team has something concrete to fix.</p>
-              <p>I built a photography practice in Bend, Oregon, and took on documentary assignments in Belize and Bosnia. From 2022 to 2025, I worked as a photojournalist in wartime Ukraine. I studied political science at the University of West Georgia and am pursuing an MBA in IT management at Western Governors University.</p>
-              <p>Fieldnotes brings that work together. I use my training in GIS and SQL to build maps of wildfire operations and investigate gaps in humanitarian logistics. I want readers to be able to follow a claim back to the source and see where the data leaves questions open.</p>
+              <p>I’m a Human Data Manager at micro1, where I manage reviewer operations supporting hundreds of experts. My work includes onboarding, reviewer guidance, quality systems, performance reporting, and workflow automation.</p>
+              <p>From 2022 to 2025, I worked as a photojournalist in wartime Ukraine. Living with air raid alerts and daily uncertainty gave me a sharper understanding of resilience and the human side of policy. That experience still shapes how I approach leadership, data, and communication.</p>
+              <p>My background is in political science, and I work with GIS, SQL, and spreadsheets. I’ve built tools to track travel, map personal history, and analyze environmental and economic patterns. On Fieldnotes, I use those same tools to study how disasters and conflict affect the resources people depend on.</p>
             </div>
           </section>
         </>}
