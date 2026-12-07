@@ -2,7 +2,7 @@ import { safeUrl } from './validation.mjs';
 
 const interests = new Set(['cars', 'aviation', 'cards', 'photo', 'tattoo', 'wildlife', 'fire', 'outdoors', 'western', 'festival', 'vintage', 'volunteer']);
 const statuses = new Set(['scheduled', 'tentative', 'flexible', 'watch']);
-const states = new Set(['CO', 'ID', 'MT', 'OR', 'UT', 'WA', 'WY', 'Online']);
+const states = new Set(['AB', 'BC', 'CO', 'ID', 'MT', 'OR', 'UT', 'WA', 'WY', 'Online']);
 
 function date(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -35,7 +35,7 @@ export function plannerInput(input) {
     }
     if (coordinates !== null && (!Array.isArray(coordinates) || coordinates.length !== 2 ||
       !coordinates.every(Number.isFinite) ||
-      coordinates[0] < 25 || coordinates[0] > 52 || coordinates[1] < -128 || coordinates[1] > -101)) {
+      coordinates[0] < 25 || coordinates[0] > 60 || coordinates[1] < -140 || coordinates[1] > -101)) {
       throw new Error('Check the event coordinates.');
     }
     if (event.priority !== undefined && typeof event.priority !== 'boolean') throw new Error('Check the event priority.');
