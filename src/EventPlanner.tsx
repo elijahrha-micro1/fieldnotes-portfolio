@@ -1,0 +1,232 @@
+import { useEffect, useMemo, useState, type ChangeEvent, type CSSProperties } from 'react';
+import { ArrowLeft, ArrowUpRight, CalendarDays, ChevronLeft, ChevronRight, Compass, LockKeyhole, MapPin, Upload } from 'lucide-react';
+import PlannerMap from './PlannerMap';
+import './event-planner.css';
+
+const interests = {
+  cars: ['Cars & rally', '#963f32'], aviation: ['Aviation', '#275e88'],
+  cards: ['Pokémon & cards', '#9b5410'], photo: ['Photography & film', '#74518a'],
+  tattoo: ['Tattoos', '#863a6b'], wildlife: ['Cats & wildlife', '#436a24'],
+  fire: ['Wildfire science', '#bd3e27'], outdoors: ['Biking & outdoors', '#15736d'],
+  western: ['Rodeo & skijoring', '#87583c'], festival: ['Festivals', '#4d59a1'],
+  vintage: ['Vintage', '#966516'], volunteer: ['Volunteering', '#2d7050'],
+} as const;
+
+export type PlannerEvent = {
+  id: string;
+  title: string;
+  location: string;
+  state: string;
+  interest: keyof typeof interests;
+  status: 'scheduled' | 'tentative' | 'flexible' | 'watch';
+  start: string | null;
+  end: string | null;
+  coordinates: [number, number] | null;
+  url: string;
+  note: string;
+};
+
+const toDate = (date: string) => new Date(`${date}T12:00:00Z`);
+const key = (date: Date) => date.toISOString().slice(0, 10);
+const dateInOwnerZone = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' });
+const shortDate = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' });
+const fullDate = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
+const monthLabel = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'long', year: 'numeric' });
+const bounds = (month: string) => {
+  const [year, index] = month.split('-').map(Number);
+  return [`${month}-01`, key(new Date(Date.UTC(year, index, 0)))];
+};
+const offset = (date: string, days: number) => {
+  const value = toDate(date);
+  value.setUTCDate(value.getUTCDate() + days);
+  return key(value);
+};
+const color = (event: PlannerEvent) => interests[event.interest][1];
+const eventDate = (event: PlannerEvent) => {
+  if (!event.start) return event.status === 'watch' ? 'Date pending' : 'Flexible dates';
+  const first = shortDate.format(toDate(event.start));
+  return event.end && event.end !== event.start ? `${first} – ${shortDate.format(toDate(event.end))}` : first;
+};
+const compareDate = (a: PlannerEvent, b: PlannerEvent) => (a.start ?? '9999').localeCompare(b.start ?? '9999') || a.title.localeCompare(b.title);
+const byRange = (event: PlannerEvent, start: string, end: string) => Boolean(event.start && event.end && event.start <= end && event.end >= start);
+const onCalendar = (event: PlannerEvent) => event.status === 'scheduled' || event.status === 'tentative';
+
+function today() {
+  const parts = Object.fromEntries(dateInOwnerZone.formatToParts().map(part => [part.type, part.value]));
+  return `${parts.year}-${parts.month}-${parts.day}`;
+}
+
+async function plannerRequest(body?: string): Promise<{ version: number; events: PlannerEvent[] }> {
+  const response = await fetch('/api/event-planner', body === undefined ? { cache: 'no-store' } : {
+    method: 'PUT', headers: { 'Content-Type': 'application/json' }, body, cache: 'no-store',
+  });
+  if (response.status === 401) {
+    location.replace('/?owner=events');
+    throw new Error('Owner sign-in required.');
+  }
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error ?? 'Could not open the planner.');
+  return data;
+}
+
+function Dot({ event }: { event: PlannerEvent }) {
+  return <i className="planner-dot" style={{ '--interest': color(event) } as CSSProperties} aria-hidden="true"/>;
+}
+
+export default function EventPlanner() {
+  const now = today();
+  const [month, setMonth] = useState(now.slice(0, 7));
+  const [nextThirty, setNextThirty] = useState(true);
+  const [events, setEvents] = useState<PlannerEvent[]>();
+  const [interest, setInterest] = useState<keyof typeof interests | 'all'>('all');
+  const [region, setRegion] = useState('all');
+  const [active, setActive] = useState<string>();
+  const [day, setDay] = useState<string>();
+  const [notice, setNotice] = useState('');
+  const [importing, setImporting] = useState(false);
+  useEffect(() => {
+    let live = true;
+    document.title = 'Event planner · Fieldnotes';
+    plannerRequest().then(data => { if (live) setEvents(data.events); }).catch(error => { if (live) setNotice(error.message); });
+    return () => { live = false; };
+  }, []);
+
+  const all = useMemo(() => (events ?? []).slice().sort(compareDate), [events]);
+  const [monthStart, monthEnd] = bounds(month);
+  const start = nextThirty ? now : monthStart;
+  const end = nextThirty ? offset(now, 29) : monthEnd;
+  const filtered = all.filter(event => (interest === 'all' || event.interest === interest) && (region === 'all' || event.state === region));
+  const scheduled = filtered.filter(event => onCalendar(event) && byRange(event, start, end));
+  const visible = day ? scheduled.filter(event => byRange(event, day, day)) : scheduled;
+  const flexible = filtered.filter(event => event.status === 'flexible' && (!event.start || byRange(event, start, end)));
+  const watch = filtered.filter(event => event.status === 'watch');
+  const firstUpcoming = filtered.find(event => onCalendar(event) && event.start && event.start > end);
+  const selected = [...visible, ...flexible, ...watch].find(event => event.id === active) ?? visible[0];
+  const remotes = visible.filter(event => !event.coordinates).length;
+  const regionOptions = [...new Set(all.map(event => event.state))].sort();
+  const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const lead = toDate(monthStart).getUTCDay();
+  const monthDayCount = Number(monthEnd.slice(-2));
+  const cells = Array.from({ length: Math.ceil((lead + monthDayCount) / 7) * 7 }, (_, index) => offset(monthStart, index - lead));
+
+  function showMonth(date: string) {
+    setMonth(date.slice(0, 7));
+    setNextThirty(false);
+    setDay(undefined);
+    setActive(undefined);
+  }
+
+  function shiftMonth(delta: number) {
+    const [year, index] = month.split('-').map(Number);
+    showMonth(key(new Date(Date.UTC(year, index - 1 + delta, 1))));
+  }
+
+  async function importFile(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    if (file.size > 32 * 1024) {
+      setNotice('Choose a planner JSON file smaller than 32 KB.');
+      return;
+    }
+    if (events?.length && !confirm('Replace the existing planner with the events in this file?')) return;
+    setImporting(true);
+    setNotice('');
+    try {
+      const data = await plannerRequest(await file.text());
+      setEvents(data.events);
+      setDay(undefined);
+      setActive(undefined);
+      setNotice(`Imported ${data.events.length} planner entries.`);
+    } catch (error) {
+      setNotice((error as Error).message);
+    } finally {
+      setImporting(false);
+    }
+  }
+
+  function agendaEntry(event: PlannerEvent) {
+    return <li key={event.id}><button type="button" className="planner-agenda-entry" aria-pressed={selected?.id === event.id} onClick={() => setActive(event.id)}>
+      <Dot event={event}/><span><strong>{event.title}</strong><small>{eventDate(event)} · {event.location}{event.status === 'tentative' ? ' · Tentative' : ''}</small></span><ChevronRight size={15} aria-hidden="true"/>
+    </button></li>;
+  }
+
+  return <div className="planner-shell">
+    <header className="planner-top">
+      <a href="/" className="planner-brand"><Compass size={24} strokeWidth={1.5}/>Fieldnotes</a>
+      <a href="/" className="planner-back"><ArrowLeft size={16}/>Portfolio</a>
+    </header>
+    <main className="planner-main">
+      <div className="planner-title">
+        <div><span className="planner-private"><LockKeyhole size={14}/>Owner workspace</span><h1>Event planner</h1>
+          <p>{nextThirty ? 'Next 30 days' : monthLabel.format(toDate(monthStart))} · {shortDate.format(toDate(start))} – {shortDate.format(toDate(end))}</p></div>
+        <label className="planner-import"><Upload size={16}/>{importing ? 'Importing…' : 'Import events'}<input type="file" accept=".json,application/json" aria-label="Import events" disabled={importing || !events} onChange={importFile}/></label>
+      </div>
+      {notice && <p className="planner-notice" role="status">{notice}</p>}
+      {!events ? <p className="planner-pending">{notice ? 'Refresh the page to retry.' : 'Loading your planner…'}</p> : <>
+        <div className="planner-filters">
+          <div className="planner-interests" aria-label="Filter by interest">
+            <button type="button" aria-pressed={interest === 'all'} onClick={() => { setInterest('all'); setDay(undefined); }}>All interests</button>
+            {Object.entries(interests).filter(([id]) => all.some(event => event.interest === id)).map(([id, [label, hue]]) => (
+              <button key={id} type="button" aria-pressed={interest === id} onClick={() => { setInterest(id as keyof typeof interests); setDay(undefined); }}>
+                <i className="planner-dot" style={{ '--interest': hue } as CSSProperties}/>{label}
+              </button>
+            ))}
+          </div>
+          <label className="planner-region"><span>Region</span>
+            <select value={region} onChange={event => { setRegion(event.target.value); setDay(undefined); }}>
+              <option value="all">All regions</option>{regionOptions.map(state => <option key={state}>{state}</option>)}
+            </select>
+          </label>
+        </div>
+        <div className="planner-overview">
+          <section className="planner-panel" aria-labelledby="planner-map-title">
+            <div className="planner-panel-heading"><h2 id="planner-map-title"><MapPin size={18}/>Map</h2><small>{visible.length - remotes} mapped{remotes > 0 ? ` · ${remotes} without a pin` : ''}</small></div>
+            <PlannerMap events={visible} active={selected?.id} color={color} onSelect={setActive}/>
+          </section>
+          <section className="planner-panel planner-calendar" aria-labelledby="planner-calendar-title">
+            <div className="planner-panel-heading"><h2 id="planner-calendar-title"><CalendarDays size={18}/>{monthLabel.format(toDate(monthStart))}</h2>
+              <div className="planner-calendar-nav">
+                <button type="button" onClick={() => shiftMonth(-1)} aria-label="Previous month"><ChevronLeft size={19}/></button>
+                <button type="button" onClick={() => shiftMonth(1)} aria-label="Next month"><ChevronRight size={19}/></button>
+              </div>
+            </div>
+            <div className="planner-weekdays">{weekdays.map(weekday => <span key={weekday}>{weekday}</span>)}</div>
+            <div className="planner-days">{cells.map(cell => {
+              const cellEvents = scheduled.filter(event => byRange(event, cell, cell));
+              const hues = [...new Set(cellEvents.map(color))];
+              return <button key={cell} type="button" data-adjacent={cell.slice(0, 7) !== month} data-today={cell === now}
+                aria-label={`${fullDate.format(toDate(cell))}, ${cellEvents.length} ${cellEvents.length === 1 ? 'event' : 'events'}`}
+                aria-pressed={cell === day} disabled={!cellEvents.length}
+                onClick={() => { setDay(current => current === cell ? undefined : cell); setActive(undefined); }}>
+                <span>{Number(cell.slice(-2))}</span><span className="planner-day-colors">{hues.slice(0, 4).map(hue => <i className="planner-dot" key={hue} style={{ '--interest': hue } as CSSProperties}/>)}</span>
+              </button>;
+            })}</div>
+            <div className="planner-calendar-foot"><button type="button" onClick={() => { setMonth(now.slice(0, 7)); setNextThirty(true); setDay(undefined); setActive(undefined); }}>Next 30 days</button>
+              {day && <button type="button" onClick={() => setDay(undefined)}>Clear day</button>}
+            </div>
+          </section>
+        </div>
+        <div className="planner-lower">
+          <section className="planner-agenda" aria-label="Event agenda">
+            <div className="planner-agenda-heading"><h2>{day ? fullDate.format(toDate(day)) : 'Agenda'}</h2><span>{visible.length} {visible.length === 1 ? 'event' : 'events'}</span></div>
+            {visible.length ? <ul>{visible.map(agendaEntry)}</ul> : <div className="planner-empty">
+              <p>{all.length ? 'No scheduled events in this window.' : 'Import your retained events to fill the planner.'}</p>
+              {firstUpcoming?.start && <button type="button" className="button primary" onClick={() => showMonth(firstUpcoming.start!)}>Open {monthLabel.format(toDate(firstUpcoming.start))}<ArrowUpRight size={15}/></button>}
+            </div>}
+            {flexible.length > 0 && <details className="planner-extra"><summary>Flexible dates ({flexible.length})</summary><ul>{flexible.map(agendaEntry)}</ul></details>}
+            {watch.length > 0 && <details className="planner-extra"><summary>Watchlist ({watch.length})</summary><ul>{watch.map(agendaEntry)}</ul></details>}
+          </section>
+          {selected && <aside className="planner-detail" aria-label="Selected event">
+            <span className="planner-interest-label"><Dot event={selected}/>{interests[selected.interest][0]}</span>
+            <h2>{selected.title}</h2>
+            <p><CalendarDays size={16}/>{eventDate(selected)}{selected.status === 'tentative' ? ' · Tentative' : ''}</p>
+            <p><MapPin size={16}/>{selected.location}</p>
+            {selected.note && <p className="planner-event-note">{selected.note}</p>}
+            <a className="button primary" href={selected.url} target="_blank" rel="noreferrer">Event source<ArrowUpRight size={15}/></a>
+          </aside>}
+        </div>
+      </>}
+    </main>
+  </div>;
+}

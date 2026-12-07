@@ -11,6 +11,9 @@ type Project = { day: number; endDay?: number; short: string; title: string; for
 type Progress = { day: number; status: Status; published: number; summary: string; notes?: string; artifact_url: string; repo_url: string; evidence_url: string; updated_at?: string };
 type CourseProgress = { id: string; status: Status; credential_url: string; completed_at: string };
 type Portfolio = { plan: { days: Project[]; courses: Course[]; phases: {title:string;range:string;skill:string}[]; studyTotalMinutes:number }; progress:Progress[]; courseProgress:CourseProgress[]; owner:boolean };
+const EventPlanner = React.lazy(() => import('./EventPlanner'));
+const requestedPlanner = new URLSearchParams(location.search).get('owner') === 'events';
+
 type View = 'overview' | 'projects' | 'roadmap' | 'learning';
 const labels: Record<Category,string> = {fire:'Fire',logistics:'Logistics',war:'Conflict',other:'Conservation'};
 const colors: Record<Category,string> = {fire:'#dd672f',logistics:'#ca9e39',war:'#3c6a50',other:'#a18c6b'};
@@ -215,7 +218,7 @@ function App() {
   const [phase,setPhase] = useState(-1);
   const [publishedOnly,setPublishedOnly] = useState(false);
   const [mobileMenu,setMobileMenu] = useState(false);
-  const [login,setLogin] = useState(false);
+  const [login,setLogin] = useState(requestedPlanner);
   const [loginKey,setLoginKey] = useState('');
   const [message,setMessage] = useState('');
   const [busy,setBusy] = useState(false);
@@ -225,6 +228,9 @@ function App() {
   const [courseDraft,setCourseDraft] = useState({status:'planned' as Status,credential_url:''});
   const refresh = async () => { const [data,s] = await Promise.all([api('/api/portfolio'),api('/api/session')]);setPortfolio(data);setSession(s); };
   useEffect(()=>{refresh().catch(e=>setFailure(e.message));},[]);
+  useEffect(() => {
+    if (requestedPlanner && session.owner) location.replace('/events');
+  }, [session.owner]);
   const loaded = Boolean(portfolio);
   useEffect(() => {
     if (!loaded) return;
@@ -314,6 +320,7 @@ function App() {
         </div>
         <div className="top-actions">
           {session.owner ? <>
+            <a className="text-button" href="/events"><Map size={16} aria-hidden="true"/>Event planner</a>
             <a className="icon-button" href="/api/export" aria-label="Export progress"><Download size={19}/></a>
             <button className="text-button" onClick={async () => { await api('/api/auth/logout',{method:'POST'}); await refresh(); }}>Exit owner mode</button>
           </> : <button className="text-button" onClick={manage}><LockKeyhole size={16} aria-hidden="true"/>Manage</button>}
@@ -472,4 +479,10 @@ function App() {
   </div>;
 }
 
-createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
+createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    {/^\/events\/?$/.test(location.pathname)
+      ? <React.Suspense fallback={<main className="connection-error">Opening the planner…</main>}><EventPlanner/></React.Suspense>
+      : <App/>}
+  </React.StrictMode>
+);
