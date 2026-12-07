@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { ArrowUpRight, ArrowRight, BookOpen, Check, Compass, Download, ExternalLink, Flame, Layers3, LayoutGrid, LockKeyhole, Map, Maximize, Menu, Minus, Plus, Search, Shield, Sprout, Truck, Upload, UserRound, X } from 'lucide-react';
 import './styles.css';
 import ruralPortrait from './rural-ukraine-portrait.jpg';
+import seatedPortrait from './seated-photographer-portrait.jpg';
 
 type Category = 'fire' | 'logistics' | 'war' | 'other';
 type Status = 'planned' | 'in-progress' | 'complete';
@@ -368,10 +369,15 @@ function App() {
           <header className="page-heading author-bio-heading">
             <h1 id="author-name">Elijah Aikens</h1>
           </header>
-          <figure className="author-portrait">
-            <img src={ruralPortrait} width={1024} height={1536} alt="Black-and-white portrait of Elijah Aikens with his camera on a hillside in rural Ukraine."/>
-            <figcaption>Elijah Aikens, Rural Ukraine 2023</figcaption>
-          </figure>
+          <div className="author-portraits">
+            <figure className="author-portrait">
+              <img src={ruralPortrait} width={1024} height={1536} alt="Black-and-white portrait of Elijah Aikens with his camera on a hillside in rural Ukraine."/>
+              <figcaption>Elijah Aikens, Rural Ukraine 2023</figcaption>
+            </figure>
+            <figure className="author-portrait">
+              <img src={seatedPortrait} width={1025} height={1536} alt="Black-and-white portrait of Elijah Aikens seated beside his camera, looking down at an open book."/>
+            </figure>
+          </div>
           <div className="author-bio-copy">
             <p>I’m a Human Data Manager at micro1, where I manage reviewer operations supporting hundreds of experts. My work includes onboarding, reviewer guidance, quality systems, performance reporting, and workflow automation.</p>
             <p>From 2022 to 2025, I worked as a photojournalist in wartime Ukraine. Living with air raid alerts and daily uncertainty gave me a sharper understanding of resilience and the human side of policy. That experience still shapes how I approach leadership, data, and communication.</p>
