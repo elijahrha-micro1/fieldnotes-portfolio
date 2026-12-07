@@ -3,8 +3,6 @@ import { ArrowRight, Boxes, CircuitBoard, Clock4, Flame, MapPin, RadioTower, Tel
 import { allocationCases, evaluateTransfer, type AllocationCase } from './kantoCases';
 import { macroBosses, stockMatchup, stockProfiles, type StockProfile } from './kantoStocks';
 
-const formatPoints = (value: number) => (value > 0 ? '+' : '') + value.toFixed(2);
-
 function StockCard({ profile }: { profile: StockProfile }) {
   const stats = ['HP', 'Offense', 'Defense', 'Speed', 'Regen'];
   return <div className="kt-stock-card">
@@ -22,17 +20,24 @@ export function StokedexLab() {
   const from = stockProfiles[current];
   const to = stockProfiles[candidate];
   const startingShare = 70;
-  const scenarios = ['Primary threat', 'Secondary threat', 'Expected next threat'];
+  const scenarios = ['Main threat now', 'Other threat now', 'Expected next threat'];
+  const rows = bosses.map((boss, slot) => {
+    const [name, type] = macroBosses[boss];
+    const currentFit = stockMatchup(from, type).fit;
+    const candidateFit = stockMatchup(to, type).fit;
+    const fitAtWeight = (weight: number) => Math.round((weight * currentFit + (100 - weight) * candidateFit) / 100);
+    return { slot, name, currentFit, candidateFit, hold: fitAtWeight(startingShare), rotate: fitAtWeight(startingShare - shift) };
+  });
 
   return <div className="kt-panel kt-stokedex">
     <div className="kt-stock-controls">
       <div className="kt-selects kt-stock-picks">
-        <label>Current holding
+        <label>Holding to reduce
           <select value={current} onChange={event => setCurrent(Number(event.target.value))}>
             {stockProfiles.map((stock, index) => <option key={stock.ticker} value={index} disabled={index === candidate}>{stock.ticker} · {stock.name}</option>)}
           </select>
         </label>
-        <label>Replacement
+        <label>Holding to add
           <select value={candidate} onChange={event => setCandidate(Number(event.target.value))}>
             {stockProfiles.map((stock, index) => <option key={stock.ticker} value={index} disabled={index === current}>{stock.ticker} · {stock.name}</option>)}
           </select>
@@ -49,7 +54,7 @@ export function StokedexLab() {
         </label>)}
       </div>
       <label className="kt-slider kt-stock-shift">
-        <span>Rotate capital from {from.ticker} to {to.ticker}<output aria-hidden="true">{shift} pp</output></span>
+        <span>Move portfolio weight from {from.ticker} to {to.ticker}<output aria-hidden="true">{shift} pp</output></span>
         <input type="range" aria-label={`Rotate capital from ${from.ticker} to ${to.ticker}`} aria-valuetext={`${shift} percentage points`} min={0} max={startingShare} value={shift} onChange={event => setShift(Number(event.target.value))}/>
       </label>
       <div className="kt-weights" aria-label="Portfolio weights">
@@ -58,38 +63,37 @@ export function StokedexLab() {
       </div>
     </div>
     <div className="kt-stock-results">
-      <div className="kt-stock-cards"><StockCard profile={from}/><StockCard profile={to}/></div>
       <div className="kt-table-scroll">
         <table className="kt-table kt-matchups">
-          <caption>Portfolio fit by threat · 0–100</caption>
-          <thead><tr><th scope="col">Threat</th><th scope="col">{from.ticker}</th><th scope="col">{to.ticker}</th><th scope="col">Hold</th><th scope="col">Rotate</th></tr></thead>
-          <tbody>{bosses.map((boss, slot) => {
-            const [name, type] = macroBosses[boss];
-            const currentFit = stockMatchup(from, type);
-            const candidateFit = stockMatchup(to, type);
-            const mixed = (weight: number) => Math.round((weight * currentFit.fit + (100 - weight) * candidateFit.fit) / 100);
-            const hold = mixed(startingShare);
-            const rotate = mixed(startingShare - shift);
-            return <tr key={slot} data-next={slot === 2 || undefined}>
+          <caption>Fit for each threat · 0–100 points</caption>
+          <thead><tr><th scope="col">Threat</th><th scope="col">Starting mix</th><th scope="col">Proposed mix</th></tr></thead>
+          <tbody>{rows.map(({ slot, name, hold, rotate }) =>
+            <tr key={slot} data-next={slot === 2 || undefined}>
               <th scope="row"><small>{scenarios[slot]}</small>{name}</th>
-              {[currentFit, candidateFit].map((profile, index) => <td key={index}>
-                <strong>{Math.round(profile.fit)}</strong>
-                <small><span aria-label={`Offense ${formatPoints(profile.attack)}`}>A {formatPoints(profile.attack)}</span>
-                  {' / '}<span aria-label={`Defense ${formatPoints(profile.guard)}`}>D {formatPoints(profile.guard)}</span></small>
-              </td>)}
               <td>{hold}</td>
               <td className={rotate > hold ? 'kt-gain' : rotate < hold ? 'kt-loss' : undefined}>
                 <strong>{rotate}</strong>
-                <small>{rotate - hold > 0 ? '+' : ''}{rotate - hold} pp</small>
+                <small>{rotate - hold > 0 ? '+' : ''}{rotate - hold} pts</small>
               </td>
-            </tr>;
-          })}</tbody>
+            </tr>
+          )}</tbody>
         </table>
       </div>
+      <p className="kt-result-note">Each mix averages the two holdings’ scores using their portfolio weights.</p>
     </div>
     <details className="kt-method">
-      <summary>How the public simulator scores a matchup</summary>
-      <p>It multiplies the two offensive matchup modifiers and the two incoming defensive modifiers separately, then uses the Stokedex point conversion and stat adjustments. The public fit index is 50 plus four times the sum of the adjusted offense and defense scores. Portfolio fit is the allocation-weighted average of the holding fits. All profile stats and allocations are illustrative. Fit points are distinct from returns, probabilities, and trade instructions.</p>
+      <summary>Inspect the types, stats, and scoring behind the table</summary>
+      <p>Offense types represent channels through which a holding might benefit from a condition. Defense types represent what makes that holding vulnerable or resilient. The simulator multiplies the applicable type modifiers separately for offense and defense, then adjusts those scores using the sample stats shown below. The holding fit is 50 plus four times the sum of those adjusted scores.</p>
+      <div className="kt-stock-cards"><StockCard profile={from}/><StockCard profile={to}/></div>
+      <table className="kt-table kt-matchups">
+        <caption>How each holding scores on its own</caption>
+        <thead><tr><th scope="col">Threat</th><th scope="col">{from.ticker}</th><th scope="col">{to.ticker}</th></tr></thead>
+        <tbody>{rows.map(({ slot, name, currentFit, candidateFit }) => <tr key={slot}>
+          <th scope="row"><small>{scenarios[slot]}</small>{name}</th>
+          <td>{Math.round(currentFit)}</td><td>{Math.round(candidateFit)}</td>
+        </tr>)}</tbody>
+      </table>
+      <p>HP is a size score. Speed represents trading activity and Regen represents dividend income in the original Stokedex. The public simulator uses illustrative inputs to let you trace the calculation.</p>
     </details>
   </div>;
 }
@@ -157,7 +161,7 @@ function CaseGraphic({ example, from, to, amount, arrival, ready }: {
         <text y="37" className="kt-map-name" textAnchor="middle">{resource.short}</text>
       </g>)}
     </svg>
-    <figcaption>{example.id === 'fire' || example.id === 'relief' ? 'Fictional geography' : 'System schematic'} · Allocations at the incoming handoff</figcaption>
+    <figcaption>{example.id === 'fire' || example.id === 'relief' ? 'Fictional geography.' : 'System schematic.'} Numbers show resources in place when the new condition begins. A dashed arrow means the move is still underway.</figcaption>
   </figure>;
 }
 
@@ -212,22 +216,23 @@ function CaseExplorer({ example }: { example: AllocationCase }) {
       <CaseGraphic example={example} from={from} to={to} amount={amount} arrival={result.arrival} ready={result.ready}/>
     </div>
     <div className="kt-coverage">
-      <h4>Coverage at the handoff</h4>
-      <div className="kt-legend"><span><i/>Hold</span><span><i/>Plan</span><span><i/>Required floor</span></div>
+      <h4>Can the plan cover both periods?</h4>
+      <p className="kt-result-note">Compare 0–100 coverage scores for the same threat. The minimum is the score the plan must reach.</p>
+      <div className="kt-legend"><span><i/>Stay put</span><span><i/>With move</span><span><i/>Minimum required</span></div>
       {result.coverage.map((row, index) => <div key={row.name} className="kt-coverage-row" data-warning={row.after < row.floor || undefined}>
-        <div className="kt-coverage-label"><span><small>{['Primary · During transfer', 'Secondary · During transfer', 'Incoming · At onset'][index]}</small><strong>{row.name}</strong></span><span>{row.before} <ArrowRight size={12} aria-hidden="true"/> <strong>{row.after}</strong><small>Floor {row.floor}</small></span></div>
-        <div className="kt-cover-track" role="img" aria-label={`Hold ${row.before}, plan ${row.after}, required floor ${row.floor} out of 100`}>
+        <div className="kt-coverage-label"><span><small>{index < 2 ? 'While resources move' : 'When the new condition begins'}</small><strong>{row.name}</strong></span><span>{row.before} <ArrowRight size={12} aria-hidden="true"/> <strong>{row.after}</strong><small>Min. {row.floor}</small></span></div>
+        <div className="kt-cover-track" role="img" aria-label={`Stay put ${row.before}, with move ${row.after}, minimum ${row.floor} out of 100`}>
           <span className="kt-cover-before" style={{ width: `${row.before}%` }}/><span className="kt-cover-after" style={{ width: `${row.after}%` }}/><i style={{ left: `${row.floor}%` }}/>
         </div>
       </div>)}
       <p className="kt-verdict" role="status" data-warning={currentGaps.length > 0 || futureGap || (amount > 0 && !result.ready) || undefined}>
-        {amount === 0 ? 'Holding the current allocation.' : result.ready ? 'Reassigned capacity is ready at onset.' : 'Reassigned capacity is still in transition at onset.'}
-        {' '}{currentGaps.length > 0 ? `During transfer: ${currentGaps.map(row => row.name).join(' and ')} below floor. ` : 'Current floors are met during transfer. '}
-        {futureGap ? 'Incoming coverage is below its floor.' : 'Incoming coverage meets its floor.'}
+        {amount === 0 ? 'Resources stay in place.' : result.ready ? 'The move completes before or as the new condition begins.' : 'The move is still underway when the new condition begins.'}
+        {' '}{currentGaps.length > 0 ? `Coverage drops below the minimum for ${currentGaps.map(row => row.name.toLowerCase()).join(' and ')} while resources move. ` : 'Current coverage meets both minimums. '}
+        {futureGap ? 'Coverage for the new condition falls short.' : 'Coverage for the new condition meets its minimum.'}
       </p>
     </div>
     <p className="kt-case-lesson">{example.lesson}</p>
-    <a href={example.source[1]} target="_blank" rel="noreferrer" className="kt-source">{example.source[0]}</a>
+    <p className="kt-case-reference"><a href={example.source[1]} target="_blank" rel="noreferrer" className="kt-source">{example.source[0]}</a></p>
     <details className="kt-method">
       <summary>Scenario assumptions and matchup ratings</summary>
       <p>Each row allocates a shared budget of {result.original.reduce((sum, value) => sum + value, 0)} {example.units}. Coverage is the sum of available units times their matchup ratings, divided by the starting budget. In the conservative current-phase check, departing capacity is held out until setup completes. For incoming coverage, it is credited only if ready by onset. Ratings, floors, and times are illustrative.</p>
@@ -253,14 +258,14 @@ export function AllocationLabs() {
 }
 
 export function HandoffGraphic() {
-  return <figure className="kt-handoff" aria-label="Move reserve coverage toward the incoming threat while leaving enough capacity on the active threat">
+  return <figure className="kt-handoff" aria-label="Move two crew slots east from the west flank. The trip takes three hours, so they arrive before the wind shift in five hours.">
     <div className="kt-handoff-path">
-      <div><MapPin size={19} aria-hidden="true"/><span>Current threat</span><strong>Hold coverage</strong></div>
+      <div><MapPin size={19} aria-hidden="true"/><span>West flank</span><strong>Keep five crew slots</strong></div>
       <ArrowRight className="kt-handoff-arrow" aria-hidden="true"/>
-      <div><Boxes size={19} aria-hidden="true"/><span>In transition</span><strong>Stage capacity</strong></div>
+      <div><Boxes size={19} aria-hidden="true"/><span>Three hours in transit</span><strong>Move two crew slots</strong></div>
       <ArrowRight className="kt-handoff-arrow" aria-hidden="true"/>
-      <div><RadioTower size={19} aria-hidden="true"/><span>Incoming threat</span><strong>Activate coverage</strong></div>
+      <div><RadioTower size={19} aria-hidden="true"/><span>East approach</span><strong>Arrive before wind shift</strong></div>
     </div>
-    <figcaption>Capacity in transit may temporarily cover neither threat.</figcaption>
+    <figcaption>Of the seven crew slots on the west flank, five stay there while two move east.</figcaption>
   </figure>;
 }
