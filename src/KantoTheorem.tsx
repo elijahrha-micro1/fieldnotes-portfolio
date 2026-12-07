@@ -1,6 +1,11 @@
+import { useEffect } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { AllocationLabs, HandoffGraphic, StokedexLab } from './KantoLab';
+import { allocationCases, evaluateTransfer } from './kantoCases';
 import './kanto.css';
+
+const battleGuide = 'https://diamondpearl.pokemon.com/en-us/trainersguide/fundamentals/battling/';
+const publishedSource = 'https://github.com/elijahrha-micro1/fieldnotes-portfolio/blob/b8087fb0afe85b5587623e0a0b04f667d00f9315/src';
 
 function Source({ href, children }: { href: string; children: string }) {
   return <a className="kt-source" href={href} target="_blank" rel="noreferrer">{children}<ArrowUpRight size={13} aria-hidden="true"/></a>;
@@ -8,139 +13,180 @@ function Source({ href, children }: { href: string; children: string }) {
 
 function CyclesGraphic() {
   return <figure className="kt-cycles">
-    <svg viewBox="0 0 540 288" role="img" aria-label="Fire beats Grass. Grass beats Water and Rock. Water and Rock both beat Fire. The two circles share the Fire to Grass edge.">
+    <svg viewBox="0 0 540 280" role="img" aria-label="Fire has the edge over Grass. Grass has the edge over Water and Rock. Water and Rock both have the edge over Fire.">
       <defs>
-        <marker id="kt-cycle-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#72997b"/></marker>
-        <marker id="kt-cycle-gold" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#e6b65d"/></marker>
+        <marker id="kt-cycle-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#4e745b"/></marker>
+        <marker id="kt-cycle-gold" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#96542d"/></marker>
       </defs>
-      <g fill="none" stroke="#72997b" strokeWidth="2.4" markerEnd="url(#kt-cycle-green)">
+      <g fill="none" stroke="#4e745b" strokeWidth="2.4" markerEnd="url(#kt-cycle-green)">
         <path d="M413 117Q367 52 316 49"/><path d="M224 49Q160 62 122 119"/>
         <path d="M413 171Q369 234 317 238"/><path d="M224 238Q159 224 121 170"/>
       </g>
-      <path d="M147 144H388" fill="none" stroke="#e6b65d" strokeWidth="3" markerEnd="url(#kt-cycle-gold)"/>
+      <path d="M147 144H388" fill="none" stroke="#96542d" strokeWidth="3" markerEnd="url(#kt-cycle-gold)"/>
       <g className="kt-cycle-nodes">
         <rect x="52" y="120" width="90" height="48" rx="7"/><text x="97" y="149">Fire</text>
         <rect x="397" y="120" width="94" height="48" rx="7"/><text x="444" y="149">Grass</text>
         <rect x="227" y="25" width="86" height="48" rx="7"/><text x="270" y="54">Water</text>
         <rect x="227" y="214" width="86" height="48" rx="7"/><text x="270" y="243">Rock</text>
       </g>
-      <text x="270" y="132" className="kt-cycle-caption" textAnchor="middle">Shared matchup</text>
+      <text x="270" y="130" className="kt-cycle-caption" textAnchor="middle">Fire has the edge</text>
     </svg>
-    <figcaption>Two of the cycles in the chart. An arrow points toward the type at a disadvantage.</figcaption>
+    <figcaption><strong>Two cycles share the Fire → Grass edge.</strong> Follow the upper path through Water or the lower path through Rock. Each arrow points from the type with the advantage to the type it has an advantage over.</figcaption>
   </figure>;
 }
 
+const fire = allocationCases[0];
+const firePlans = [
+  { name: 'Keep crews where they are', amount: 0, lead: 5 },
+  { name: 'Move two crew slots', amount: 2, lead: 5 },
+  { name: 'Move six crew slots', amount: 6, lead: 5 },
+  { name: 'Move two with only two hours’ notice', amount: 2, lead: 2 },
+];
+
+function FireHandoff() {
+  return <div className="kt-table-scroll">
+    <table className="kt-table kt-handoff-table">
+      <caption>West-to-east crew move · Coverage points out of 100</caption>
+      <thead><tr><th scope="col">Plan</th><th scope="col">West flank<small>While crews move · minimum 55</small></th><th scope="col">East approach<small>At wind shift · minimum 50</small></th></tr></thead>
+      <tbody>{firePlans.map(plan => {
+        const { coverage: [west, , east] } = evaluateTransfer(fire, 0, 1, plan.amount, plan.lead, 2);
+        return <tr key={plan.name} data-next={west.after >= west.floor && east.after >= east.floor || undefined}>
+          <th scope="row">{plan.name}</th>
+          {[west, east].map(row => <td key={row.name} className={row.after < row.floor ? 'kt-loss' : undefined}>
+            {row.after}{row.after < row.floor && <small>Below minimum</small>}
+          </td>)}
+        </tr>;
+      })}</tbody>
+    </table>
+  </div>;
+}
+
 export default function KantoTheorem() {
+  useEffect(() => {
+    const anchor = window.location.hash.slice(1);
+    if (anchor.startsWith('kt-')) document.getElementById(anchor)?.scrollIntoView();
+  }, []);
+
   return <article className="kt-page" aria-labelledby="kt-title">
     <header className="kt-hero">
       <div className="kt-hero-copy">
         <h1 id="kt-title">Kanto Theorem</h1>
-        <p>How overlapping matchup rules can guide allocation when the next threat is different from the one you face today.</p>
-        <a className="kt-hero-link" href="#kt-proof">Read the theorem<ArrowDown size={17} aria-hidden="true"/></a>
+        <p>How do you prepare for the next threat without leaving the current one uncovered?</p>
+        <a className="kt-hero-link" href="#kt-start">Start with the wildfire example<ArrowDown size={17} aria-hidden="true"/></a>
       </div>
-      <CyclesGraphic/>
     </header>
 
     <nav className="kt-local-nav" aria-label="On this page">
-      <a href="#kt-proof">The theorem</a><a href="#kt-battle">Pokémon</a><a href="#kt-stocks">Stokedex</a><a href="#kt-applications">Allocation examples</a>
+      <a href="#kt-start">Start here</a><a href="#kt-battle">The Pokémon idea</a><a href="#kt-proof">The math</a><a href="#kt-plan">The handoff</a><a href="#kt-stocks">Stokedex</a><a href="#kt-applications">Five examples</a>
     </nav>
 
-    <section id="kt-proof" className="kt-section kt-core" aria-labelledby="kt-proof-heading">
-      <div className="kt-section-head"><h2 id="kt-proof-heading">A model for changing matchups</h2>
-        <p className="kt-lede"><strong>Give actors a small vocabulary of types, define how those types interact, and use individual stats to modify the strength of each matchup.</strong> When the interactions contain overlapping rock-paper-scissors cycles, the same rules can describe a large roster and still tell you which capabilities are worth keeping in play as threats change.</p>
+    <section id="kt-start" className="kt-section kt-reading" aria-labelledby="kt-start-heading">
+      <div className="kt-section-head"><h2 id="kt-start-heading">A crew can be in the right place now</h2>
+        <p>Imagine a wildfire team working the west flank, the western edge of the fire. The forecast calls for a wind shift in five hours that could put the east approach under pressure. Moving every available crew east would prepare for that shift and leave the west short. Waiting for the wind to turn means the crews still have to make the trip.</p>
+        <p>The decision is <strong>how many crews to stage east now</strong> while keeping enough on the west flank. Where you put a limited resource is its <em>allocation</em>. How well those resources can meet a particular threat is its <em>coverage</em>. You can compare both before deciding what to move.</p>
       </div>
-      <div className="kt-proofs">
-        <div className="kt-proof">
-          <h3>A single ranking loses information</h3>
-          <p>Suppose Water beats Fire, Fire beats Grass, and Grass beats Water. A universal strength score would have to put Water above Fire above Grass above Water. That ordering is impossible. Overlap makes the structure richer. In the chart, Water and Rock both counter Fire, while retaining different relationships elsewhere. They can cover the same threat and leave different holes in the roster.</p>
-          <div className="kt-audit" aria-label="The matchup chart audit">
-            <div><strong>42</strong><span>three-way cycles</span></div>
-            <div><strong>75</strong><span>strict matchups</span></div>
-            <div><strong>18</strong><span>missed by the best ranking</span></div>
-          </div>
-          <p>In the 18-type Stokedex chart, 75 of 153 pairs had a strict multiplier advantage when compared in both directions. The best single ordering matched 57 of those edges. Even that optimal tier list loses at least 24% of the chart’s strict type comparisons.</p>
-          <details className="kt-method">
-            <summary>How the chart audit was computed</summary>
-            <p>An edge goes from type a to type b when M(a,b) exceeds M(b,a), with move power and stats held equal. Count each triple once if it closes a directed cycle. To find the optimal ordering, try each member of a subset as the highest-ranked type. Add its outgoing wins within the subset to the optimal score of the remaining types. Evaluating that recurrence over all subsets yields 57 consistent edges and 18 unavoidable disagreements.</p>
-          </details>
-          <Source href="https://arxiv.org/abs/0811.1067">Jiang et al. · Statistical ranking and combinatorial Hodge theory</Source>
-        </div>
-        <div className="kt-proof">
-          <h3>Shared rules scale to a larger roster</h3>
-          <p>Let x record the types of a capability and z record the types of a threat. If elementary positive multipliers M combine by multiplication, the logarithm turns those products into sums. Every capability-by-threat log multiplier is then built out of the same type table.</p>
-          <div className="kt-formula" aria-label="Log matchup equals x transpose, times log M, times z">log matchup = xᵀ (log M) z</div>
-          <p>Stack all capability vectors into X and all threat vectors into Z. The log matchup table is X(log M)Zᵀ, so its rank is at most the number of types. This bound applies before stat adjustments and on the positive-multiplier part of the model. Exact immunities require their own zero rule. A new item with known types inherits an entire set of matchups. Its individual stats can still change the margin or cross a decision threshold.</p>
-          <p>That’s a statement about representation. For a real system, a type earns its place when it captures an explainable interaction, such as fixed-rate financing changing what a refinancing shock can reach. Data can calibrate the size of that edge and identify where it breaks.</p>
-          <Source href="https://papers.neurips.cc/paper_files/paper/2020/hash/ca172e964907a97d5ebd876bfdd4adbd-Abstract.html">Czarnecki et al. · General skill and cyclic strategy</Source>
-        </div>
+      <p>The wildfire here is fictional. The planning problem is real. Forest Service researchers have modeled where to locate limited staff and equipment so they can reach fires in time. <Source href={fire.source[1]}>Forest Service · Research on placing initial attack resources</Source></p>
+    </section>
+
+    <section id="kt-battle" className="kt-section kt-reading" aria-labelledby="kt-battle-heading">
+      <div className="kt-section-head"><h2 id="kt-battle-heading">Where the Pokémon analogy comes from</h2>
+        <p>In Pokémon, you bring a team into battle and can switch the team member on the field. A <em>type</em> is a label such as Fire, Grass, or Water. The game uses those labels to look up whether a move deals ordinary, reduced, or extra damage. The <em>stats</em> describe an individual Pokémon. HP is how much damage it can still take. Attack and defense affect how much damage a move deals. <Source href={battleGuide}>Official Pokémon guide · Types, damage, and switching</Source></p>
+      </div>
+      <div className="kt-battle-example">
+        <div><p>On the field</p><h3>Charizard against Venusaur</h3><span>A damaged Charizard can still have an advantage. Its Fire moves hit the Grass-type Venusaur hard, and it resists Venusaur’s Grass attacks.</span></div>
+        <div><p>Next opponent</p><h3>Blastoise enters</h3><span>Blastoise’s Water attacks threaten Charizard. The same Charizard may be worth keeping in the first matchup and withdrawing before the second.</span></div>
+      </div>
+      <p>The switch is the analogy. Charizard’s condition stays the same across the two decisions. What changes is what it needs to withstand. <Source href="https://bulbapedia.bulbagarden.net/wiki/Type#Type_chart">Type chart · Check Fire, Grass, and Water</Source></p>
+    </section>
+
+    <section id="kt-proof" className="kt-section kt-reading" aria-labelledby="kt-proof-heading">
+      <div className="kt-section-head"><h2 id="kt-proof-heading">What the theorem says</h2>
+        <p className="kt-lede"><strong>Use a small set of rules to describe how capabilities meet threats, then use individual stats to show how much those rules matter for each option.</strong> The result is a way to compare choices in each situation and see when it makes sense to switch.</p>
       </div>
 
-      <div className="kt-allocation">
-        <h3>The decision happens between matchups</h3>
-        <p>A type chart gives a portfolio, crew, or equipment roster a <strong>coverage profile</strong>. The allocation decision starts with what is already deployed. It asks which present commitments still need coverage, which incoming threat needs a different mix, and how much capacity can move before the handoff. A favorable next matchup has little value if the resource reaches it too late.</p>
-        <HandoffGraphic/>
-        <p>One way to formalize the decision is to compare each candidate allocation with the current one. At each stage, multiply the available amount of each resource by its matchup rating and sum those contributions. Set a minimum for each critical threat. Prefer a plan that increases incoming coverage while keeping the current floors and allowing for the cost and time of the move. A blended average can hide a shortfall on one axis during the transfer.</p>
-        <div className="kt-table-scroll">
-          <table className="kt-table kt-handoff-table">
-            <caption>Why an early full swap can fail · Illustrative coverage points</caption>
-            <thead><tr><th scope="col">Plan</th><th scope="col">During transfer<br/><small>Floor 60</small></th><th scope="col">At incoming onset<br/><small>Floor 55</small></th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Hold</th><td>74</td><td className="kt-loss">38 · Gap</td></tr>
-              <tr data-next><th scope="row">Stage part of the roster</th><td>62</td><td>66</td></tr>
-              <tr><th scope="row">Rotate early in full</th><td className="kt-loss">43 · Gap</td><td>87</td></tr>
-            </tbody>
-          </table>
+      <div className="kt-proof-step">
+        <h3>Why a single ranking cannot tell you who to send</h3>
+        <p>In rock-paper-scissors, rock beats scissors, scissors beat paper, and paper beats rock. Ranking rock first would get one of those comparisons wrong. The contradiction holds wherever you start. Each choice has a counter, so there is no ordering that respects every comparison in the loop.</p>
+        <p>The Fire, Grass, and Water comparison makes a loop for the same reason. A second loop can share part of it. In the diagram, Water and Rock both have the edge over Fire. Each can cover that matchup, while their other matchups can differ. This is how a roster gets meaningful alternatives without needing a different rule for every member.</p>
+        <CyclesGraphic/>
+        <p>The diagram compares how the types interact under equal conditions. A type advantage can matter even when a bigger difference in individual stats decides the actual bout. Research on pairwise comparisons formalizes why a single ranking loses cyclic information. <Source href="https://arxiv.org/abs/0811.1067">Jiang et al. · How rankings lose cycles in pairwise comparisons</Source></p>
+      </div>
+
+      <div className="kt-proof-step">
+        <h3>What happens when the chart has 18 types</h3>
+        <p>In the Stokedex chart, a Fire attack against Grass is 2× as effective as the neutral baseline. A Grass attack against Fire is 0.5×. Fire gets the edge because its multiplier is higher in that pair. Equal multipliers count as ties. I applied the same comparison to every pair in the chart. <Source href={publishedSource + '/kantoStocks.ts#L37-L56'}>The exact 18-by-18 table used for the count</Source></p>
+        <div className="kt-audit" aria-label="Results of comparing type matchups">
+          <div><strong>75</strong><span>pairs with an advantage out of 153</span></div>
+          <div><strong>42</strong><span>three-type cycles among those pairs</span></div>
+          <div><strong>18</strong><span>pairs even the best ranking gets wrong</span></div>
         </div>
-        <p>The full swap has a slightly higher average than the partial move in this example. It leaves a current coverage gap anyway. The staged plan is the only one that meets both requirements. That’s the role of the allocation layer. It chooses a feasible handoff from the options that the matchup layer describes.</p>
-        <p>This also explains why a team needs different types. Two individually strong holdings can share the same uncovered threat. A modest holding may deserve room because it covers that gap. In an adaptive system, the mix can change which pressures emerge. In a system with compounding shocks, a separate joint rule can represent what happens when two threats arrive together.</p>
-        <p>Ecology offers a parallel. Lavorel and Garnier separate how organisms respond to environmental change from what they do to the surrounding system. They found little direct overlap between traits associated with fire response and traits determining flammability. Keeping those two directions separate can matter as much as getting the rating right.</p>
-        <div className="kt-links">
-          <Source href="https://web.stanford.edu/~boyd/papers/cvx_portfolio.html">Boyd et al. · Multi-period allocation and transaction costs</Source>
-          <Source href="https://proceedings.mlr.press/v97/balduzzi19a.html">Balduzzi et al. · Strategic diversity under cyclic competition</Source>
-          <Source href="https://doi.org/10.1046/j.1365-2435.2002.00664.x">Lavorel and Garnier · Response and effect traits</Source>
-          <Source href="https://www.nature.com/articles/nature23273">Grilli et al. · Higher-order interactions</Source>
-        </div>
+        <p>The best possible type ranking gets 57 of the 75 decided comparisons right. That leaves 18, or 24%, where you need to look at the actual opponent. This result is about the chart, compared direction by direction, with abilities and stats held equal.</p>
+        <details className="kt-method">
+          <summary>How the count and the best ranking were calculated</summary>
+          <p>For a pair of types a and b, give a the edge when M(a,b) exceeds M(b,a). Check each unordered triple of types once for a directed loop. To find the best ranking, pick which type goes first, count the edges it gets right against the rest, and add the best score for the remaining subset. Trying every possible first type and reusing the scores for smaller subsets gives the maximum of 57.</p>
+        </details>
+      </div>
+
+      <div className="kt-proof-step">
+        <h3>Why the rules can describe more than 18 options</h3>
+        <p>A type can be combined with another type. Against a Grass-and-Rock defender, Fire gets a 2× multiplier from Grass and a 0.5× multiplier from Rock. Multiply them and the result is 1×. This lets the same small chart describe a new combination. Two members with identical types can still behave differently because they have different stats. <Source href={battleGuide}>Official Pokémon guide · The Grass-and-Rock example</Source></p>
+        <p>For a real system, the types work best when they represent mechanisms you can describe. An east-side crew has better access to the east approach. Two crews based there might respond at different speeds. The location explains the shared advantage and the response time explains the difference between them.</p>
+        <details className="kt-method">
+          <summary>The mathematical bound on the number of independent matchup patterns</summary>
+          <p>Let x mark the capability types present and z mark the threat types present. The shared table M gives one multiplier for every type pair. With positive multipliers, the logarithm converts the product of the selected entries into a sum.</p>
+          <div className="kt-formula" aria-label="Log matchup equals x transpose times log M times z">log matchup = xᵀ (log M) z</div>
+          <p>Put the capability profiles into rows of X and the threat profiles into rows of Z. The full log-matchup table is X(log M)Zᵀ, so its rank is at most the number of types. In other words, the combinations reuse a limited number of independent patterns. This bound is for the stated product rule before individual stat adjustments. Exact zero multipliers have to be tracked separately.</p>
+        </details>
       </div>
     </section>
 
-    <section id="kt-battle" className="kt-section kt-battle" aria-labelledby="kt-battle-heading">
-      <div className="kt-section-head"><h2 id="kt-battle-heading">Why the battle system matters</h2>
-        <p>Pokémon combines a move’s type with the target’s defensive types. A weakness and resistance can cancel at 1×, while two weaknesses can multiply to 4×. Attack and defense stats then help determine damage, HP measures remaining capacity, and Speed affects who acts first. Recovery comes from moves and items. <em>Regen</em> is Stokedex’s own abstraction of that last capability.</p>
+    <section id="kt-plan" className="kt-section kt-reading" aria-labelledby="kt-plan-heading">
+      <div className="kt-section-head"><h2 id="kt-plan-heading">Back to the fire. How many crews should move?</h2>
+        <p>A crew staged on the west flank and a crew staged on the east have different matchups against the same wind shift because of where they can respond from. The next question is when the crews actually become available. Here, a move east takes three hours. During those three hours the moving crews contribute to neither side.</p>
       </div>
-      <div className="kt-battle-example">
-        <div><p>On the field</p><h3>Charizard vs. Venusaur</h3><span>A damaged Charizard can retain a favorable matchup against a healthy Venusaur.</span></div>
-        <div><p>Next opponent</p><h3>Blastoise enters</h3><span>That same Charizard can become the one to withdraw. The swap changes the exposure before damage arrives.</span></div>
-      </div>
-      <Source href="https://diamondpearl.pokemon.com/en-us/trainersguide/fundamentals/battling/">Pokémon · Battle, type advantages, and switching</Source>
+      <HandoffGraphic/>
+      <p className="kt-spaced">In this simulation, coverage is a score from 0 to 100. It adds up the available crew slots weighted by how well each station serves a threat. A <em>minimum</em> is the smallest score the plan needs to meet. Here that is 55 points on the west while crews travel and 50 points on the east when the wind shifts.</p>
+      <FireHandoff/>
+      <p className="kt-spaced"><strong>Moving two crew slots with five hours’ notice meets both minimums.</strong> Six slots give the east more coverage and leave the west short. With only two hours’ notice, the two crews are still traveling when the wind shifts. The same choice of crew can work or fail depending on when you make the move.</p>
+      <div className="kt-links kt-spaced"><a className="kt-source" href="#kt-applications">Run this scenario and change the timing</a>
+        <Source href={publishedSource + '/kantoCases.ts#L26-L44'}>Inspect the illustrative crew slots, travel time, and thresholds</Source></div>
+      <details className="kt-method">
+        <summary>Where this connects to allocation research</summary>
+        <p>Planning a handoff adds a starting allocation, time limits, and the cost of moving. Boyd and colleagues account for the cost of adjusting holdings when planning over several periods. Balduzzi and colleagues describe why diverse strategies can cover a wider set of counterplays in cyclic games. Together these explain two different reasons to keep more than one option available. <Source href="https://web.stanford.edu/~boyd/papers/cvx_portfolio.html">Boyd et al. · Moving between holdings over time</Source> <Source href="https://proceedings.mlr.press/v97/balduzzi19a.html">Balduzzi et al. · Coverage through strategic diversity</Source></p>
+        <p>Some threats change the effect of other threats. For example, flooding can make a power failure more consequential if the pumps need electricity. A model can give that combination an explicit rule. <Source href="https://www.nature.com/articles/nature23273">Grilli et al. · How a third participant can change a pairwise interaction</Source></p>
+      </details>
     </section>
 
     <section id="kt-stocks" className="kt-section" aria-labelledby="kt-stock-heading">
-      <div className="kt-section-head"><h2 id="kt-stock-heading">Stokedex</h2>
-        <p>Move part of a sample portfolio toward a replacement and compare the primary, secondary, and expected next matchups side by side. The simulator uses illustrative profiles and weights.</p>
+      <div className="kt-section-head"><h2 id="kt-stock-heading">Stokedex. Swap part of a portfolio</h2>
+        <p>In Stokedex, the resources are holdings, such as a stock or fund, and the allocation is the percentage of the portfolio in each one. A <em>macro boss</em> is a broad economic threat such as inflation. The type beside it, such as Fire, tells the simulator which matchup rules to apply. You choose the threats and compare how the starting and proposed mixes fit each one.</p>
+      </div>
+      <div className="kt-reading kt-demo-intro">
+        <p><strong>Read across one row first.</strong> The opening example moves 20 percentage points from QQQ, a Nasdaq-100 fund, to LMT, Lockheed Martin. The current inflation score falls from 56 to 52. The incoming interest-rates score rises from 49 to 53. Those are illustrative fit scores on a 0–100 scale. As in the wildfire example, gaining coverage for the next threat can cost coverage against today’s.</p>
+        <div className="kt-links"><Source href="https://www.invesco.com/qqq-etf/en/home.html">Invesco · What QQQ holds</Source><Source href="https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm">Lockheed Martin · Company and contract exposures</Source></div>
       </div>
       <StokedexLab/>
       <details className="kt-method kt-research-note">
-        <summary>Market evidence and the rotation test</summary>
-        <p>Core inflation and energy inflation can have different effects on the same asset. A rates increase caused by tighter policy can also matter differently from one driven by better growth information. The practical test for Stokedex is whether its allocation rule preserves coverage after costs and across observed handoffs, using only the threat information available at the time. Evaluate it against a static allocation and a simple exposure-based rotation rule.</p>
-        <div className="kt-links"><Source href="https://doi.org/10.1093/rfs/hhaf050">Fang et al. · Core and energy inflation exposures</Source>
-          <Source href="https://www.aeaweb.org/articles?id=10.1257/mac.20180090">Jarociński and Karadi · Distinguishing the causes of rate moves</Source>
-          <Source href="https://w4.stern.nyu.edu/facdir/lpederse/papers/DynamicTrading.pdf">Gârleanu and Pedersen · Partial rotation with costs</Source></div>
+        <summary>Why the market threat needs a specific definition</summary>
+        <p>Core inflation and an energy price shock can have different effects on the same asset. Compare those shocks separately when their mechanisms differ. <Source href="https://doi.org/10.1093/rfs/hhaf050">Fang et al. · Core and energy inflation exposures</Source></p>
+        <p>Higher interest rates can reflect an unexpected tightening or better news about growth. The authors separate those two events and find different stock reactions. <Source href="https://www.aeaweb.org/articles?id=10.1257/mac.20180090">Jarociński and Karadi · Different causes of rate moves</Source></p>
+        <p>To test a rotation rule, replay the decisions using the information known on each date. Compare the resulting exposures and trading costs with those of keeping the original allocation. <Source href="https://w4.stern.nyu.edu/facdir/lpederse/papers/DynamicTrading.pdf">Gârleanu and Pedersen · Partial reallocations and trading costs</Source></p>
         <details className="kt-method">
-          <summary>What the historical sector check measured</summary>
-          <p>A two-shock response model for the monthly oil–transportation equity spread, fitted through 2009, scored 4.55 percentage points of RMSE in 2010–2019 versus 4.65 for the training-average baseline. The 95% block-bootstrap interval for the improvement was −0.07 to +0.32 points. That check used contemporaneously observed shocks and measured association with returns. A rotation test would instead replay decisions with their original information cutoff, costs, and subsequent coverage.</p>
-          <div className="kt-links"><Source href="https://mba.tuck.dartmouth.edu/pages/Faculty/ken.french/data_library.html">French industry portfolios</Source>
+          <summary>Historical sector check · What the 4.55 and 4.65 figures mean</summary>
+          <p>A separate check measured whether oil-supply and monetary-policy shocks helped explain the monthly return gap between oil and transportation stocks. A fit through 2009 scored 4.55 percentage points of prediction error in 2010–2019, compared with 4.65 for a historical-average baseline. The uncertainty interval for the difference crossed zero. The check used shocks known by the end of each month. A rotation backtest needs the information available before the allocation is changed.</p>
+          <div className="kt-links"><Source href="https://mba.tuck.dartmouth.edu/pages/Faculty/ken.french/data_library.html">French industry portfolio returns</Source>
             <Source href="https://github.com/dkaenzig/oilsupplynews">Känzig oil-supply surprises</Source>
-            <Source href="https://www.frbsf.org/research-and-insights/data-and-indicators/monetary-policy-surprises/">San Francisco Fed policy surprises</Source></div>
+            <Source href="https://www.frbsf.org/research-and-insights/data-and-indicators/monetary-policy-surprises/">San Francisco Fed monetary-policy surprises</Source></div>
         </details>
       </details>
     </section>
 
     <section id="kt-applications" className="kt-section" aria-labelledby="kt-applications-heading">
-      <div className="kt-section-head"><h2 id="kt-applications-heading">Allocation beyond markets</h2>
-        <p>Five scenarios use the same decision structure. Change the incoming pressure or cut the lead time and see where a plan that looked viable stops covering the handoff.</p>
+      <div className="kt-section-head"><h2 id="kt-applications-heading">Try the same decision in five settings</h2>
+        <p>Start with the wildfire example above. After making the two-crew move, shorten the lead time to two hours and look at the east approach score. Relief logistics, astronomy, wafer inspection, and precision timing each let you try the same decision with a different resource and deadline.</p>
       </div>
       <AllocationLabs/>
-      <p className="kt-footnote">The examples use documented operational mechanisms with illustrative ratings and schedules.</p>
+      <p className="kt-footnote">The scores, minimums, and timing are illustrative. Each setting links to a source for the real operational problem it represents.</p>
     </section>
   </article>;
 }
