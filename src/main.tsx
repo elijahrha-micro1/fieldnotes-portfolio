@@ -15,7 +15,7 @@ type Portfolio = { plan: { days: Project[]; courses: Course[]; phases: {title:st
 const EventPlanner = React.lazy(() => import('./EventPlanner'));
 const requestedPlanner = new URLSearchParams(location.search).get('owner') === 'events';
 
-type View = 'overview' | 'projects' | 'roadmap' | 'learning' | 'about';
+type View = 'overview' | 'projects' | 'roadmap' | 'learning' | 'kanto-theorem' | 'about';
 const labels: Record<Category,string> = {fire:'Fire',logistics:'Logistics',war:'Conflict',other:'Conservation'};
 const colors: Record<Category,string> = {fire:'#dd672f',logistics:'#ca9e39',war:'#3c6a50',other:'#a18c6b'};
 const icons = {fire:Flame,logistics:Truck,war:Shield,other:Sprout};
@@ -51,7 +51,7 @@ const isLegacyBioLink = (view: string | null, hash: string) => (view === null ||
 const viewFromUrl = (): View => {
   const value = new URLSearchParams(location.search).get('view');
   if (isLegacyBioLink(value, location.hash)) return 'about';
-  return ['overview', 'projects', 'roadmap', 'learning', 'about'].includes(value ?? '') ? value as View : 'overview';
+  return ['overview', 'projects', 'roadmap', 'learning', 'kanto-theorem', 'about'].includes(value ?? '') ? value as View : 'overview';
 };
 const blend = (categories:Category[]) => categories.length===1 ? colors[categories[0]] : `linear-gradient(110deg, ${categories.map(c=>colors[c]).join(', ')})`;
 const categoryStyle = (categories:Category[]) => ({'--category':colors[categories[0]],'--blend':blend(categories)}) as React.CSSProperties;
@@ -293,6 +293,7 @@ function App() {
     { id: 'projects' as View, label: 'Projects', Icon: LayoutGrid },
     { id: 'roadmap' as View, label: 'Roadmap', Icon: Map },
     { id: 'learning' as View, label: 'Learning', Icon: BookOpen },
+    { id: 'kanto-theorem' as View, label: 'Kanto Theorem', Icon: Layers3 },
     { id: 'about' as View, label: 'About the Maker', Icon: UserRound },
   ];
   const card = (project: Project) => {
