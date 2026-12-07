@@ -45,3 +45,26 @@ export function plannerInput(input) {
     return { id: event.id, title, location, state: event.state, interest: event.interest, status: event.status, start, end, coordinates, url, note };
   });
 }
+
+const normalized = (value) => value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '');
+const eventKeys = (event) => {
+  const title = normalized(event.title);
+  const location = normalized(event.location);
+  const parts = event.url ? new URL(event.url) : null;
+  const source = parts ? parts.hostname.replace(/^(www|m)\./, '') + parts.pathname.replace(/\/$/, '') : '';
+  return [
+    event.id,
+    'event:' + event.start + ':' + title + ':' + location + ':' + event.state,
+    ...(source ? ['source:' + event.start + ':' + source] : []),
+  ];
+};
+
+export function newPlannerEvents(existing, incoming) {
+  const known = new Set(existing.flatMap(eventKeys));
+  return incoming.filter(event => {
+    const keys = eventKeys(event);
+    if (keys.some(key => known.has(key))) return false;
+    for (const key of keys) known.add(key);
+    return true;
+  });
+}

@@ -19,7 +19,7 @@ export async function createStore() {
     db.exec('PRAGMA journal_mode=WAL;');
     query = async (sql, args = []) => {
       const statement = db.prepare(sql.replace(/\$\d+/g, '?'));
-      return /^(SELECT|WITH)\b/i.test(sql.trim()) ? statement.all(...args) : (statement.run(...args), []);
+      return statement.columns().length ? statement.all(...args) : (statement.run(...args), []);
     };
     close = () => db.close();
   }
@@ -27,5 +27,6 @@ export async function createStore() {
   await query('CREATE TABLE IF NOT EXISTS courses (id TEXT PRIMARY KEY, status TEXT NOT NULL, credential_url TEXT NOT NULL DEFAULT \'\', completed_at TEXT NOT NULL DEFAULT \'\')');
   await query(`CREATE TABLE IF NOT EXISTS assets (id TEXT PRIMARY KEY, filename TEXT NOT NULL, mime TEXT NOT NULL, data ${databaseUrl ? 'BYTEA' : 'BLOB'} NOT NULL)`);
   await query('CREATE TABLE IF NOT EXISTS event_planner (id INTEGER PRIMARY KEY, payload TEXT NOT NULL)');
+  await query('CREATE TABLE IF NOT EXISTS event_planner_alert (id INTEGER PRIMARY KEY, digest TEXT NOT NULL)');
   return { query, close, mode: databaseUrl ? 'postgres' : 'sqlite' };
 }
