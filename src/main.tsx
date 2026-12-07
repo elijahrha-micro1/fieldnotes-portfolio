@@ -227,8 +227,13 @@ function App() {
   useEffect(()=>{refresh().catch(e=>setFailure(e.message));},[]);
   const loaded = Boolean(portfolio);
   useEffect(() => {
+    if (!loaded) return;
+    if (view === 'overview' && location.hash === '#about') {
+      document.getElementById('about')?.scrollIntoView();
+      return;
+    }
     const anchor = listedPreliminaryProjects.find(project => location.hash === '#' + project.id);
-    if (loaded && anchor) document.getElementById(anchor.id)?.scrollIntoView();
+    if (anchor) document.getElementById(anchor.id)?.scrollIntoView();
   }, [loaded, view]);
   useEffect(()=>{const pop=()=>{const query=new URLSearchParams(location.search);setView(viewFromUrl());setSelected(Number(query.get('day'))||null);setEditor(false);};window.addEventListener('popstate',pop);return()=>window.removeEventListener('popstate',pop);},[]);
   useEffect(()=>{if(!selected&&!login&&!courseEditor)return;const previousFocus=document.activeElement as HTMLElement|null;const elements=()=>Array.from(document.querySelectorAll<HTMLElement>('[role="dialog"] button:not(:disabled),[role="dialog"] a[href],[role="dialog"] input:not(:disabled),[role="dialog"] textarea,[role="dialog"] select,[role="dialog"] summary')).filter(element=>element.getClientRects().length>0);const focus=setTimeout(()=>elements()[0]?.focus(),0);const key=(event:KeyboardEvent)=>{if(event.key==='Escape'){closeProject();setLogin(false);setCourseEditor(null);}if(event.key==='Tab'){const nodes=elements();const first=nodes[0],last=nodes.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}}};window.addEventListener('keydown',key);const prior=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{clearTimeout(focus);window.removeEventListener('keydown',key);document.body.style.overflow=prior;previousFocus?.focus();};},[selected,login,courseEditor]);
@@ -296,7 +301,9 @@ function App() {
         {navigation.map(({id, label, Icon}) => <button key={id} className={`nav-item ${view === id ? 'active' : ''}`}
           onClick={() => route(id)} aria-current={view === id ? 'page' : undefined}><Icon size={19} aria-hidden="true"/><span>{label}</span></button>)}
       </nav>
-      <div className="sidebar-bottom"><span className="avatar" aria-hidden="true">EA</span><strong>Elijah Aikens</strong></div>
+      <a className="sidebar-bottom" href="/?view=overview#about" aria-label="About Elijah Aikens" onClick={() => setMobileMenu(false)}>
+        <span className="avatar" aria-hidden="true">EA</span><strong>Elijah Aikens</strong>
+      </a>
     </aside>
     <div className="main-shell">
       <header className="topbar">
@@ -338,6 +345,19 @@ function App() {
           <section className="preliminary-section">
             <h2>Preliminary projects</h2>
             {listedPreliminaryProjects.map(project => <PreliminaryProject key={project.id} project={project}/>)}
+          </section>
+          <section className="author-bio" id="about" aria-labelledby="author-name">
+            <div>
+              <h2 id="author-name">About Elijah Aikens</h2>
+              <a className="text-button" href="https://www.linkedin.com/in/elijahaikens/" target="_blank" rel="noreferrer">
+                LinkedIn <ExternalLink size={15} aria-hidden="true"/>
+              </a>
+            </div>
+            <div className="author-bio-copy">
+              <p>I manage reviewer operations for AI data projects at micro1. At Invisible Technologies, I trained and coached reviewers on AI evaluation. When the same quality issue keeps showing up, I trace it back to a rule or handoff so the team has something concrete to fix.</p>
+              <p>I built a photography practice in Bend, Oregon, and took on documentary assignments in Belize and Bosnia. From 2022 to 2025, I worked as a photojournalist in wartime Ukraine. I studied political science at the University of West Georgia and am pursuing an MBA in IT management at Western Governors University.</p>
+              <p>Fieldnotes brings that work together. I use my training in GIS and SQL to build maps of wildfire operations and investigate gaps in humanitarian logistics. I want readers to be able to follow a claim back to the source and see where the data leaves questions open.</p>
+            </div>
           </section>
         </>}
         {view === 'projects' && <>
