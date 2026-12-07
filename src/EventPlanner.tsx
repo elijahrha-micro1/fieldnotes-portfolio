@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState, type ChangeEvent, type CSSProperties } from 'react';
-import { ArrowLeft, ArrowUpRight, CalendarDays, ChevronLeft, ChevronRight, Compass, LockKeyhole, MapPin, Upload } from 'lucide-react';
+import { useEffect, useMemo, useState, type ChangeEvent, type CSSProperties, type FormEvent } from 'react';
+import { ArrowLeft, ArrowUpRight, CalendarDays, ChevronLeft, ChevronRight, Compass, LockKeyhole, MapPin, Star, Trash2, Upload } from 'lucide-react';
 import PlannerMap from './PlannerMap';
 import './event-planner.css';
 
@@ -24,6 +24,7 @@ export type PlannerEvent = {
   coordinates: [number, number] | null;
   url: string;
   note: string;
+  priority?: boolean;
 };
 
 const toDate = (date: string) => new Date(`${date}T12:00:00Z`);
@@ -47,7 +48,7 @@ const eventDate = (event: PlannerEvent) => {
   const first = shortDate.format(toDate(event.start));
   return event.end && event.end !== event.start ? `${first} – ${shortDate.format(toDate(event.end))}` : first;
 };
-const compareDate = (a: PlannerEvent, b: PlannerEvent) => (a.start ?? '9999').localeCompare(b.start ?? '9999') || a.title.localeCompare(b.title);
+const compareDate = (a: PlannerEvent, b: PlannerEvent) => (a.start ?? '9999').localeCompare(b.start ?? '9999') || Number(Boolean(b.priority)) - Number(Boolean(a.priority)) || a.title.localeCompare(b.title);
 const byRange = (event: PlannerEvent, start: string, end: string) => Boolean(event.start && event.end && event.start <= end && event.end >= start);
 const onCalendar = (event: PlannerEvent) => event.status === 'scheduled' || event.status === 'tentative';
 
@@ -73,6 +74,46 @@ function Dot({ event }: { event: PlannerEvent }) {
   return <i className="planner-dot" style={{ '--interest': color(event) } as CSSProperties} aria-hidden="true"/>;
 }
 
+function PlannerAlertAccess() {
+  const [digest, setDigest] = useState('');
+  const [message, setMessage] = useState('');
+  const [saving, setSaving] = useState(false);
+
+  async function updateAccess(value: string | null) {
+    setSaving(true);
+    setMessage('');
+    try {
+      const response = await fetch('/api/event-planner/alert-access', {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ digest: value }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error ?? 'Could not update alert access.');
+      setDigest('');
+      setMessage(data.enabled ? 'Alert access saved.' : 'Alert access revoked.');
+    } catch (error) {
+      setMessage((error as Error).message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  function saveAccess(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    void updateAccess(digest);
+  }
+
+  return <details className="planner-alert-access">
+    <summary>Facebook alert access</summary>
+    <form onSubmit={saveAccess}>
+      <label>Credential fingerprint<input type="text" value={digest} onChange={event => setDigest(event.target.value.trim())}
+        required pattern="[a-f0-9]{64}" maxLength={64} autoComplete="off" spellCheck={false}/></label>
+      <button type="submit" disabled={saving}>Save alert access</button>
+      <button type="button" disabled={saving} onClick={() => void updateAccess(null)}>Revoke alert access</button>
+    </form>
+    {message && <p role="status">{message}</p>}
+  </details>;
+}
+
 export default function EventPlanner() {
   const now = today();
   const [month, setMonth] = useState(now.slice(0, 7));
@@ -80,6 +121,8 @@ export default function EventPlanner() {
   const [events, setEvents] = useState<PlannerEvent[]>();
   const [interest, setInterest] = useState<keyof typeof interests | 'all'>('all');
   const [region, setRegion] = useState('all');
+  const [prioritiesOnly, setPrioritiesOnly] = useState(false);
+  const [editing, setEditing] = useState(false);
   const [active, setActive] = useState<string>();
   const [day, setDay] = useState<string>();
   const [notice, setNotice] = useState('');
@@ -95,7 +138,8 @@ export default function EventPlanner() {
   const [monthStart, monthEnd] = bounds(month);
   const start = nextThirty ? now : monthStart;
   const end = nextThirty ? offset(now, 29) : monthEnd;
-  const filtered = all.filter(event => (interest === 'all' || event.interest === interest) && (region === 'all' || event.state === region));
+  const filtered = all.filter(event => (interest === 'all' || event.interest === interest) &&
+    (region === 'all' || event.state === region) && (!prioritiesOnly || event.priority));
   const scheduled = filtered.filter(event => onCalendar(event) && byRange(event, start, end));
   const visible = day ? scheduled.filter(event => byRange(event, day, day)) : scheduled;
   const flexible = filtered.filter(event => event.status === 'flexible' && (!event.start || byRange(event, start, end)));
@@ -145,9 +189,36 @@ export default function EventPlanner() {
     }
   }
 
+  async function updateEvent(event: PlannerEvent, action: 'priority' | 'remove') {
+    const removing = action === 'remove';
+    if (removing && !confirm('Remove “' + event.title + '” from your planner?')) return;
+    setEditing(true);
+    setNotice('');
+    try {
+      const response = await fetch('/api/event-planner/events/' + encodeURIComponent(event.id), removing ? { method: 'DELETE' } : {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ priority: !event.priority }),
+      });
+      if (response.status === 401) {
+        location.replace('/?owner=events');
+        return;
+      }
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error ?? 'Could not update the event.');
+      setEvents(current => removing
+        ? current?.filter(entry => entry.id !== event.id)
+        : current?.map(entry => entry.id === event.id ? data.event : entry));
+      if (removing) setActive(undefined);
+      setNotice(removing ? 'Event removed.' : data.event.priority ? 'Marked as a priority.' : 'Priority cleared.');
+    } catch (error) {
+      setNotice((error as Error).message);
+    } finally {
+      setEditing(false);
+    }
+  }
+
   function agendaEntry(event: PlannerEvent) {
     return <li key={event.id}><button type="button" className="planner-agenda-entry" aria-pressed={selected?.id === event.id} onClick={() => setActive(event.id)}>
-      <Dot event={event}/><span><strong>{event.title}</strong><small>{eventDate(event)} · {event.location}{event.status === 'tentative' ? ' · Tentative' : ''}</small></span><ChevronRight size={15} aria-hidden="true"/>
+      <Dot event={event}/><span><strong>{event.priority && <Star className="planner-priority-icon" size={13} fill="currentColor" aria-label="Priority"/>}{event.title}</strong><small>{eventDate(event)} · {event.location}{event.status === 'tentative' ? ' · Tentative' : ''}</small></span><ChevronRight size={15} aria-hidden="true"/>
     </button></li>;
   }
 
@@ -160,7 +231,7 @@ export default function EventPlanner() {
       <div className="planner-title">
         <div><span className="planner-private"><LockKeyhole size={14}/>Owner workspace</span><h1>Event planner</h1>
           <p>{nextThirty ? 'Next 30 days' : monthLabel.format(toDate(monthStart))} · {shortDate.format(toDate(start))} – {shortDate.format(toDate(end))}</p></div>
-        <label className="planner-import"><Upload size={16}/>{importing ? 'Importing…' : 'Import events'}<input type="file" accept=".json,application/json" aria-label="Import events" disabled={importing || !events} onChange={importFile}/></label>
+        <label className="planner-import"><Upload size={16}/>{importing ? 'Importing…' : 'Import events'}<input type="file" accept=".json,application/json" aria-label="Import events" disabled={importing || editing || !events} onChange={importFile}/></label>
       </div>
       {notice && <p className="planner-notice" role="status">{notice}</p>}
       {!events ? <p className="planner-pending">{notice ? 'Refresh the page to retry.' : 'Loading your planner…'}</p> : <>
@@ -173,11 +244,16 @@ export default function EventPlanner() {
               </button>
             ))}
           </div>
+          <div className="planner-view-options">
+          <button className="planner-priorities" type="button" aria-pressed={prioritiesOnly} onClick={() => { setPrioritiesOnly(value => !value); setDay(undefined); setActive(undefined); }}>
+            <Star size={14} fill={prioritiesOnly ? 'currentColor' : 'none'} aria-hidden="true"/>Priorities only
+          </button>
           <label className="planner-region"><span>Region</span>
             <select value={region} onChange={event => { setRegion(event.target.value); setDay(undefined); }}>
               <option value="all">All regions</option>{regionOptions.map(state => <option key={state}>{state}</option>)}
             </select>
           </label>
+          </div>
         </div>
         <div className="planner-overview">
           <section className="planner-panel" aria-labelledby="planner-map-title">
@@ -211,7 +287,7 @@ export default function EventPlanner() {
           <section className="planner-agenda" aria-label="Event agenda">
             <div className="planner-agenda-heading"><h2>{day ? fullDate.format(toDate(day)) : 'Agenda'}</h2><span>{visible.length} {visible.length === 1 ? 'event' : 'events'}</span></div>
             {visible.length ? <ul>{visible.map(agendaEntry)}</ul> : <div className="planner-empty">
-              <p>{all.length ? 'No scheduled events in this window.' : 'Import your retained events to fill the planner.'}</p>
+              <p>{prioritiesOnly ? 'No priority events in this window.' : all.length ? 'No scheduled events in this window.' : 'Import your retained events to fill the planner.'}</p>
               {firstUpcoming?.start && <button type="button" className="button primary" onClick={() => showMonth(firstUpcoming.start!)}>Open {monthLabel.format(toDate(firstUpcoming.start))}<ArrowUpRight size={15}/></button>}
             </div>}
             {flexible.length > 0 && <details className="planner-extra"><summary>Flexible dates ({flexible.length})</summary><ul>{flexible.map(agendaEntry)}</ul></details>}
@@ -223,10 +299,19 @@ export default function EventPlanner() {
             <p><CalendarDays size={16}/>{eventDate(selected)}{selected.status === 'tentative' ? ' · Tentative' : ''}</p>
             <p><MapPin size={16}/>{selected.location}</p>
             {selected.note && <p className="planner-event-note">{selected.note}</p>}
-            <a className="button primary" href={selected.url} target="_blank" rel="noreferrer">Event source<ArrowUpRight size={15}/></a>
+            <div className="planner-event-actions">
+              <a className="button primary" href={selected.url} target="_blank" rel="noreferrer">Event source<ArrowUpRight size={15}/></a>
+              <button className="button" type="button" aria-pressed={Boolean(selected.priority)} disabled={editing || importing} onClick={() => void updateEvent(selected, 'priority')}>
+                <Star size={15} fill={selected.priority ? 'currentColor' : 'none'} aria-hidden="true"/>{selected.priority ? 'Clear priority' : 'Mark as priority'}
+              </button>
+              <button className="button planner-remove-event" type="button" disabled={editing || importing} onClick={() => void updateEvent(selected, 'remove')}>
+                <Trash2 size={15} aria-hidden="true"/>Remove event
+              </button>
+            </div>
           </aside>}
         </div>
       </>}
+      <PlannerAlertAccess/>
     </main>
   </div>;
 }
