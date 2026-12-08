@@ -2,7 +2,7 @@ import { safeUrl } from './validation.mjs';
 
 const interests = new Set(['cars', 'aviation', 'cards', 'photo', 'tattoo', 'wildlife', 'fire', 'outdoors', 'western', 'festival', 'vintage', 'volunteer']);
 const statuses = new Set(['scheduled', 'tentative', 'flexible', 'watch']);
-const states = new Set(['AB', 'BC', 'CO', 'ID', 'MT', 'OR', 'UT', 'WA', 'WY', 'Online']);
+const states = new Set(['AB', 'AZ', 'BC', 'CO', 'ID', 'MT', 'OR', 'UT', 'WA', 'WY', 'Online']);
 
 function date(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
