@@ -58,13 +58,17 @@ function today() {
 }
 
 type PlannerResponse = { version: number; events: PlannerEvent[] };
+type CalendarResponse = { owner: boolean; events: PlannerEvent[] };
 type PlannerAppendResponse = { added: PlannerEvent[] };
-async function plannerRequest(body?: string, append?: false): Promise<PlannerResponse>;
+async function plannerRequest(): Promise<CalendarResponse>;
+async function plannerRequest(body: string, append?: false): Promise<PlannerResponse>;
 async function plannerRequest(body: string, append: true): Promise<PlannerAppendResponse>;
-async function plannerRequest(body?: string, append = false): Promise<PlannerResponse | PlannerAppendResponse> {
-  const response = await fetch('/api/event-planner', body === undefined ? { cache: 'no-store' } : {
-    method: append ? 'POST' : 'PUT', headers: { 'Content-Type': 'application/json' }, body, cache: 'no-store',
-  });
+async function plannerRequest(body?: string, append = false): Promise<CalendarResponse | PlannerResponse | PlannerAppendResponse> {
+  const response = body === undefined
+    ? await fetch('/api/event-calendar', { cache: 'no-store' })
+    : await fetch('/api/event-planner', {
+      method: append ? 'POST' : 'PUT', headers: { 'Content-Type': 'application/json' }, body, cache: 'no-store',
+    });
   if (response.status === 401) {
     location.replace('/?owner=events');
     throw new Error('Owner sign-in required.');
@@ -123,6 +127,7 @@ export default function EventPlanner() {
   const [month, setMonth] = useState(now.slice(0, 7));
   const [nextThirty, setNextThirty] = useState(true);
   const [events, setEvents] = useState<PlannerEvent[]>();
+  const [owner, setOwner] = useState(false);
   const [interest, setInterest] = useState<keyof typeof interests | 'all'>('all');
   const [region, setRegion] = useState('all');
   const [prioritiesOnly, setPrioritiesOnly] = useState(false);
@@ -133,8 +138,13 @@ export default function EventPlanner() {
   const [importing, setImporting] = useState(false);
   useEffect(() => {
     let live = true;
-    document.title = 'Event planner · Fieldnotes';
-    plannerRequest().then(data => { if (live) setEvents(data.events); }).catch(error => { if (live) setNotice(error.message); });
+    document.title = 'Event calendar · Fieldnotes';
+    plannerRequest().then(data => {
+      if (!live) return;
+      setOwner(data.owner);
+      setEvents(data.events);
+      if (data.owner) document.title = 'Event planner · Fieldnotes';
+    }).catch(error => { if (live) setNotice(error.message); });
     return () => { live = false; };
   }, []);
 
@@ -242,15 +252,16 @@ export default function EventPlanner() {
     </header>
     <main className="planner-main">
       <div className="planner-title">
-        <div><span className="planner-private"><LockKeyhole size={14}/>Owner workspace</span><h1>Event planner</h1>
+        <div>{owner && <span className="planner-private"><LockKeyhole size={14}/>Owner workspace</span>}
+          <h1>{owner ? 'Event planner' : 'Event calendar'}</h1>
           <p>{nextThirty ? 'Next 30 days' : monthLabel.format(toDate(monthStart))} · {shortDate.format(toDate(start))} – {shortDate.format(toDate(end))}</p></div>
-        <div className="planner-file-actions">
+        {owner && <div className="planner-file-actions">
           <label className="planner-import"><Upload size={16}/>Add events<input type="file" accept=".json,application/json" aria-label="Add events" disabled={importing || editing || !events} onChange={event => void importFile(event, true)}/></label>
           <label className="planner-import">Replace from file<input type="file" accept=".json,application/json" aria-label="Replace from file" disabled={importing || editing || !events} onChange={event => void importFile(event, false)}/></label>
-        </div>
+        </div>}
       </div>
       {notice && <p className="planner-notice" role="status">{notice}</p>}
-      {!events ? <p className="planner-pending">{notice ? 'Refresh the page to retry.' : 'Loading your planner…'}</p> : <>
+      {!events ? <p className="planner-pending">{notice ? 'Refresh the page to retry.' : 'Loading events…'}</p> : <>
         <div className="planner-filters">
           <div className="planner-interests" aria-label="Filter by interest">
             <button type="button" aria-pressed={interest === 'all'} onClick={() => { setInterest('all'); setDay(undefined); }}>All interests</button>
@@ -261,9 +272,9 @@ export default function EventPlanner() {
             ))}
           </div>
           <div className="planner-view-options">
-          <button className="planner-priorities" type="button" aria-pressed={prioritiesOnly} onClick={() => { setPrioritiesOnly(value => !value); setDay(undefined); setActive(undefined); }}>
+          {owner && <button className="planner-priorities" type="button" aria-pressed={prioritiesOnly} onClick={() => { setPrioritiesOnly(value => !value); setDay(undefined); setActive(undefined); }}>
             <Star size={14} fill={prioritiesOnly ? 'currentColor' : 'none'} aria-hidden="true"/>Priorities only
-          </button>
+          </button>}
           <label className="planner-region"><span>Region</span>
             <select value={region} onChange={event => { setRegion(event.target.value); setDay(undefined); }}>
               <option value="all">All regions</option>{regionOptions.map(state => <option key={state}>{state}</option>)}
@@ -303,7 +314,7 @@ export default function EventPlanner() {
           <section className="planner-agenda" aria-label="Event agenda">
             <div className="planner-agenda-heading"><h2>{day ? fullDate.format(toDate(day)) : 'Agenda'}</h2><span>{visible.length} {visible.length === 1 ? 'event' : 'events'}</span></div>
             {visible.length ? <ul>{visible.map(agendaEntry)}</ul> : <div className="planner-empty">
-              <p>{prioritiesOnly ? 'No priority events in this window.' : all.length ? 'No scheduled events in this window.' : 'Import your retained events to fill the planner.'}</p>
+              <p>{prioritiesOnly ? 'No priority events in this window.' : owner && !all.length ? 'Import your retained events to fill the planner.' : 'No scheduled events in this window.'}</p>
               {firstUpcoming?.start && <button type="button" className="button primary" onClick={() => showMonth(firstUpcoming.start!)}>Open {monthLabel.format(toDate(firstUpcoming.start))}<ArrowUpRight size={15}/></button>}
             </div>}
             {flexible.length > 0 && <details className="planner-extra"><summary>Flexible dates ({flexible.length})</summary><ul>{flexible.map(agendaEntry)}</ul></details>}
@@ -317,17 +328,19 @@ export default function EventPlanner() {
             {selected.note && <p className="planner-event-note">{selected.note}</p>}
             <div className="planner-event-actions">
               <a className="button primary" href={selected.url} target="_blank" rel="noreferrer">Event source<ArrowUpRight size={15}/></a>
-              <button className="button" type="button" aria-pressed={Boolean(selected.priority)} disabled={editing || importing} onClick={() => void updateEvent(selected, 'priority')}>
-                <Star size={15} fill={selected.priority ? 'currentColor' : 'none'} aria-hidden="true"/>{selected.priority ? 'Clear priority' : 'Mark as priority'}
-              </button>
-              <button className="button planner-remove-event" type="button" disabled={editing || importing} onClick={() => void updateEvent(selected, 'remove')}>
-                <Trash2 size={15} aria-hidden="true"/>Remove event
-              </button>
+              {owner && <>
+                <button className="button" type="button" aria-pressed={Boolean(selected.priority)} disabled={editing || importing} onClick={() => void updateEvent(selected, 'priority')}>
+                  <Star size={15} fill={selected.priority ? 'currentColor' : 'none'} aria-hidden="true"/>{selected.priority ? 'Clear priority' : 'Mark as priority'}
+                </button>
+                <button className="button planner-remove-event" type="button" disabled={editing || importing} onClick={() => void updateEvent(selected, 'remove')}>
+                  <Trash2 size={15} aria-hidden="true"/>Remove event
+                </button>
+              </>}
             </div>
           </aside>}
         </div>
       </>}
-      <PlannerAlertAccess/>
+      {owner && <PlannerAlertAccess/>}
     </main>
   </div>;
 }
