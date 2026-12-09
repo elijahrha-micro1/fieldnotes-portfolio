@@ -305,7 +305,7 @@ export default function EventPlanner() {
                 onClick={() => { setDay(current => current === cell ? undefined : cell); setActive(undefined); }}>
                 <span>{Number(cell.slice(-2))}</span>
                 {regions.length > 0 && <span className="planner-day-regions" aria-hidden="true">
-                  {regions.map(region => <span key={region}>{region}</span>)}
+                  {regions.map(region => <span key={region} data-region={region}>{region}</span>)}
                 </span>}
               </button>;
             })}</div>
