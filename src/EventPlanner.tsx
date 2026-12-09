@@ -297,12 +297,16 @@ export default function EventPlanner() {
             <div className="planner-weekdays">{weekdays.map(weekday => <span key={weekday}>{weekday}</span>)}</div>
             <div className="planner-days">{cells.map(cell => {
               const cellEvents = scheduled.filter(event => byRange(event, cell, cell));
-              const hues = [...new Set(cellEvents.map(color))];
+              const regions = [...new Set(cellEvents.map(event => event.state))].sort();
+              const regionLabel = regions.length ? ` · ${regions.join(', ')}` : '';
               return <button key={cell} type="button" data-adjacent={cell.slice(0, 7) !== month} data-today={cell === now}
-                aria-label={`${fullDate.format(toDate(cell))}, ${cellEvents.length} ${cellEvents.length === 1 ? 'event' : 'events'}`}
+                aria-label={`${fullDate.format(toDate(cell))}, ${cellEvents.length} ${cellEvents.length === 1 ? 'event' : 'events'}${regionLabel}`}
                 aria-pressed={cell === day} disabled={!cellEvents.length}
                 onClick={() => { setDay(current => current === cell ? undefined : cell); setActive(undefined); }}>
-                <span>{Number(cell.slice(-2))}</span><span className="planner-day-colors">{hues.slice(0, 4).map(hue => <i className="planner-dot" key={hue} style={{ '--interest': hue } as CSSProperties}/>)}</span>
+                <span>{Number(cell.slice(-2))}</span>
+                {regions.length > 0 && <span className="planner-day-regions" aria-hidden="true">
+                  {regions.map(region => <span key={region}>{region}</span>)}
+                </span>}
               </button>;
             })}</div>
             <div className="planner-calendar-foot"><button type="button" onClick={() => { setMonth(now.slice(0, 7)); setNextThirty(true); setDay(undefined); setActive(undefined); }}>Next 30 days</button>
