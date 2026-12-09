@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { randomBytes, randomUUID, createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { createStore } from './store.mjs';
 import { projectInput, safeUrl, statuses } from './validation.mjs';
-import { eventKeys, newPlannerEvents, plannerInput } from './planner.mjs';
+import { eventKeys, newPlannerEvents, plannerInput, sharedPlannerEvents } from './planner.mjs';
 
 const app = express();
 const production = process.env.NODE_ENV === 'production';
@@ -49,6 +49,10 @@ app.use((req, res, next) => {
   next();
 });
 const requireOwner = (req, res, next) => owner(req) ? next() : res.status(401).json({ error: 'Owner sign-in required.' });
+const unlisted = (_req, res, next) => {
+  res.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+  next();
+};
 const signIn = res => { const expiry = String(Date.now() + 12 * 60 * 60 * 1000); res.set('Set-Cookie', `fieldnotes_owner=${expiry}.${sign(expiry)}; HttpOnly; SameSite=Strict; Path=/; Max-Age=43200${production ? '; Secure' : ''}`); res.json({ owner: true }); };
 app.get('/api/health', async (_req, res) => { await store.query('SELECT 1'); res.json({ ok: true }); });
 app.get('/api/session', (req, res) => res.json({ owner: owner(req), local: isLocal(req) }));
@@ -120,9 +124,17 @@ app.get('/assets/uploads/:id', async (req, res) => {
   res.send(Buffer.from(file.data));
 });
 app.get('/api/export', requireOwner, async (_req, res) => res.attachment('fieldnotes-progress.json').json({ version: 1, exportedAt: new Date().toISOString(), projects: await store.query('SELECT * FROM projects'), courses: await store.query('SELECT * FROM courses') }));
-app.get('/api/event-planner', requireOwner, async (_req, res) => {
+async function readPlannerEvents() {
   const [planner] = await store.query('SELECT payload FROM event_planner WHERE id=1');
-  res.json({ version: 1, events: planner ? JSON.parse(planner.payload) : [] });
+  return planner ? JSON.parse(planner.payload) : [];
+}
+app.get('/api/event-calendar', unlisted, async (req, res) => {
+  const isOwner = owner(req);
+  const events = await readPlannerEvents();
+  res.vary('Cookie').json({ owner: isOwner, events: isOwner ? events : sharedPlannerEvents(events) });
+});
+app.get('/api/event-planner', requireOwner, async (_req, res) => {
+  res.json({ version: 1, events: await readPlannerEvents() });
 });
 app.put('/api/event-planner', requireOwner, async (req, res) => {
   let events;
@@ -221,10 +233,8 @@ async function appendPlanner(res, events) {
   res.json({ added });
 }
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Endpoint not found.' }));
-app.get('/events', (req, res, next) => {
+app.get('/events', unlisted, (_req, res, next) => {
   res.set('Cache-Control', 'private, no-store');
-  res.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
-  if (!owner(req)) return res.redirect('/?owner=events');
   next();
 });
 app.use(express.static(resolve('dist')));

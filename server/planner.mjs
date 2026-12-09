@@ -48,6 +48,13 @@ export function plannerInput(input) {
   });
 }
 
+export function sharedPlannerEvents(events) {
+  return events.filter(event => !/(^|-)lodging(-|$)/.test(event.id))
+    .map(({ id, title, location, state, interest, status, start, end, coordinates, url }) => (
+      { id, title, location, state, interest, status, start, end, coordinates, url, note: '' }
+    ));
+}
+
 const normalized = (value) => value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '');
 export const eventKeys = (event) => {
   const title = normalized(event.title);
