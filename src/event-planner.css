@@ -71,8 +71,7 @@
 .planner-days button[data-adjacent="true"] { color:#6e8277; }
 .planner-days button[data-today="true"] { box-shadow:inset 0 0 0 1px #63856d; font-weight:800; }
 .planner-days button[aria-pressed="true"], .planner-days button:not(:disabled):hover { border-color:#83a493; background:#dbe7db; }
-.planner-day-colors { display:flex; gap:2px; justify-content:center; }
-.planner-day-colors .planner-dot { width:6px; height:6px; }
+.planner-day-regions { display:flex; flex-wrap:wrap; justify-content:center; gap:2px 4px; max-width:100%; color:#335548; font-size:10px; font-weight:750; line-height:1.2; }
 .planner-calendar-foot { margin-top:auto; flex-wrap:wrap; padding:12px; }
 .planner-lower { margin-top:18px; }
 .planner-agenda ul { list-style:none; margin:0; padding:0; }
