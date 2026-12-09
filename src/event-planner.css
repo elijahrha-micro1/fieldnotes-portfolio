@@ -71,7 +71,23 @@
 .planner-days button[data-adjacent="true"] { color:#6e8277; }
 .planner-days button[data-today="true"] { box-shadow:inset 0 0 0 1px #63856d; font-weight:800; }
 .planner-days button[aria-pressed="true"], .planner-days button:not(:disabled):hover { border-color:#83a493; background:#dbe7db; }
-.planner-day-regions { display:flex; flex-wrap:wrap; justify-content:center; gap:2px 4px; max-width:100%; color:#335548; font-size:10px; font-weight:750; line-height:1.2; }
+.planner-day-regions { display:flex; flex-wrap:wrap; justify-content:center; gap:2px 3px; max-width:100%; font-size:10px; font-weight:750; line-height:1.2; }
+.planner-day-regions > span {
+  padding:1px 2px;
+  border-radius:3px;
+  color:var(--region-text, #334155);
+  background:var(--region-background, #e2e8f0);
+}
+.planner-day-regions [data-region="AB"] { --region-text:#3730a3; --region-background:#e0e7ff; }
+.planner-day-regions [data-region="AZ"] { --region-text:#713f12; --region-background:#fef3c7; }
+.planner-day-regions [data-region="BC"] { --region-text:#115e59; --region-background:#ccfbf1; }
+.planner-day-regions [data-region="CO"] { --region-text:#075985; --region-background:#e0f2fe; }
+.planner-day-regions [data-region="ID"] { --region-text:#5b21b6; --region-background:#ede9fe; }
+.planner-day-regions [data-region="MT"] { --region-text:#991b1b; --region-background:#fee2e2; }
+.planner-day-regions [data-region="OR"] { --region-text:#166534; --region-background:#dcfce7; }
+.planner-day-regions [data-region="UT"] { --region-text:#9a3412; --region-background:#ffedd5; }
+.planner-day-regions [data-region="WA"] { --region-text:#9d174d; --region-background:#fce7f3; }
+.planner-day-regions [data-region="WY"] { --region-text:#57534e; --region-background:#e7e5e4; }
 .planner-calendar-foot { margin-top:auto; flex-wrap:wrap; padding:12px; }
 .planner-lower { margin-top:18px; }
 .planner-agenda ul { list-style:none; margin:0; padding:0; }
