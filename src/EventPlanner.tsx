@@ -66,8 +66,9 @@ async function plannerRequest(): Promise<CalendarResponse>;
 async function plannerRequest(body: string, append?: false): Promise<PlannerResponse>;
 async function plannerRequest(body: string, append: true): Promise<PlannerAppendResponse>;
 async function plannerRequest(body?: string, append = false): Promise<CalendarResponse | PlannerResponse | PlannerAppendResponse> {
+  const calendarPath = location.pathname.replace(/\/$/, '').slice('/events'.length);
   const response = body === undefined
-    ? await fetch('/api/event-calendar', { cache: 'no-store' })
+    ? await fetch('/api/event-calendar' + calendarPath, { cache: 'no-store' })
     : await fetch('/api/event-planner', {
       method: append ? 'POST' : 'PUT', headers: { 'Content-Type': 'application/json' }, body, cache: 'no-store',
     });

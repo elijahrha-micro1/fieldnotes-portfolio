@@ -49,10 +49,16 @@ export function plannerInput(input) {
 }
 
 export function sharedPlannerEvents(events) {
-  return events.filter(event => !/(^|-)lodging(-|$)/.test(event.id))
-    .map(({ id, title, location, state, interest, status, start, end, coordinates, url }) => (
-      { id, title, location, state, interest, status, start, end, coordinates, url, note: '' }
-    ));
+  return events.flatMap(({ id, title, location, state, interest, status, start, end, coordinates, url }) => {
+    const lodging = /(^|-)lodging(-|$)/.test(id);
+    if (lodging && status !== 'scheduled') return [];
+    return [{
+      id, title, location, state, interest, status, start, end,
+      coordinates: lodging ? null : coordinates,
+      url: lodging ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(location) : url,
+      note: '',
+    }];
+  });
 }
 
 const normalized = (value) => value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '');
