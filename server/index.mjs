@@ -9,6 +9,8 @@ import { eventKeys, newPlannerEvents, plannerInput, sharedPlannerEvents } from '
 
 const app = express();
 const production = process.env.NODE_ENV === 'production';
+const calendarSlug = process.env.FIELDNOTES_CALENDAR_SLUG || '';
+const calendarSlugFormat = /^[0-9a-f]{48}$/;
 const plan = JSON.parse(readFileSync(new URL('../data/challenge.json', import.meta.url)));
 const projectDays = new Set(plan.days.map(project => project.day));
 const store = await createStore();
@@ -51,6 +53,13 @@ app.use((req, res, next) => {
 const requireOwner = (req, res, next) => owner(req) ? next() : res.status(401).json({ error: 'Owner sign-in required.' });
 const unlisted = (_req, res, next) => {
   res.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+  res.set('Referrer-Policy', 'no-referrer');
+  res.set('Cache-Control', 'private, no-store');
+  next();
+};
+const requireCalendarLink = (req, res, next) => {
+  const { slug } = req.params;
+  if (!calendarSlugFormat.test(slug) || !equal(slug, calendarSlug)) return res.sendStatus(404);
   next();
 };
 const signIn = res => { const expiry = String(Date.now() + 12 * 60 * 60 * 1000); res.set('Set-Cookie', `fieldnotes_owner=${expiry}.${sign(expiry)}; HttpOnly; SameSite=Strict; Path=/; Max-Age=43200${production ? '; Secure' : ''}`); res.json({ owner: true }); };
@@ -128,11 +137,14 @@ async function readPlannerEvents() {
   const [planner] = await store.query('SELECT payload FROM event_planner WHERE id=1');
   return planner ? JSON.parse(planner.payload) : [];
 }
-app.get('/api/event-calendar', unlisted, async (req, res) => {
+async function calendarView(req, res) {
   const isOwner = owner(req);
   const events = await readPlannerEvents();
+  res.set('Cache-Control', 'no-store');
   res.vary('Cookie').json({ owner: isOwner, events: isOwner ? events : sharedPlannerEvents(events) });
-});
+}
+app.get('/api/event-calendar', unlisted, requireOwner, calendarView);
+app.get('/api/event-calendar/:slug', unlisted, requireCalendarLink, calendarView);
 app.get('/api/event-planner', requireOwner, async (_req, res) => {
   res.json({ version: 1, events: await readPlannerEvents() });
 });
@@ -233,10 +245,8 @@ async function appendPlanner(res, events) {
   res.json({ added });
 }
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Endpoint not found.' }));
-app.get('/events', unlisted, (_req, res, next) => {
-  res.set('Cache-Control', 'private, no-store');
-  next();
-});
+app.get('/events', unlisted, (req, res, next) => owner(req) ? next() : res.sendStatus(404));
+app.get('/events/:slug', unlisted, requireCalendarLink);
 app.use(express.static(resolve('dist')));
 app.get(/.*/, (_req, res) => existsSync(resolve('dist/index.html')) ? res.sendFile(resolve('dist/index.html')) : res.status(503).send('Frontend is not built. Run the development server or pnpm build.'));
 app.use((err, _req, res, _next) => {
