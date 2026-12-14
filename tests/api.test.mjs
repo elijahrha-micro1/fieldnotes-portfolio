@@ -59,10 +59,9 @@ test('owner writes persist, drafts remain private, and publication requires a re
       url: 'https://example.com/reservation', priority: true };
     const planner = { version: 1, events: [{ ...event, priority: true }, lodging, confirmed] };
     const baseIds = planner.events.map(entry => entry.id);
-    assert.equal((await request('/events')).status, 404);
     assert.equal((await request('/events/' + 'ab'.repeat(24))).status, 404);
-    assert.equal((await ownerRequest('/events')).status, 200);
-    response = await request('/events/' + calendarSlug, { redirect: 'manual' });
+    assert.equal((await request('/events/' + calendarSlug)).status, 200);
+    response = await request('/events', { redirect: 'manual' });
     assert.equal(response.status, 200);
     assert.match(response.headers.get('x-robots-tag'), /noindex/);
     assert.equal(response.headers.get('referrer-policy'), 'no-referrer');
@@ -76,9 +75,8 @@ test('owner writes persist, drafts remain private, and publication requires a re
     assert.equal(response.headers.get('cache-control'), 'no-store');
     assert.deepEqual(await response.json(), planner);
     assert.equal((await request('/api/event-planner')).status, 401);
-    assert.equal((await request('/api/event-calendar')).status, 401);
     assert.equal((await request('/api/event-calendar/' + 'ab'.repeat(24))).status, 404);
-    response = await request('/api/event-calendar/' + calendarSlug);
+    response = await request('/api/event-calendar');
     assert.equal(response.status, 200);
     assert.equal(response.headers.get('cache-control'), 'no-store');
     assert.match(response.headers.get('x-robots-tag'), /noindex/);
