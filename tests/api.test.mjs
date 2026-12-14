@@ -13,9 +13,13 @@ test('owner writes persist, drafts remain private, and publication requires a re
   mkdirSync(join(directory, 'dist'));
   writeFileSync(join(directory, 'dist', 'index.html'), '<!doctype html><title>Fieldnotes</title>');
   const origin = 'http://127.0.0.1:3087';
+  const calendarSlug = '12'.repeat(24);
   const server = spawn(process.execPath, [fileURLToPath(new URL('../server/index.mjs', import.meta.url))], {
     cwd: directory,
-    env: { ...process.env, NODE_ENV: 'test', PORT: '3087', DATABASE_URL: '', SQLITE_PATH: join(directory, 'test.db'), ADMIN_KEY: 'test-owner-key-not-used-in-production' },
+    env: {
+      ...process.env, NODE_ENV: 'test', PORT: '3087', DATABASE_URL: '', SQLITE_PATH: join(directory, 'test.db'),
+      ADMIN_KEY: 'test-owner-key-not-used-in-production', FIELDNOTES_CALENDAR_SLUG: calendarSlug,
+    },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   try {
@@ -51,10 +55,17 @@ test('owner writes persist, drafts remain private, and publication requires a re
       coordinates: [44.06, -121.31], url: 'https://example.com/event', note: 'Private event note' };
     const lodging = { ...event, id: '2027-lodging-island', title: 'Personal stay', status: 'tentative',
       url: 'https://example.com/stay' };
-    const planner = { version: 1, events: [{ ...event, priority: true }, lodging] };
-    response = await request('/events', { redirect: 'manual' });
+    const confirmed = { ...lodging, id: '2027-lodging-confirmed', title: 'Bend stay', status: 'scheduled',
+      url: 'https://example.com/reservation', priority: true };
+    const planner = { version: 1, events: [{ ...event, priority: true }, lodging, confirmed] };
+    const baseIds = planner.events.map(entry => entry.id);
+    assert.equal((await request('/events')).status, 404);
+    assert.equal((await request('/events/' + 'ab'.repeat(24))).status, 404);
+    assert.equal((await ownerRequest('/events')).status, 200);
+    response = await request('/events/' + calendarSlug, { redirect: 'manual' });
     assert.equal(response.status, 200);
     assert.match(response.headers.get('x-robots-tag'), /noindex/);
+    assert.equal(response.headers.get('referrer-policy'), 'no-referrer');
     assert.match(await response.text(), /<title>Fieldnotes<\/title>/);
     assert.equal((await request('/api/event-planner')).status, 401);
     assert.equal((await request('/api/event-planner', { method: 'PUT', body: JSON.stringify(planner) })).status, 401);
@@ -65,12 +76,17 @@ test('owner writes persist, drafts remain private, and publication requires a re
     assert.equal(response.headers.get('cache-control'), 'no-store');
     assert.deepEqual(await response.json(), planner);
     assert.equal((await request('/api/event-planner')).status, 401);
-    response = await request('/api/event-calendar');
+    assert.equal((await request('/api/event-calendar')).status, 401);
+    assert.equal((await request('/api/event-calendar/' + 'ab'.repeat(24))).status, 404);
+    response = await request('/api/event-calendar/' + calendarSlug);
     assert.equal(response.status, 200);
     assert.equal(response.headers.get('cache-control'), 'no-store');
     assert.match(response.headers.get('x-robots-tag'), /noindex/);
     assert.match(response.headers.get('vary'), /cookie/i);
-    assert.deepEqual(await response.json(), { owner: false, events: [{ ...event, note: '' }] });
+    const { priority, ...shareableStay } = confirmed;
+    assert.deepEqual(await response.json(), { owner: false, events: [{ ...event, note: '' }, {
+      ...shareableStay, coordinates: null, url: 'https://www.google.com/maps/search/?api=1&query=Bend%2C%20OR', note: '',
+    }] });
     assert.deepEqual(await (await ownerRequest('/api/event-calendar')).json(), { owner: true, events: planner.events });
     const appendRoute = '/api/event-planner/append';
     const accessRoute = '/api/event-planner/alert-access';
@@ -96,7 +112,7 @@ test('owner writes persist, drafts remain private, and publication requires a re
     const distinct = await Promise.all([append([nextEvent]), append([lastEvent])]);
     assert.ok(distinct.every(result => result.ok));
     const persisted = await (await ownerRequest('/api/event-planner')).json();
-    assert.deepEqual(persisted.events.map(entry => entry.id).sort(), [event.id, lodging.id, newEvent.id, nextEvent.id, lastEvent.id].sort());
+    assert.deepEqual(persisted.events.map(entry => entry.id).sort(), [...baseIds, newEvent.id, nextEvent.id, lastEvent.id].sort());
     const editRoute = '/api/event-planner/events/' + newEvent.id;
     const prioritize = { method: 'PATCH', body: JSON.stringify({ priority: true }) };
     assert.equal((await request(editRoute, { ...prioritize, headers: alertHeaders })).status, 401);
@@ -108,7 +124,7 @@ test('owner writes persist, drafts remain private, and publication requires a re
     assert.equal((await ownerRequest(editRoute, { method: 'DELETE' })).status, 200);
     assert.deepEqual(await (await append([{ ...newEvent, id: 'reposted', url: 'https://m.facebook.com/groups/test/posts/1234/?ref=group' }])).json(), { added: [] });
     const afterRemoval = await (await ownerRequest('/api/event-planner')).json();
-    assert.deepEqual(afterRemoval.events.map(entry => entry.id).sort(), [event.id, lodging.id, nextEvent.id, lastEvent.id].sort());
+    assert.deepEqual(afterRemoval.events.map(entry => entry.id).sort(), [...baseIds, nextEvent.id, lastEvent.id].sort());
     const canadianEvent = { ...event, id: 'jasper-spring', title: 'Jasper spring gathering', state: 'AB', location: 'Jasper, AB',
       coordinates: [52.88, -118.08], url: 'https://example.com/jasper-spring' };
     const ownerAppend = { method: 'POST', body: JSON.stringify({ version: 1, events: [canadianEvent, newEvent] }) };
