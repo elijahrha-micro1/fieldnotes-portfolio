@@ -71,10 +71,15 @@
 .planner-days button[data-adjacent="true"] { color:#6e8277; }
 .planner-days button[data-today="true"] { box-shadow:inset 0 0 0 1px #63856d; font-weight:800; }
 .planner-days button[aria-pressed="true"], .planner-days button:not(:disabled):hover { border-color:#83a493; background:#dbe7db; }
-.planner-days button[data-stay="true"] { background:#fbefd8; border-color:#ddbf84; }
-.planner-days button[data-stay="true"][aria-pressed="true"], .planner-days button[data-stay="true"]:hover { background:#f6e2ba; border-color:#986820; }
-.planner-day-stay { display:inline-flex; align-items:center; justify-content:center; gap:3px; color:#744b13; font-size:11px; font-weight:750; line-height:1.2; }
-.planner-days .planner-day-stay { font-size:10px; flex-wrap:wrap; }
+.planner-shell [data-stay="true"] {
+  --stay-ink:var(--region-text, #744b13);
+  --stay-fill:var(--region-background, #fbefd8);
+  --stay-edge:color-mix(in srgb, var(--stay-ink) 55%, var(--stay-fill));
+}
+.planner-days button[data-stay="true"] { background:var(--stay-fill); border-color:var(--stay-edge); box-shadow:inset 0 3px var(--stay-edge); }
+.planner-days button[data-stay="true"][aria-pressed="true"], .planner-days button[data-stay="true"]:hover { background:color-mix(in srgb, var(--stay-ink) 12%, var(--stay-fill)); border-color:var(--stay-ink); }
+.planner-day-stay { display:inline-flex; align-items:center; justify-content:center; gap:3px; color:var(--region-text, #744b13); font-size:11px; font-weight:750; line-height:1.2; }
+.planner-days .planner-day-stay { padding:1px 2px; border-radius:3px; background:var(--region-background); font-size:10px; flex-wrap:wrap; }
 .planner-day-regions { display:flex; flex-wrap:wrap; justify-content:center; gap:2px 3px; max-width:100%; font-size:10px; font-weight:750; line-height:1.2; }
 .planner-day-regions > span {
   padding:1px 2px;
@@ -82,16 +87,6 @@
   color:var(--region-text, #334155);
   background:var(--region-background, #e2e8f0);
 }
-.planner-day-regions [data-region="AB"] { --region-text:#3730a3; --region-background:#e0e7ff; }
-.planner-day-regions [data-region="AZ"] { --region-text:#713f12; --region-background:#fef3c7; }
-.planner-day-regions [data-region="BC"] { --region-text:#115e59; --region-background:#ccfbf1; }
-.planner-day-regions [data-region="CO"] { --region-text:#075985; --region-background:#e0f2fe; }
-.planner-day-regions [data-region="ID"] { --region-text:#5b21b6; --region-background:#ede9fe; }
-.planner-day-regions [data-region="MT"] { --region-text:#991b1b; --region-background:#fee2e2; }
-.planner-day-regions [data-region="OR"] { --region-text:#166534; --region-background:#dcfce7; }
-.planner-day-regions [data-region="UT"] { --region-text:#9a3412; --region-background:#ffedd5; }
-.planner-day-regions [data-region="WA"] { --region-text:#9d174d; --region-background:#fce7f3; }
-.planner-day-regions [data-region="WY"] { --region-text:#57534e; --region-background:#e7e5e4; }
 .planner-calendar-foot { margin-top:auto; flex-wrap:wrap; padding:12px; }
 .planner-lower { margin-top:18px; }
 .planner-agenda ul { list-style:none; margin:0; padding:0; }
@@ -101,9 +96,9 @@
 .planner-agenda-entry small { color:var(--muted); margin-top:2px; font-size:11px; }
 .planner-agenda-entry>svg { margin-left:auto; color:#688272; }
 .planner-agenda-entry:hover, .planner-agenda-entry[aria-pressed="true"] { background:#ebf0e7; }
-.planner-agenda-entry[data-stay="true"] { background:#fbefd8; }
-.planner-agenda-entry[data-stay="true"]:hover, .planner-agenda-entry[data-stay="true"][aria-pressed="true"] { background:#f6e2ba; }
-.planner-agenda-entry>.planner-stay-icon { flex:0 0 auto; margin-left:0; color:#744b13; }
+.planner-agenda-entry[data-stay="true"] { background:var(--stay-fill); box-shadow:inset 3px 0 var(--stay-edge); }
+.planner-agenda-entry[data-stay="true"]:hover, .planner-agenda-entry[data-stay="true"][aria-pressed="true"] { background:color-mix(in srgb, var(--stay-ink) 12%, var(--stay-fill)); }
+.planner-agenda-entry>.planner-stay-icon { flex:0 0 auto; margin-left:0; color:var(--stay-ink); }
 .planner-extra summary { cursor:pointer; padding:12px 15px; border-top:1px solid #e6e8df; font-size:12px; color:#315344; }
 .planner-empty { padding:0 16px 18px; color:var(--muted); }
 .planner-empty button { margin-top:12px; min-height:38px; }

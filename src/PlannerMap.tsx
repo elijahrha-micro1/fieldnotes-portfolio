@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Maximize, Minus, Plus } from 'lucide-react';
 import { westernStates } from './westernStates';
+import { regionColor } from './plannerRegionColors';
 import type { PlannerEvent } from './EventPlanner';
 
 const radians = Math.PI / 180;
@@ -9,8 +10,9 @@ const defaultView = { latitude: 42.4, longitude: -113.9, zoom: 1 };
 const crossBorderView = { latitude: 48.1, longitude: -115.8, zoom: 0.85 };
 type View = typeof defaultView;
 
-export default function PlannerMap({ events, active, color, onSelect }: {
+export default function PlannerMap({ events, stayRegions, active, color, onSelect }: {
   events: PlannerEvent[];
+  stayRegions: ReadonlySet<string>;
   active: string | undefined;
   color: (event: PlannerEvent) => string;
   onSelect: (id: string) => void;
@@ -19,7 +21,9 @@ export default function PlannerMap({ events, active, color, onSelect }: {
   const surface = useRef<HTMLCanvasElement>(null);
   const drag = useRef<{ x: number; y: number; view: View } | null>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
-  const homeView = events.some(event => event.state === 'BC' || event.state === 'AB') ? crossBorderView : defaultView;
+  const hasCrossBorderPlans = stayRegions.has('BC') || stayRegions.has('AB') ||
+    events.some(event => event.state === 'BC' || event.state === 'AB');
+  const homeView = hasCrossBorderPlans ? crossBorderView : defaultView;
   const [view, setView] = useState(homeView);
   useEffect(() => setView(homeView), [homeView]);
 
@@ -67,6 +71,9 @@ export default function PlannerMap({ events, active, color, onSelect }: {
       ctx.stroke();
     }
     for (const state of westernStates) {
+      const [ink, fill] = stayRegions.has(state.label) ? regionColor(state.label) : ['#adbca9', '#eef0df'];
+      ctx.fillStyle = fill;
+      ctx.strokeStyle = ink;
       for (const ring of state.rings) {
         ctx.beginPath();
         ring.forEach(([longitude, latitude], index) => {
@@ -75,21 +82,19 @@ export default function PlannerMap({ events, active, color, onSelect }: {
           else ctx.lineTo(x, y);
         });
         ctx.closePath();
-        ctx.fillStyle = ['AB','BC','OR','WA','ID','MT','WY','UT','CO'].includes(state.label) ? '#eef0df' : '#e7ebdf';
         ctx.fill();
-        ctx.strokeStyle = '#adbca9';
         ctx.stroke();
       }
     }
     ctx.font = '600 10px system-ui';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#536759';
     for (const { label, center: [longitude, latitude] } of westernStates) {
       const [x,y] = project(latitude, longitude);
+      ctx.fillStyle = stayRegions.has(label) ? regionColor(label)[0] : '#536759';
       ctx.fillText(label, x, y);
     }
-  }, [view, size]);
+  }, [view, size, stayRegions]);
 
   const sites = useMemo(() => {
     const grouped = new Map<string, PlannerEvent[]>();
@@ -110,7 +115,8 @@ export default function PlannerMap({ events, active, color, onSelect }: {
   };
   const zoom = (amount: number) => setView(current => ({ ...current, zoom: Math.max(.75, Math.min(4, current.zoom * amount)) }));
 
-  return <div className="planner-map" ref={viewport} role="region" tabIndex={0} aria-label="Event map. Use the arrow keys to pan, or the buttons to zoom."
+  const staysLabel = stayRegions.size ? ` Confirmed lodging in ${[...stayRegions].sort().join(', ')}.` : '';
+  return <div className="planner-map" ref={viewport} role="region" tabIndex={0} aria-label={`Event map.${staysLabel} Use the arrow keys to pan, or the buttons to zoom.`}
     onPointerDown={event => {
       if ((event.target as HTMLElement).closest('button')) return;
       drag.current = { x: event.clientX, y: event.clientY, view };
