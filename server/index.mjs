@@ -143,7 +143,7 @@ async function calendarView(req, res) {
   res.set('Cache-Control', 'no-store');
   res.vary('Cookie').json({ owner: isOwner, events: isOwner ? events : sharedPlannerEvents(events) });
 }
-app.get('/api/event-calendar', unlisted, requireOwner, calendarView);
+app.get('/api/event-calendar', unlisted, calendarView);
 app.get('/api/event-calendar/:slug', unlisted, requireCalendarLink, calendarView);
 app.get('/api/event-planner', requireOwner, async (_req, res) => {
   res.json({ version: 1, events: await readPlannerEvents() });
@@ -245,7 +245,7 @@ async function appendPlanner(res, events) {
   res.json({ added });
 }
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Endpoint not found.' }));
-app.get('/events', unlisted, (req, res, next) => owner(req) ? next() : res.sendStatus(404));
+app.get('/events', unlisted);
 app.get('/events/:slug', unlisted, requireCalendarLink);
 app.use(express.static(resolve('dist')));
 app.get(/.*/, (_req, res) => existsSync(resolve('dist/index.html')) ? res.sendFile(resolve('dist/index.html')) : res.status(503).send('Frontend is not built. Run the development server or pnpm build.'));
