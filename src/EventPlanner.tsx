@@ -56,7 +56,10 @@ const eventDate = (event: PlannerEvent) => {
 const compareDate = (a: PlannerEvent, b: PlannerEvent) => (a.start ?? '9999').localeCompare(b.start ?? '9999') || Number(Boolean(b.priority)) - Number(Boolean(a.priority)) || a.title.localeCompare(b.title);
 const byRange = (event: PlannerEvent, start: string, end: string) => Boolean(event.start && event.end && event.start <= end && event.end >= start);
 const onCalendar = (event: PlannerEvent) => event.status === 'scheduled' || event.status === 'tentative';
-const isConfirmedStay = (event: PlannerEvent) => event.status === 'scheduled' && /(^|-)lodging(-|$)/.test(event.id);
+const isStay = (event: PlannerEvent) => onCalendar(event) && /(^|-)lodging(-|$)/.test(event.id);
+const isConfirmedStay = (event: PlannerEvent) => isStay(event) && event.status === 'scheduled';
+const isTentativeStay = (event: PlannerEvent) => isStay(event) && event.status === 'tentative';
+const regionsFor = (events: PlannerEvent[]) => [...new Set(events.map(event => event.state))].sort();
 const firstPlannerDate = '2027-01-01';
 
 function today() {
@@ -164,7 +167,7 @@ export default function EventPlanner() {
   ), [all, monthStart, monthEnd]);
   const start = nextThirty ? upcomingStart : monthStart;
   const end = nextThirty ? offset(upcomingStart, 29) : monthEnd;
-  const filtered = all.filter(event => isConfirmedStay(event) || (
+  const filtered = all.filter(event => isStay(event) || (
     (interest === 'all' || event.interest === interest) &&
     (region === 'all' || event.state === region) && (!prioritiesOnly || event.priority)
   ));
@@ -174,8 +177,8 @@ export default function EventPlanner() {
   const watch = filtered.filter(event => event.status === 'watch');
   const firstUpcoming = filtered.find(event => onCalendar(event) && event.start && event.start > end);
   const selected = [...visible, ...flexible, ...watch].find(event => event.id === active) ?? visible[0];
-  const selectedStay = selected && isConfirmedStay(selected);
-  const visibleEvents = visible.filter(event => !isConfirmedStay(event));
+  const selectedStay = selected && isStay(selected);
+  const visibleEvents = visible.filter(event => !isStay(event));
   const remotes = visibleEvents.filter(event => !event.coordinates).length;
   const regionOptions = [...new Set(all.map(event => event.state))].sort();
   const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -256,11 +259,13 @@ export default function EventPlanner() {
   }
 
   function agendaEntry(event: PlannerEvent) {
-    const stay = isConfirmedStay(event);
-    return <li key={event.id}><button type="button" className="planner-agenda-entry" data-stay={stay}
+    const stay = isStay(event);
+    const tentative = event.status === 'tentative';
+    const status = stay ? (tentative ? 'Tentative lodging' : 'Confirmed lodging') : tentative ? 'Tentative' : '';
+    return <li key={event.id}><button type="button" className="planner-agenda-entry" data-stay={stay} data-tentative-stay={stay && tentative}
       style={stay ? regionStyle(event.state) : undefined} aria-pressed={selected?.id === event.id} onClick={() => setActive(event.id)}>
       {stay ? <BedDouble className="planner-stay-icon" size={16} aria-hidden="true"/> : <Dot event={event}/>}
-      <span><strong>{event.priority && <Star className="planner-priority-icon" size={13} fill="currentColor" aria-label="Priority"/>}{event.title}</strong><small>{eventDate(event)} · {event.location}{stay ? ' · Confirmed lodging' : event.status === 'tentative' ? ' · Tentative' : ''}</small></span><ChevronRight size={15} aria-hidden="true"/>
+      <span><strong>{event.priority && <Star className="planner-priority-icon" size={13} fill="currentColor" aria-label="Priority"/>}{event.title}</strong><small>{eventDate(event)} · {event.location}{status && ` · ${status}`}</small></span><ChevronRight size={15} aria-hidden="true"/>
     </button></li>;
   }
 
@@ -317,19 +322,23 @@ export default function EventPlanner() {
             <div className="planner-days">{cells.map(cell => {
               if (monthStart === firstPlannerDate && cell < firstPlannerDate) return <span key={cell} aria-hidden="true"/>;
               const dayEntries = scheduled.filter(event => byRange(event, cell, cell));
-              const cellEvents = dayEntries.filter(event => !isConfirmedStay(event));
-              const stayRegions = [...new Set(dayEntries.filter(isConfirmedStay).map(stay => stay.state))].sort();
-              const hasStay = stayRegions.length > 0;
-              const regions = [...new Set(cellEvents.map(event => event.state))].sort();
+              const cellEvents = dayEntries.filter(event => !isStay(event));
+              const confirmedRegions = regionsFor(dayEntries.filter(isConfirmedStay));
+              const tentativeRegions = regionsFor(dayEntries.filter(isTentativeStay));
+              const mainStayRegions = confirmedRegions.length ? confirmedRegions : tentativeRegions;
+              const regions = regionsFor(cellEvents);
               const regionLabel = regions.length ? ` · ${regions.join(', ')}` : '';
-              const stayLabel = hasStay ? ` · Confirmed lodging in ${stayRegions.join(', ')}` : '';
-              return <button key={cell} type="button" data-adjacent={cell.slice(0, 7) !== month} data-today={cell === now} data-stay={hasStay}
-                style={stayRegions.length === 1 ? regionStyle(stayRegions[0]) : undefined}
-                aria-label={`${fullDate.format(toDate(cell))}, ${cellEvents.length} ${cellEvents.length === 1 ? 'event' : 'events'}${regionLabel}${stayLabel}`}
+              const confirmedLabel = confirmedRegions.length ? ` · Confirmed lodging in ${confirmedRegions.join(', ')}` : '';
+              const tentativeLabel = tentativeRegions.length ? ` · Tentative lodging in ${tentativeRegions.join(', ')}` : '';
+              return <button key={cell} type="button" data-adjacent={cell.slice(0, 7) !== month} data-today={cell === now} data-stay={mainStayRegions.length > 0}
+                data-tentative-stay={!confirmedRegions.length && tentativeRegions.length > 0}
+                style={mainStayRegions.length === 1 ? regionStyle(mainStayRegions[0]) : undefined}
+                aria-label={`${fullDate.format(toDate(cell))}, ${cellEvents.length} ${cellEvents.length === 1 ? 'event' : 'events'}${regionLabel}${confirmedLabel}${tentativeLabel}`}
                 aria-pressed={cell === day} disabled={!dayEntries.length}
                 onClick={() => { setDay(current => current === cell ? undefined : cell); setActive(undefined); }}>
                 <span>{Number(cell.slice(-2))}</span>
-                {stayRegions.map(region => <span key={region} className="planner-day-stay" style={regionStyle(region)} aria-hidden="true"><BedDouble size={11}/>{region}</span>)}
+                {confirmedRegions.map(region => <span key={region} className="planner-day-stay" style={regionStyle(region)} aria-hidden="true"><BedDouble size={11}/>{region}</span>)}
+                {tentativeRegions.map(region => <span key={region} className="planner-day-stay" data-tentative-stay="true" style={regionStyle(region)} aria-hidden="true"><BedDouble size={11}/>{region}</span>)}
                 {regions.length > 0 && <span className="planner-day-regions" aria-hidden="true">
                   {regions.map(region => <span key={region} data-region={region} style={regionStyle(region)}>{region}</span>)}
                 </span>}
@@ -338,6 +347,7 @@ export default function EventPlanner() {
             <div className="planner-calendar-foot"><button type="button" onClick={() => { setMonth(upcomingStart.slice(0, 7)); setNextThirty(true); setDay(undefined); setActive(undefined); }}>Next 30 days</button>
               {day && <button type="button" onClick={() => setDay(undefined)}>Clear day</button>}
               {scheduled.some(isConfirmedStay) && <span className="planner-day-stay"><BedDouble size={14} aria-hidden="true"/>Confirmed lodging</span>}
+              {scheduled.some(isTentativeStay) && <span className="planner-day-stay" data-tentative-stay="true"><BedDouble size={14} aria-hidden="true"/>Tentative lodging</span>}
             </div>
           </section>
         </div>
@@ -353,10 +363,10 @@ export default function EventPlanner() {
           </section>
           {selected && <aside className="planner-detail" aria-label={selectedStay ? 'Selected stay' : 'Selected event'}>
             {selectedStay
-              ? <span className="planner-day-stay" style={regionStyle(selected.state)}><BedDouble size={14} aria-hidden="true"/>Confirmed lodging</span>
+              ? <span className="planner-day-stay" data-tentative-stay={selected.status === 'tentative'} style={regionStyle(selected.state)}><BedDouble size={14} aria-hidden="true"/>{selected.status === 'tentative' ? 'Tentative lodging' : 'Confirmed lodging'}</span>
               : <span className="planner-interest-label"><Dot event={selected}/>{interests[selected.interest][0]}</span>}
             <h2>{selected.title}</h2>
-            <p><CalendarDays size={16}/>{eventDate(selected)}{selected.status === 'tentative' ? ' · Tentative' : ''}</p>
+            <p><CalendarDays size={16}/>{eventDate(selected)}{!selectedStay && selected.status === 'tentative' ? ' · Tentative' : ''}</p>
             <p><MapPin size={16}/>{selected.location}</p>
             {selected.note && <p className="planner-event-note">{selected.note}</p>}
             <div className="planner-event-actions">

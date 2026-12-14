@@ -57,7 +57,8 @@ test('owner writes persist, drafts remain private, and publication requires a re
       url: 'https://example.com/stay' };
     const confirmed = { ...lodging, id: '2027-lodging-confirmed', title: 'Bend stay', status: 'scheduled',
       url: 'https://example.com/reservation', priority: true };
-    const planner = { version: 1, events: [{ ...event, priority: true }, lodging, confirmed] };
+    const tentative = { ...lodging, id: '2027-lodging-idaho', title: 'Idaho stay', location: 'Idaho', state: 'ID', shareTentativeStay: true };
+    const planner = { version: 1, events: [{ ...event, priority: true }, lodging, confirmed, tentative] };
     const baseIds = planner.events.map(entry => entry.id);
     assert.equal((await request('/events/' + 'ab'.repeat(24))).status, 404);
     assert.equal((await request('/events/' + calendarSlug)).status, 200);
@@ -82,8 +83,11 @@ test('owner writes persist, drafts remain private, and publication requires a re
     assert.match(response.headers.get('x-robots-tag'), /noindex/);
     assert.match(response.headers.get('vary'), /cookie/i);
     const { priority, ...shareableStay } = confirmed;
+    const { shareTentativeStay, ...shareableTentative } = tentative;
     assert.deepEqual(await response.json(), { owner: false, events: [{ ...event, note: '' }, {
       ...shareableStay, coordinates: null, url: 'https://www.google.com/maps/search/?api=1&query=Bend%2C%20OR', note: '',
+    }, {
+      ...shareableTentative, coordinates: null, url: 'https://www.google.com/maps/search/?api=1&query=Idaho', note: '',
     }] });
     assert.deepEqual(await (await ownerRequest('/api/event-calendar')).json(), { owner: true, events: planner.events });
     const appendRoute = '/api/event-planner/append';

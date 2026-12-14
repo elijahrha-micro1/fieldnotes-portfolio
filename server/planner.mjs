@@ -40,18 +40,22 @@ export function plannerInput(input) {
     }
     if (event.priority !== undefined && typeof event.priority !== 'boolean') throw new Error('Check the event priority.');
     const priority = event.priority ? { priority: true } : {};
+    if (event.shareTentativeStay !== undefined && typeof event.shareTentativeStay !== 'boolean') {
+      throw new Error('Check the tentative stay sharing setting.');
+    }
+    const sharing = event.shareTentativeStay ? { shareTentativeStay: true } : {};
     const title = label(event.title, 140);
     const location = label(event.location, 140);
     const url = safeUrl(label(event.url, 600));
     const note = event.note ? label(event.note, 320) : '';
-    return { id: event.id, title, location, state: event.state, interest: event.interest, status: event.status, start, end, coordinates, url, note, ...priority };
+    return { id: event.id, title, location, state: event.state, interest: event.interest, status: event.status, start, end, coordinates, url, note, ...priority, ...sharing };
   });
 }
 
 export function sharedPlannerEvents(events) {
-  return events.flatMap(({ id, title, location, state, interest, status, start, end, coordinates, url }) => {
+  return events.flatMap(({ id, title, location, state, interest, status, start, end, coordinates, url, shareTentativeStay }) => {
     const lodging = /(^|-)lodging(-|$)/.test(id);
-    if (lodging && status !== 'scheduled') return [];
+    if (lodging && status !== 'scheduled' && !(status === 'tentative' && shareTentativeStay)) return [];
     return [{
       id, title, location, state, interest, status, start, end,
       coordinates: lodging ? null : coordinates,
