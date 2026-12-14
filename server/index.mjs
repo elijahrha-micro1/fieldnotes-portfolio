@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { randomBytes, randomUUID, createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { createStore } from './store.mjs';
 import { projectInput, safeUrl, statuses } from './validation.mjs';
-import { eventKeys, newPlannerEvents, plannerInput, sharedPlannerEvents } from './planner.mjs';
+import { eventKeys, isPlannerStay, newPlannerEvents, plannerInput, sharedPlannerEvents, stayInput } from './planner.mjs';
 
 const app = express();
 const production = process.env.NODE_ENV === 'production';
@@ -170,6 +170,35 @@ async function changePlanner(change) {
   return undefined;
 }
 const plannerConflict = res => res.status(409).json({ error: 'The planner changed during the update. Try again.' });
+async function saveStay(req, res, creating) {
+  const { id } = req.params;
+  if (creating && !/^lodging-[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(id)) {
+    return res.status(400).json({ error: 'The new stay needs a valid ID.' });
+  }
+  const result = await changePlanner((events, removed) => {
+    const index = events.findIndex(event => event.id === id);
+    const existing = events[index];
+    if (creating && existing) {
+      if (isPlannerStay(existing)) return { result: { event: existing } };
+      return { result: { status: 409, error: 'This stay ID is already in use.' } };
+    }
+    if (creating && removed.includes(id)) {
+      return { result: { status: 409, error: 'This stay was removed. Open Add stay to start a new one.' } };
+    }
+    if (!creating && !isPlannerStay(existing)) {
+      return { result: { status: 404, error: 'Stay not found.' } };
+    }
+    let event;
+    try { event = stayInput(id, req.body, existing); }
+    catch (error) { return { result: { status: 400, error: error.message } }; }
+    return { next: { events: creating ? [...events, event] : events.with(index, event), removed }, result: { event } };
+  });
+  if (!result) return plannerConflict(res);
+  if (result.error) return res.status(result.status).json({ error: result.error });
+  res.json({ event: result.event });
+}
+app.post('/api/event-planner/stays/:id', requireOwner, (req, res) => saveStay(req, res, true));
+app.put('/api/event-planner/stays/:id', requireOwner, (req, res) => saveStay(req, res, false));
 app.patch('/api/event-planner/events/:id', requireOwner, async (req, res) => {
   const { priority } = req.body ?? {};
   if (typeof priority !== 'boolean') return res.status(400).json({ error: 'Choose an event priority.' });

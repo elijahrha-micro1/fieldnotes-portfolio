@@ -3,6 +3,11 @@ import { safeUrl } from './validation.mjs';
 const interests = new Set(['cars', 'aviation', 'cards', 'photo', 'tattoo', 'wildlife', 'fire', 'outdoors', 'western', 'festival', 'vintage', 'volunteer']);
 const statuses = new Set(['scheduled', 'tentative', 'flexible', 'watch']);
 const states = new Set(['AB', 'AZ', 'BC', 'CO', 'ID', 'MT', 'OR', 'UT', 'WA', 'WY', 'Online']);
+const lodgingId = id => /(^|-)lodging(-|$)/.test(id);
+
+export const isPlannerStay = event => Boolean(
+  event && lodgingId(event.id) && (event.status === 'scheduled' || event.status === 'tentative')
+);
 
 function date(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -54,7 +59,7 @@ export function plannerInput(input) {
 
 export function sharedPlannerEvents(events) {
   return events.flatMap(({ id, title, location, state, interest, status, start, end, coordinates, url, shareTentativeStay }) => {
-    const lodging = /(^|-)lodging(-|$)/.test(id);
+    const lodging = lodgingId(id);
     if (lodging && status !== 'scheduled' && !(status === 'tentative' && shareTentativeStay)) return [];
     return [{
       id, title, location, state, interest, status, start, end,
@@ -63,6 +68,24 @@ export function sharedPlannerEvents(events) {
       note: '',
     }];
   });
+}
+
+export function stayInput(id, input, existing) {
+  if (!input || !states.has(input.state) || input.state === 'Online' ||
+    (input.status !== 'scheduled' && input.status !== 'tentative')) {
+    throw new Error('Choose a state or province and a stay status.');
+  }
+  const location = label(input.location, 140);
+  const sameLocation = existing?.location === location && existing.state === input.state;
+  const title = typeof input.title === 'string' ? input.title.trim() : '';
+  const [stay] = plannerInput({ version: 1, events: [{
+    id, title: title || location.split(',')[0].slice(0, 135).trim() + ' stay', location, state: input.state,
+    interest: existing?.interest ?? 'outdoors', status: input.status,
+    start: input.start, end: input.end, coordinates: sameLocation ? existing.coordinates : null,
+    url: sameLocation ? existing.url : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(location + ' ' + input.state),
+    note: input.note, priority: existing?.priority, shareTentativeStay: input.shareTentativeStay,
+  }] });
+  return stay;
 }
 
 const normalized = (value) => value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '');

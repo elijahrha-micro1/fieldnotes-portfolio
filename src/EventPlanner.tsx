@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ChangeEvent, type CSSProperties, type FormEvent } from 'react';
-import { ArrowLeft, ArrowUpRight, BedDouble, CalendarDays, ChevronLeft, ChevronRight, Compass, LockKeyhole, MapPin, Star, Trash2, Upload } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, BedDouble, CalendarDays, ChevronLeft, ChevronRight, Compass, LockKeyhole, MapPin, Pencil, Star, Trash2, Upload } from 'lucide-react';
 import PlannerMap from './PlannerMap';
+import PlannerStayForm, { type StayDraft } from './PlannerStayForm';
 import { regionColor } from './plannerRegionColors';
 import './event-planner.css';
 
@@ -26,6 +27,7 @@ export type PlannerEvent = {
   url: string;
   note: string;
   priority?: boolean;
+  shareTentativeStay?: boolean;
 };
 
 const toDate = (date: string) => new Date(`${date}T12:00:00Z`);
@@ -144,6 +146,7 @@ export default function EventPlanner() {
   const [region, setRegion] = useState('all');
   const [prioritiesOnly, setPrioritiesOnly] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [stayEditor, setStayEditor] = useState<{ id: string; existing?: PlannerEvent }>();
   const [active, setActive] = useState<string>();
   const [day, setDay] = useState<string>();
   const [notice, setNotice] = useState('');
@@ -258,6 +261,31 @@ export default function EventPlanner() {
     }
   }
 
+  async function saveStay(editor: NonNullable<typeof stayEditor>, draft: StayDraft) {
+    const response = await fetch('/api/event-planner/stays/' + encodeURIComponent(editor.id), {
+      method: editor.existing ? 'PUT' : 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(draft),
+    });
+    if (response.status === 401) {
+      location.replace('/?owner=events');
+      return;
+    }
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error ?? 'Could not save the stay.');
+    const stay: PlannerEvent = data.event;
+    setEvents(current => {
+      const entries = current ?? [];
+      const index = entries.findIndex(entry => entry.id === stay.id);
+      return index === -1 ? [...entries, stay] : entries.map(entry => entry.id === stay.id ? stay : entry);
+    });
+    if (stay.start && !byRange(stay, start, end)) showMonth(stay.start);
+    else if (day && !byRange(stay, day, day)) setDay(undefined);
+    setActive(stay.id);
+    setStayEditor(undefined);
+    setNotice(editor.existing ? 'Stay updated.' : 'Stay added.');
+  }
+
   function agendaEntry(event: PlannerEvent) {
     const stay = isStay(event);
     const tentative = event.status === 'tentative';
@@ -280,6 +308,8 @@ export default function EventPlanner() {
           <h1>{owner ? 'Event planner' : 'Event calendar'}</h1>
           <p>{nextThirty ? 'Next 30 days' : monthLabel.format(toDate(monthStart))} · {shortDate.format(toDate(start))} – {shortDate.format(toDate(end))}</p></div>
         {owner && <div className="planner-file-actions">
+          <button type="button" className="planner-import" disabled={importing || editing || !events}
+            onClick={() => setStayEditor({ id: 'lodging-' + crypto.randomUUID() })}><BedDouble size={16} aria-hidden="true"/>Add stay</button>
           <label className="planner-import"><Upload size={16}/>Add events<input type="file" accept=".json,application/json" aria-label="Add events" disabled={importing || editing || !events} onChange={event => void importFile(event, true)}/></label>
           <label className="planner-import">Replace from file<input type="file" accept=".json,application/json" aria-label="Replace from file" disabled={importing || editing || !events} onChange={event => void importFile(event, false)}/></label>
         </div>}
@@ -372,6 +402,8 @@ export default function EventPlanner() {
             <div className="planner-event-actions">
               <a className="button primary" href={selected.url} target="_blank" rel="noreferrer">{selectedStay ? 'Area map' : 'Event source'}<ArrowUpRight size={15}/></a>
               {owner && <>
+                {selectedStay && <button className="button" type="button" disabled={editing || importing}
+                  onClick={() => setStayEditor({ id: selected.id, existing: selected })}><Pencil size={15} aria-hidden="true"/>Edit stay</button>}
                 <button className="button" type="button" aria-pressed={Boolean(selected.priority)} disabled={editing || importing} onClick={() => void updateEvent(selected, 'priority')}>
                   <Star size={15} fill={selected.priority ? 'currentColor' : 'none'} aria-hidden="true"/>{selected.priority ? 'Clear priority' : 'Mark as priority'}
                 </button>
@@ -384,6 +416,8 @@ export default function EventPlanner() {
         </div>
       </>}
       {owner && <PlannerAlertAccess/>}
+      {owner && stayEditor && <PlannerStayForm stay={stayEditor.existing} date={day ?? start}
+        onClose={() => setStayEditor(undefined)} onSave={draft => saveStay(stayEditor, draft)}/>}
     </main>
   </div>;
 }

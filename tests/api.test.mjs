@@ -90,6 +90,31 @@ test('owner writes persist, drafts remain private, and publication requires a re
       ...shareableTentative, coordinates: null, url: 'https://www.google.com/maps/search/?api=1&query=Idaho', note: '',
     }] });
     assert.deepEqual(await (await ownerRequest('/api/event-calendar')).json(), { owner: true, events: planner.events });
+    const stayId = 'lodging-12345678-1234-4123-8123-123456789abc';
+    const stayRoute = '/api/event-planner/stays/' + stayId;
+    const draftStay = { title: '', location: 'Boise', state: 'ID', status: 'tentative',
+      start: '2027-04-19', end: '2027-04-21', note: 'Private stay note', shareTentativeStay: false };
+    const saveOptions = { method: 'POST', body: JSON.stringify(draftStay) };
+    assert.equal((await request(stayRoute, saveOptions)).status, 401);
+    const savedStay = await (await ownerRequest(stayRoute, saveOptions)).json();
+    assert.equal(savedStay.event.title, 'Boise stay');
+    assert.deepEqual(await (await ownerRequest(stayRoute, saveOptions)).json(), savedStay);
+    const ownerStays = await (await ownerRequest('/api/event-planner')).json();
+    assert.equal(ownerStays.events.filter(entry => entry.id === stayId).length, 1);
+    const guestStays = await (await request('/api/event-calendar')).json();
+    assert.equal(guestStays.events.some(entry => entry.id === stayId), false);
+    const updateOptions = changes => ({ method: 'PUT', body: JSON.stringify({ ...draftStay, ...changes }) });
+    assert.equal((await request(stayRoute, updateOptions({ status: 'scheduled' }))).status, 401);
+    assert.equal((await ownerRequest(stayRoute, updateOptions({ end: '2027-04-18' }))).status, 400);
+    assert.equal((await ownerRequest('/api/event-planner/stays/' + event.id, updateOptions({}))).status, 404);
+    const confirmedUpdate = await (await ownerRequest(stayRoute, updateOptions({
+      location: 'Missoula', state: 'MT', start: '2027-04-20', end: '2027-04-23', status: 'scheduled',
+    }))).json();
+    assert.equal(confirmedUpdate.event.id, stayId);
+    assert.equal(confirmedUpdate.event.end, '2027-04-23');
+    const sharedUpdate = (await (await request('/api/event-calendar')).json()).events.find(entry => entry.id === stayId);
+    assert.deepEqual([sharedUpdate.location, sharedUpdate.status, sharedUpdate.note], ['Missoula', 'scheduled', '']);
+    assert.equal((await ownerRequest('/api/event-planner/events/' + stayId, { method: 'DELETE' })).status, 200);
     const appendRoute = '/api/event-planner/append';
     const accessRoute = '/api/event-planner/alert-access';
     const token = 'ab'.repeat(32);
