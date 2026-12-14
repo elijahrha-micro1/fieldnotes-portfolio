@@ -332,7 +332,6 @@ function App() {
         </div>
         <div className="top-actions">
           {session.owner ? <>
-            <a className="text-button" href="/events"><Map size={16} aria-hidden="true"/>Event planner</a>
             <a className="icon-button" href="/api/export" aria-label="Export progress"><Download size={19}/></a>
             <button className="text-button" onClick={async () => { await api('/api/auth/logout',{method:'POST'}); await refresh(); }}>Exit owner mode</button>
           </> : <button className="text-button" onClick={manage}><LockKeyhole size={16} aria-hidden="true"/>Manage</button>}
@@ -498,7 +497,7 @@ function App() {
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    {/^\/events\/?$/.test(location.pathname)
+    {/^\/events(?:\/[0-9a-f]{48})?\/?$/.test(location.pathname)
       ? <React.Suspense fallback={<main className="connection-error">Opening the planner…</main>}><EventPlanner/></React.Suspense>
       : <App/>}
   </React.StrictMode>
