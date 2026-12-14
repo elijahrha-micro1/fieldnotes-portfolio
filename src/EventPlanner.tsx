@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ChangeEvent, type CSSProperties, type FormEvent } from 'react';
-import { ArrowLeft, ArrowUpRight, CalendarDays, ChevronLeft, ChevronRight, Compass, LockKeyhole, MapPin, Star, Trash2, Upload } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, BedDouble, CalendarDays, ChevronLeft, ChevronRight, Compass, LockKeyhole, MapPin, Star, Trash2, Upload } from 'lucide-react';
 import PlannerMap from './PlannerMap';
 import './event-planner.css';
 
@@ -51,6 +51,8 @@ const eventDate = (event: PlannerEvent) => {
 const compareDate = (a: PlannerEvent, b: PlannerEvent) => (a.start ?? '9999').localeCompare(b.start ?? '9999') || Number(Boolean(b.priority)) - Number(Boolean(a.priority)) || a.title.localeCompare(b.title);
 const byRange = (event: PlannerEvent, start: string, end: string) => Boolean(event.start && event.end && event.start <= end && event.end >= start);
 const onCalendar = (event: PlannerEvent) => event.status === 'scheduled' || event.status === 'tentative';
+const isConfirmedStay = (event: PlannerEvent) => event.status === 'scheduled' && /(^|-)lodging(-|$)/.test(event.id);
+const firstPlannerDate = '2027-01-01';
 
 function today() {
   const parts = Object.fromEntries(dateInOwnerZone.formatToParts().map(part => [part.type, part.value]));
@@ -124,8 +126,9 @@ function PlannerAlertAccess() {
 
 export default function EventPlanner() {
   const now = today();
-  const [month, setMonth] = useState(now.slice(0, 7));
-  const [nextThirty, setNextThirty] = useState(true);
+  const upcomingStart = now < firstPlannerDate ? firstPlannerDate : now;
+  const [month, setMonth] = useState(upcomingStart.slice(0, 7));
+  const [nextThirty, setNextThirty] = useState(now >= firstPlannerDate);
   const [events, setEvents] = useState<PlannerEvent[]>();
   const [owner, setOwner] = useState(false);
   const [interest, setInterest] = useState<keyof typeof interests | 'all'>('all');
@@ -150,17 +153,21 @@ export default function EventPlanner() {
 
   const all = useMemo(() => (events ?? []).slice().sort(compareDate), [events]);
   const [monthStart, monthEnd] = bounds(month);
-  const start = nextThirty ? now : monthStart;
-  const end = nextThirty ? offset(now, 29) : monthEnd;
-  const filtered = all.filter(event => (interest === 'all' || event.interest === interest) &&
-    (region === 'all' || event.state === region) && (!prioritiesOnly || event.priority));
+  const start = nextThirty ? upcomingStart : monthStart;
+  const end = nextThirty ? offset(upcomingStart, 29) : monthEnd;
+  const filtered = all.filter(event => isConfirmedStay(event) || (
+    (interest === 'all' || event.interest === interest) &&
+    (region === 'all' || event.state === region) && (!prioritiesOnly || event.priority)
+  ));
   const scheduled = filtered.filter(event => onCalendar(event) && byRange(event, start, end));
   const visible = day ? scheduled.filter(event => byRange(event, day, day)) : scheduled;
   const flexible = filtered.filter(event => event.status === 'flexible' && (!event.start || byRange(event, start, end)));
   const watch = filtered.filter(event => event.status === 'watch');
   const firstUpcoming = filtered.find(event => onCalendar(event) && event.start && event.start > end);
   const selected = [...visible, ...flexible, ...watch].find(event => event.id === active) ?? visible[0];
-  const remotes = visible.filter(event => !event.coordinates).length;
+  const selectedStay = selected && isConfirmedStay(selected);
+  const visibleEvents = visible.filter(event => !isConfirmedStay(event));
+  const remotes = visibleEvents.filter(event => !event.coordinates).length;
   const regionOptions = [...new Set(all.map(event => event.state))].sort();
   const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const lead = toDate(monthStart).getUTCDay();
@@ -240,8 +247,10 @@ export default function EventPlanner() {
   }
 
   function agendaEntry(event: PlannerEvent) {
-    return <li key={event.id}><button type="button" className="planner-agenda-entry" aria-pressed={selected?.id === event.id} onClick={() => setActive(event.id)}>
-      <Dot event={event}/><span><strong>{event.priority && <Star className="planner-priority-icon" size={13} fill="currentColor" aria-label="Priority"/>}{event.title}</strong><small>{eventDate(event)} · {event.location}{event.status === 'tentative' ? ' · Tentative' : ''}</small></span><ChevronRight size={15} aria-hidden="true"/>
+    const stay = isConfirmedStay(event);
+    return <li key={event.id}><button type="button" className="planner-agenda-entry" data-stay={stay} aria-pressed={selected?.id === event.id} onClick={() => setActive(event.id)}>
+      {stay ? <BedDouble className="planner-stay-icon" size={16} aria-hidden="true"/> : <Dot event={event}/>}
+      <span><strong>{event.priority && <Star className="planner-priority-icon" size={13} fill="currentColor" aria-label="Priority"/>}{event.title}</strong><small>{eventDate(event)} · {event.location}{stay ? ' · Confirmed lodging' : event.status === 'tentative' ? ' · Tentative' : ''}</small></span><ChevronRight size={15} aria-hidden="true"/>
     </button></li>;
   }
 
@@ -284,8 +293,8 @@ export default function EventPlanner() {
         </div>
         <div className="planner-overview">
           <section className="planner-panel" aria-labelledby="planner-map-title">
-            <div className="planner-panel-heading"><h2 id="planner-map-title"><MapPin size={18}/>Map</h2><small>{visible.length - remotes} mapped{remotes > 0 ? ` · ${remotes} without a pin` : ''}</small></div>
-            <PlannerMap events={visible} active={selected?.id} color={color} onSelect={setActive}/>
+            <div className="planner-panel-heading"><h2 id="planner-map-title"><MapPin size={18}/>Map</h2><small>{visibleEvents.length - remotes} mapped{remotes > 0 ? ` · ${remotes} without a pin` : ''}</small></div>
+            <PlannerMap events={visibleEvents} active={selected?.id} color={color} onSelect={setActive}/>
           </section>
           <section className="planner-panel planner-calendar" aria-labelledby="planner-calendar-title">
             <div className="planner-panel-heading"><h2 id="planner-calendar-title"><CalendarDays size={18}/>{monthLabel.format(toDate(monthStart))}</h2>
@@ -296,27 +305,34 @@ export default function EventPlanner() {
             </div>
             <div className="planner-weekdays">{weekdays.map(weekday => <span key={weekday}>{weekday}</span>)}</div>
             <div className="planner-days">{cells.map(cell => {
-              const cellEvents = scheduled.filter(event => byRange(event, cell, cell));
+              if (monthStart === firstPlannerDate && cell < firstPlannerDate) return <span key={cell} aria-hidden="true"/>;
+              const dayEntries = scheduled.filter(event => byRange(event, cell, cell));
+              const cellEvents = dayEntries.filter(event => !isConfirmedStay(event));
+              const stayRegions = [...new Set(dayEntries.filter(isConfirmedStay).map(stay => stay.state))].sort();
+              const hasStay = stayRegions.length > 0;
               const regions = [...new Set(cellEvents.map(event => event.state))].sort();
               const regionLabel = regions.length ? ` · ${regions.join(', ')}` : '';
-              return <button key={cell} type="button" data-adjacent={cell.slice(0, 7) !== month} data-today={cell === now}
-                aria-label={`${fullDate.format(toDate(cell))}, ${cellEvents.length} ${cellEvents.length === 1 ? 'event' : 'events'}${regionLabel}`}
-                aria-pressed={cell === day} disabled={!cellEvents.length}
+              const stayLabel = hasStay ? ` · Confirmed lodging in ${stayRegions.join(', ')}` : '';
+              return <button key={cell} type="button" data-adjacent={cell.slice(0, 7) !== month} data-today={cell === now} data-stay={hasStay}
+                aria-label={`${fullDate.format(toDate(cell))}, ${cellEvents.length} ${cellEvents.length === 1 ? 'event' : 'events'}${regionLabel}${stayLabel}`}
+                aria-pressed={cell === day} disabled={!dayEntries.length}
                 onClick={() => { setDay(current => current === cell ? undefined : cell); setActive(undefined); }}>
                 <span>{Number(cell.slice(-2))}</span>
+                {hasStay && <span className="planner-day-stay" aria-hidden="true"><BedDouble size={11}/>{stayRegions.join(' ')}</span>}
                 {regions.length > 0 && <span className="planner-day-regions" aria-hidden="true">
                   {regions.map(region => <span key={region} data-region={region}>{region}</span>)}
                 </span>}
               </button>;
             })}</div>
-            <div className="planner-calendar-foot"><button type="button" onClick={() => { setMonth(now.slice(0, 7)); setNextThirty(true); setDay(undefined); setActive(undefined); }}>Next 30 days</button>
+            <div className="planner-calendar-foot"><button type="button" onClick={() => { setMonth(upcomingStart.slice(0, 7)); setNextThirty(true); setDay(undefined); setActive(undefined); }}>Next 30 days</button>
               {day && <button type="button" onClick={() => setDay(undefined)}>Clear day</button>}
+              {scheduled.some(isConfirmedStay) && <span className="planner-day-stay"><BedDouble size={14} aria-hidden="true"/>Confirmed lodging</span>}
             </div>
           </section>
         </div>
         <div className="planner-lower">
           <section className="planner-agenda" aria-label="Event agenda">
-            <div className="planner-agenda-heading"><h2>{day ? fullDate.format(toDate(day)) : 'Agenda'}</h2><span>{visible.length} {visible.length === 1 ? 'event' : 'events'}</span></div>
+            <div className="planner-agenda-heading"><h2>{day ? fullDate.format(toDate(day)) : 'Agenda'}</h2><span>{visibleEvents.length} {visibleEvents.length === 1 ? 'event' : 'events'}</span></div>
             {visible.length ? <ul>{visible.map(agendaEntry)}</ul> : <div className="planner-empty">
               <p>{prioritiesOnly ? 'No priority events in this window.' : owner && !all.length ? 'Import your retained events to fill the planner.' : 'No scheduled events in this window.'}</p>
               {firstUpcoming?.start && <button type="button" className="button primary" onClick={() => showMonth(firstUpcoming.start!)}>Open {monthLabel.format(toDate(firstUpcoming.start))}<ArrowUpRight size={15}/></button>}
@@ -324,20 +340,22 @@ export default function EventPlanner() {
             {flexible.length > 0 && <details className="planner-extra"><summary>Flexible dates ({flexible.length})</summary><ul>{flexible.map(agendaEntry)}</ul></details>}
             {watch.length > 0 && <details className="planner-extra"><summary>Watchlist ({watch.length})</summary><ul>{watch.map(agendaEntry)}</ul></details>}
           </section>
-          {selected && <aside className="planner-detail" aria-label="Selected event">
-            <span className="planner-interest-label"><Dot event={selected}/>{interests[selected.interest][0]}</span>
+          {selected && <aside className="planner-detail" aria-label={selectedStay ? 'Selected stay' : 'Selected event'}>
+            {selectedStay
+              ? <span className="planner-day-stay"><BedDouble size={14} aria-hidden="true"/>Confirmed lodging</span>
+              : <span className="planner-interest-label"><Dot event={selected}/>{interests[selected.interest][0]}</span>}
             <h2>{selected.title}</h2>
             <p><CalendarDays size={16}/>{eventDate(selected)}{selected.status === 'tentative' ? ' · Tentative' : ''}</p>
             <p><MapPin size={16}/>{selected.location}</p>
             {selected.note && <p className="planner-event-note">{selected.note}</p>}
             <div className="planner-event-actions">
-              <a className="button primary" href={selected.url} target="_blank" rel="noreferrer">Event source<ArrowUpRight size={15}/></a>
+              <a className="button primary" href={selected.url} target="_blank" rel="noreferrer">{selectedStay ? 'Area map' : 'Event source'}<ArrowUpRight size={15}/></a>
               {owner && <>
                 <button className="button" type="button" aria-pressed={Boolean(selected.priority)} disabled={editing || importing} onClick={() => void updateEvent(selected, 'priority')}>
                   <Star size={15} fill={selected.priority ? 'currentColor' : 'none'} aria-hidden="true"/>{selected.priority ? 'Clear priority' : 'Mark as priority'}
                 </button>
                 <button className="button planner-remove-event" type="button" disabled={editing || importing} onClick={() => void updateEvent(selected, 'remove')}>
-                  <Trash2 size={15} aria-hidden="true"/>Remove event
+                  <Trash2 size={15} aria-hidden="true"/>{selectedStay ? 'Remove stay' : 'Remove event'}
                 </button>
               </>}
             </div>
