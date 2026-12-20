@@ -46,6 +46,8 @@ The hosted portfolio and calendar are viewable without signing in. Keep the host
 
 The one-time 2027 town calendar import reads a private Render file named **fieldnotes-town-events.json**. The import appends eligible events and records completion in the database. Keep the event file out of the public source repository.
 
+A private Render file named **fieldnotes-town-shortlist.json** may supply `candidateIds` for that import. The one-time cleanup retains selected events during months with lodging or a pre-existing priority event in the same or a neighboring region. It preserves all other calendar entries and archives excluded imports in the planner database.
+
 Free Render web services can sleep when idle. The frontend/API are one service for a simple first deployment; they can be split later.
 
 ## Publish a day's work
