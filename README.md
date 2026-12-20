@@ -42,7 +42,9 @@ On a standard Node installation, npm can also install the dependencies, but Rend
 
 Use a provider's complete database URL, including its required TLS options. Do not disable certificate verification. A `?sslmode=require` Neon connection string is supported by the PostgreSQL driver.
 
-The hosted portfolio and calendar are viewable without signing in. Keep the hosted site read-only for visitors. Use local editing or the authorized deployment process for changes. The restricted Facebook alert endpoint continues to accept qualifying event additions.
+The hosted portfolio and shared calendar are viewable without signing in. The optional **Edit with Google** control grants calendar editing to one configured Google account. Local editing also works for the portfolio. The restricted Facebook alert endpoint continues to accept qualifying event additions.
+
+For Google calendar editing, register a Google web OAuth client with `/api/auth/calendar/google/callback` on the deployed HTTPS origin as its redirect URI. Set `FIELDNOTES_GOOGLE_CLIENT_ID`, `FIELDNOTES_GOOGLE_CLIENT_SECRET`, and `FIELDNOTES_CALENDAR_EDITOR_EMAIL` in Render. The Blueprint generates `FIELDNOTES_CALENDAR_SESSION_SECRET`. Sign-in requests the `openid` and `email` scopes.
 
 The one-time 2027 town calendar import reads a private Render file named **fieldnotes-town-events.json**. The import appends eligible events and records completion in the database. Keep the event file out of the public source repository.
 
