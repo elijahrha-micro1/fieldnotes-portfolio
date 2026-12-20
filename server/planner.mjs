@@ -91,6 +91,17 @@ export function stayInput(id, input, existing) {
   return stay;
 }
 
+export function eventInput(id, input, existing) {
+  if (!input) throw new Error('Fill in the event details.');
+  const { title, state, interest, status, start, end, note, publicDetails } = input;
+  const location = label(input.location, 140);
+  const sameLocation = existing?.location === location && existing.state === state;
+  const url = input.url || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${location} ${state}`);
+  const [event] = plannerInput({ version: 1, events: [{ id, title, location, state, interest, status, start, end, url, note,
+    publicDetails, coordinates: sameLocation ? existing.coordinates : null, priority: existing?.priority }] });
+  return event;
+}
+
 const normalized = (value) => value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '');
 export const eventKeys = (event) => {
   const title = normalized(event.title);
