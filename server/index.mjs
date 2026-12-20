@@ -5,10 +5,18 @@ import { resolve } from 'node:path';
 import { randomBytes, randomUUID, createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { createStore } from './store.mjs';
 import { projectInput, safeUrl, statuses } from './validation.mjs';
-import { eventKeys, isPlannerStay, newPlannerEvents, plannerInput, sharedPlannerEvents, shortlistTownEvents, stayInput } from './planner.mjs';
+import { eventInput, eventKeys, isPlannerStay, newPlannerEvents, plannerInput, sharedPlannerEvents, shortlistTownEvents, stayInput } from './planner.mjs';
+import { googleCalendarAuth } from './google-calendar-auth.mjs';
 
 const app = express();
 const production = process.env.NODE_ENV === 'production';
+const calendarGoogle = production && googleCalendarAuth({
+  clientId: process.env.FIELDNOTES_GOOGLE_CLIENT_ID,
+  clientSecret: process.env.FIELDNOTES_GOOGLE_CLIENT_SECRET,
+  editorEmail: process.env.FIELDNOTES_CALENDAR_EDITOR_EMAIL,
+  sessionSecret: process.env.FIELDNOTES_CALENDAR_SESSION_SECRET,
+  publicUrl: process.env.PUBLIC_URL || process.env.RENDER_EXTERNAL_URL,
+});
 const calendarSlug = process.env.FIELDNOTES_CALENDAR_SLUG || '';
 const calendarSlugFormat = /^[0-9a-f]{48}$/;
 const plan = JSON.parse(readFileSync(new URL('../data/challenge.json', import.meta.url)));
@@ -48,6 +56,8 @@ app.use((req, res, next) => {
   next();
 });
 const requireOwner = (req, res, next) => owner(req) ? next() : res.status(401).json({ error: 'Editing is available in the local workspace.' });
+const canEditCalendar = req => owner(req) || Boolean(calendarGoogle && calendarGoogle.isEditor(req));
+const requireCalendarEditor = (req, res, next) => canEditCalendar(req) ? next() : res.status(401).json({ error: 'Sign in to edit the calendar.' });
 const unlisted = (_req, res, next) => {
   res.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
   res.set('Referrer-Policy', 'no-referrer');
@@ -64,6 +74,11 @@ app.get('/api/health', async (_req, res) => { await store.query('SELECT 1'); res
 app.get('/api/session', (req, res) => res.json({ owner: owner(req), local: isLocal(req) }));
 app.post('/api/auth/local', (req, res) => isLocal(req) ? signIn(res) : res.status(403).json({ error: 'Local access is unavailable.' }));
 app.post('/api/auth/logout', (_req, res) => { res.set('Set-Cookie', 'fieldnotes_owner=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'); res.json({ owner: false }); });
+if (calendarGoogle) {
+  app.get('/api/auth/calendar/google', calendarGoogle.start);
+  app.get('/api/auth/calendar/google/callback', calendarGoogle.finish);
+  app.post('/api/auth/calendar/logout', calendarGoogle.signOut);
+}
 app.get('/api/portfolio', async (req, res) => {
   const isOwner = owner(req);
   const projects = await store.query(isOwner ? 'SELECT * FROM projects' : "SELECT day, status, published, CASE WHEN published=1 THEN summary ELSE '' END AS summary, CASE WHEN published=1 THEN artifact_url ELSE '' END AS artifact_url, CASE WHEN published=1 THEN repo_url ELSE '' END AS repo_url, CASE WHEN published=1 THEN evidence_url ELSE '' END AS evidence_url, updated_at FROM projects");
@@ -123,14 +138,15 @@ async function readPlannerEvents() {
   return planner ? JSON.parse(planner.payload) : [];
 }
 async function calendarView(req, res) {
-  const isOwner = owner(req);
+  const isOwner = canEditCalendar(req);
   const events = await readPlannerEvents();
   res.set('Cache-Control', 'no-store');
-  res.vary('Cookie').json({ owner: isOwner, events: isOwner ? events : sharedPlannerEvents(events) });
+  res.vary('Cookie').json({ owner: isOwner, events: isOwner ? events : sharedPlannerEvents(events),
+    ...(calendarGoogle ? { googleEditing: true } : {}) });
 }
 app.get('/api/event-calendar', unlisted, calendarView);
 app.get('/api/event-calendar/:slug', unlisted, requireCalendarLink, calendarView);
-app.get('/api/event-planner', requireOwner, async (_req, res) => {
+app.get('/api/event-planner', requireCalendarEditor, async (_req, res) => {
   res.json({ version: 1, events: await readPlannerEvents() });
 });
 app.put('/api/event-planner', requireOwner, async (req, res) => {
@@ -228,9 +244,31 @@ async function saveStay(req, res, creating) {
   if (result.error) return res.status(result.status).json({ error: result.error });
   res.json({ event: result.event });
 }
-app.post('/api/event-planner/stays/:id', requireOwner, (req, res) => saveStay(req, res, true));
-app.put('/api/event-planner/stays/:id', requireOwner, (req, res) => saveStay(req, res, false));
-app.patch('/api/event-planner/events/:id', requireOwner, async (req, res) => {
+app.post('/api/event-planner/stays/:id', requireCalendarEditor, (req, res) => saveStay(req, res, true));
+app.put('/api/event-planner/stays/:id', requireCalendarEditor, (req, res) => saveStay(req, res, false));
+async function saveEvent(req, res, creating) {
+  const { id } = req.params;
+  if (creating && !/^manual-[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(id)) {
+    return res.status(400).json({ error: 'The new event needs a valid ID.' });
+  }
+  const result = await changePlanner((events, removed) => {
+    const index = events.findIndex(event => event.id === id);
+    const existing = events[index];
+    if (creating && existing) return { result: { event: existing } };
+    if (creating && removed.includes(id)) return { result: { status: 409, error: 'This event was removed. Open Add event to start over.' } };
+    if (!creating && (!existing || isPlannerStay(existing))) return { result: { status: 404, error: 'Event not found.' } };
+    let event;
+    try { event = eventInput(id, req.body, existing); }
+    catch (error) { return { result: { status: 400, error: error.message } }; }
+    return { next: { events: creating ? [...events, event] : events.with(index, event), removed }, result: { event } };
+  });
+  if (!result) return plannerConflict(res);
+  if (result.error) return res.status(result.status).json({ error: result.error });
+  res.json({ event: result.event });
+}
+app.post('/api/event-planner/events/:id', requireCalendarEditor, (req, res) => saveEvent(req, res, true));
+app.put('/api/event-planner/events/:id', requireCalendarEditor, (req, res) => saveEvent(req, res, false));
+app.patch('/api/event-planner/events/:id', requireCalendarEditor, async (req, res) => {
   const { priority } = req.body ?? {};
   if (typeof priority !== 'boolean') return res.status(400).json({ error: 'Choose an event priority.' });
   const updated = await changePlanner((events, removed) => {
@@ -243,7 +281,7 @@ app.patch('/api/event-planner/events/:id', requireOwner, async (req, res) => {
   if (updated === null) return res.status(404).json({ error: 'Event not found.' });
   res.json({ event: updated });
 });
-app.delete('/api/event-planner/events/:id', requireOwner, async (req, res) => {
+app.delete('/api/event-planner/events/:id', requireCalendarEditor, async (req, res) => {
   const deleted = await changePlanner((events, removed) => {
     const index = events.findIndex(event => event.id === req.params.id);
     if (index === -1) return { result: false };
@@ -288,7 +326,7 @@ app.post('/api/event-planner/append', async (req, res) => {
   }
   return appendPlanner(res, events);
 });
-app.post('/api/event-planner', requireOwner, async (req, res) => {
+app.post('/api/event-planner', requireCalendarEditor, async (req, res) => {
   let events;
   try { events = plannerInput(req.body); } catch (error) { return res.status(400).json({ error: error.message }); }
   return appendPlanner(res, events);
