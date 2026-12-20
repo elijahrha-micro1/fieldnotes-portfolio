@@ -6,10 +6,10 @@ Elijah Aikens' operational portfolio and 30-day progress tracker. React + TypeSc
 
 - Public project gallery, search, domain filters, blended category colors, project briefs, and a 30-day roadmap.
 - The current 30-day curriculum, with 40 source records and the expanded continuity/reconstitution preparation. Military Resources is excluded.
-- Owner editing for project status, public write-ups, private notes, source links, and publication.
+- Local editing for project status, public write-ups, private notes, source links, and publication.
 - PNG, JPEG, WebP, and PDF uploads (8 MB maximum); stored in the database rather than an ephemeral deployment filesystem.
 - Course progress and optional earned credential links. Reading reviews and short modules are not labeled as professional certifications.
-- Progress export, HTTP-only owner sessions, write-origin checks, and private drafts.
+- Progress export, HTTP-only local editing sessions, write-origin checks, and private drafts.
 
 The [Boise Fire Archive](https://boise-fire-archive.onrender.com/) is featured as a preliminary project on Overview and Projects. The challenge starts at Day 1 and its progress counts cover only the 30 scheduled projects. No challenge day is seeded as completed or published. Planned project card motifs are labeled illustrative.
 
@@ -22,7 +22,7 @@ corepack pnpm install
 corepack pnpm dev
 ```
 
-Open http://127.0.0.1:5173. The API runs at http://127.0.0.1:3001. Local progress is saved in `.data/portfolio.db` (ignored by Git). Click **Manage** to enter owner mode on the local preview.
+Open http://127.0.0.1:5173. The API runs at http://127.0.0.1:3001. Local progress is saved in `.data/portfolio.db` (ignored by Git). Click **Edit locally** to enable editing on this Mac. The local process can use an authorized PostgreSQL connection through the `DATABASE_URL` environment variable when administering shared data.
 
 For a production build:
 
@@ -38,10 +38,13 @@ On a standard Node installation, npm can also install the dependencies, but Rend
 1. Push this directory as a GitHub repository. Use the work account agreed for this project.
 2. In Render, create a Blueprint from the repository's `render.yaml`. It defines a free Node web service and does not create paid resources.
 3. Provide `DATABASE_URL` from a PostgreSQL database (Neon or Render). Production intentionally requires PostgreSQL so progress and uploads survive deployments. A free Render PostgreSQL trial is time-limited; select a durable database before relying on it for the portfolio.
-4. Render generates `ADMIN_KEY`. Retrieve it privately from the service's Environment settings. Use it through **Manage** on the live portfolio; do not put it in the repository, project notes, or screenshots.
-5. Deploy and verify `/api/health`. Optionally set `PUBLIC_URL` to the final HTTPS URL. The service binds `0.0.0.0` on Render's `PORT`.
+4. Deploy and verify `/api/health`. Optionally set `PUBLIC_URL` to the final HTTPS URL. The service binds `0.0.0.0` on Render's `PORT`.
 
 Use a provider's complete database URL, including its required TLS options. Do not disable certificate verification. A `?sslmode=require` Neon connection string is supported by the PostgreSQL driver.
+
+The hosted portfolio and calendar are viewable without signing in. Keep the hosted site read-only for visitors. Use local editing or the authorized deployment process for changes. The restricted Facebook alert endpoint continues to accept qualifying event additions.
+
+The one-time 2027 town calendar import reads a private Render file named **fieldnotes-town-events.json**. The import appends eligible events and records completion in the database. Keep the event file out of the public source repository.
 
 Free Render web services can sleep when idle. The frontend/API are one service for a simple first deployment; they can be split later.
 
