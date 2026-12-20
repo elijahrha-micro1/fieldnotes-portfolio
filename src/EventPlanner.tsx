@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState, type ChangeEvent, type CSSProperties, type FormEvent } from 'react';
-import { ArrowLeft, ArrowUpRight, BedDouble, CalendarDays, ChevronLeft, ChevronRight, Compass, LockKeyhole, MapPin, Pencil, Star, Trash2, Upload } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, BedDouble, CalendarDays, ChevronLeft, ChevronRight, Compass, MapPin, Pencil, Plus, Star, Trash2, Upload } from 'lucide-react';
 import PlannerMap from './PlannerMap';
 import PlannerStayForm, { type StayDraft } from './PlannerStayForm';
+import PlannerEventForm, { type EventDraft } from './PlannerEventForm';
 import { regionColor } from './plannerRegionColors';
 import './event-planner.css';
 
@@ -71,8 +72,14 @@ function today() {
 }
 
 type PlannerResponse = { version: number; events: PlannerEvent[] };
-type CalendarResponse = { owner: boolean; events: PlannerEvent[] };
+type CalendarResponse = { owner: boolean; events: PlannerEvent[]; googleEditing?: boolean };
 type PlannerAppendResponse = { added: PlannerEvent[] };
+type EntryEditor = { id: string; existing?: PlannerEvent };
+const authMessages = {
+  retry: 'Sign in with Google to continue editing.',
+  denied: 'Use the Google account authorized to edit this calendar.',
+  cancelled: 'Google sign-in was cancelled.',
+};
 async function plannerRequest(): Promise<CalendarResponse>;
 async function plannerRequest(body: string, append?: false): Promise<PlannerResponse>;
 async function plannerRequest(body: string, append: true): Promise<PlannerAppendResponse>;
@@ -84,8 +91,8 @@ async function plannerRequest(body?: string, append = false): Promise<CalendarRe
       method: append ? 'POST' : 'PUT', headers: { 'Content-Type': 'application/json' }, body, cache: 'no-store',
     });
   if (response.status === 401) {
-    location.replace('/?owner=events');
-    throw new Error('Owner sign-in required.');
+    location.replace('/events?editing=retry');
+    throw new Error(authMessages.retry);
   }
   const data = await response.json();
   if (!response.ok) throw new Error(data.error ?? 'Could not open the planner.');
@@ -143,14 +150,19 @@ export default function EventPlanner() {
   const [nextThirty, setNextThirty] = useState(now >= firstPlannerDate);
   const [events, setEvents] = useState<PlannerEvent[]>();
   const [owner, setOwner] = useState(false);
+  const [googleEditing, setGoogleEditing] = useState(false);
   const [interest, setInterest] = useState<keyof typeof interests | 'all'>('all');
   const [region, setRegion] = useState('all');
   const [prioritiesOnly, setPrioritiesOnly] = useState(false);
   const [editing, setEditing] = useState(false);
-  const [stayEditor, setStayEditor] = useState<{ id: string; existing?: PlannerEvent }>();
+  const [stayEditor, setStayEditor] = useState<EntryEditor>();
+  const [eventEditor, setEventEditor] = useState<EntryEditor>();
   const [active, setActive] = useState<string>();
   const [day, setDay] = useState<string>();
-  const [notice, setNotice] = useState('');
+  const [notice, setNotice] = useState(() => {
+    const reason = new URLSearchParams(location.search).get('editing');
+    return reason && Object.hasOwn(authMessages, reason) ? authMessages[reason as keyof typeof authMessages] : '';
+  });
   const [importing, setImporting] = useState(false);
   useEffect(() => {
     let live = true;
@@ -158,6 +170,7 @@ export default function EventPlanner() {
     plannerRequest().then(data => {
       if (!live) return;
       setOwner(data.owner);
+      setGoogleEditing(Boolean(data.googleEditing));
       setEvents(data.events);
       if (data.owner) document.title = 'Event planner · Fieldnotes';
     }).catch(error => { if (live) setNotice(error.message); });
@@ -245,7 +258,7 @@ export default function EventPlanner() {
         method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ priority: !event.priority }),
       });
       if (response.status === 401) {
-        location.replace('/?owner=events');
+        location.replace('/events?editing=retry');
         return;
       }
       const data = await response.json();
@@ -262,29 +275,38 @@ export default function EventPlanner() {
     }
   }
 
-  async function saveStay(editor: NonNullable<typeof stayEditor>, draft: StayDraft) {
-    const response = await fetch('/api/event-planner/stays/' + encodeURIComponent(editor.id), {
+  async function saveEntry(kind: 'stay' | 'event', editor: EntryEditor, draft: StayDraft | EventDraft) {
+    const response = await fetch(`/api/event-planner/${kind}s/` + encodeURIComponent(editor.id), {
       method: editor.existing ? 'PUT' : 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(draft),
     });
     if (response.status === 401) {
-      location.replace('/?owner=events');
+      location.replace('/events?editing=retry');
       return;
     }
     const data = await response.json();
-    if (!response.ok) throw new Error(data.error ?? 'Could not save the stay.');
-    const stay: PlannerEvent = data.event;
+    if (!response.ok) throw new Error(data.error ?? `Could not save the ${kind}.`);
+    const saved: PlannerEvent = data.event;
     setEvents(current => {
       const entries = current ?? [];
-      const index = entries.findIndex(entry => entry.id === stay.id);
-      return index === -1 ? [...entries, stay] : entries.map(entry => entry.id === stay.id ? stay : entry);
+      return editor.existing ? entries.map(event => event.id === saved.id ? saved : event) : [...entries, saved];
     });
-    if (stay.start && !byRange(stay, start, end)) showMonth(stay.start);
-    else if (day && !byRange(stay, day, day)) setDay(undefined);
-    setActive(stay.id);
-    setStayEditor(undefined);
-    setNotice(editor.existing ? 'Stay updated.' : 'Stay added.');
+    if (saved.start && !byRange(saved, start, end)) showMonth(saved.start);
+    else if (day && !byRange(saved, day, day)) setDay(undefined);
+    setActive(saved.id);
+    if (kind === 'stay') setStayEditor(undefined);
+    else setEventEditor(undefined);
+    const label = kind === 'stay' ? 'Stay' : 'Event';
+    setNotice(`${label} ${editor.existing ? 'updated' : 'added'}.`);
+  }
+
+  async function signOut() {
+    try {
+      const response = await fetch('/api/auth/calendar/logout', { method: 'POST' });
+      if (!response.ok) throw new Error('Could not sign out. Try again.');
+      location.replace('/events');
+    } catch (error) { setNotice((error as Error).message); }
   }
 
   function agendaEntry(event: PlannerEvent) {
@@ -305,15 +327,18 @@ export default function EventPlanner() {
     </header>
     <main className="planner-main">
       <div className="planner-title">
-        <div>{owner && <span className="planner-private"><LockKeyhole size={14}/>Local editing</span>}
-          <h1>{owner ? 'Event planner' : 'Event calendar'}</h1>
+        <div><h1>{owner ? 'Event planner' : 'Event calendar'}</h1>
           <p>{nextThirty ? 'Next 30 days' : monthLabel.format(toDate(monthStart))} · {shortDate.format(toDate(start))} – {shortDate.format(toDate(end))}</p></div>
         {owner && <div className="planner-file-actions">
           <button type="button" className="planner-import" disabled={importing || editing || !events}
+            onClick={() => setEventEditor({ id: 'manual-' + crypto.randomUUID() })}><Plus size={16} aria-hidden="true"/>Add event</button>
+          <button type="button" className="planner-import" disabled={importing || editing || !events}
             onClick={() => setStayEditor({ id: 'lodging-' + crypto.randomUUID() })}><BedDouble size={16} aria-hidden="true"/>Add stay</button>
-          <label className="planner-import"><Upload size={16}/>Add events<input type="file" accept=".json,application/json" aria-label="Add events" disabled={importing || editing || !events} onChange={event => void importFile(event, true)}/></label>
-          <label className="planner-import">Replace from file<input type="file" accept=".json,application/json" aria-label="Replace from file" disabled={importing || editing || !events} onChange={event => void importFile(event, false)}/></label>
+          <label className="planner-import"><Upload size={16}/>Import events<input type="file" accept=".json,application/json" aria-label="Import events" disabled={importing || editing || !events} onChange={event => void importFile(event, true)}/></label>
+          {googleEditing ? <button type="button" className="planner-import" onClick={() => void signOut()}>Sign out</button>
+            : <label className="planner-import">Replace from file<input type="file" accept=".json,application/json" aria-label="Replace from file" disabled={importing || editing || !events} onChange={event => void importFile(event, false)}/></label>}
         </div>}
+        {!owner && googleEditing && <a className="planner-import" href="/api/auth/calendar/google"><Pencil size={15} aria-hidden="true"/>Edit with Google</a>}
       </div>
       {notice && <p className="planner-notice" role="status">{notice}</p>}
       {!events ? <p className="planner-pending">{notice ? 'Refresh the page to retry.' : 'Loading events…'}</p> : <>
@@ -404,8 +429,9 @@ export default function EventPlanner() {
             <div className="planner-event-actions">
               <a className="button primary" href={selected.url} target="_blank" rel="noreferrer">{selectedStay ? 'Area map' : 'Event source'}<ArrowUpRight size={15}/></a>
               {owner && <>
-                {selectedStay && <button className="button" type="button" disabled={editing || importing}
-                  onClick={() => setStayEditor({ id: selected.id, existing: selected })}><Pencil size={15} aria-hidden="true"/>Edit stay</button>}
+                <button className="button" type="button" disabled={editing || importing}
+                  onClick={() => (selectedStay ? setStayEditor : setEventEditor)({ id: selected.id, existing: selected })}>
+                  <Pencil size={15} aria-hidden="true"/>{selectedStay ? 'Edit stay' : 'Edit event'}</button>
                 <button className="button" type="button" aria-pressed={Boolean(selected.priority)} disabled={editing || importing} onClick={() => void updateEvent(selected, 'priority')}>
                   <Star size={15} fill={selected.priority ? 'currentColor' : 'none'} aria-hidden="true"/>{selected.priority ? 'Clear priority' : 'Mark as priority'}
                 </button>
@@ -417,9 +443,11 @@ export default function EventPlanner() {
           </aside>}
         </div>
       </>}
-      {owner && <PlannerAlertAccess/>}
+      {owner && !googleEditing && <PlannerAlertAccess/>}
       {owner && stayEditor && <PlannerStayForm stay={stayEditor.existing} date={day ?? start}
-        onClose={() => setStayEditor(undefined)} onSave={draft => saveStay(stayEditor, draft)}/>}
+        onClose={() => setStayEditor(undefined)} onSave={draft => saveEntry('stay', stayEditor, draft)}/>}
+      {owner && eventEditor && <PlannerEventForm event={eventEditor.existing} date={day ?? start} interests={interests}
+        onClose={() => setEventEditor(undefined)} onSave={draft => saveEntry('event', eventEditor, draft)}/>}
     </main>
   </div>;
 }
