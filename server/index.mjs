@@ -1,6 +1,6 @@
 import express from 'express';
 import multer from 'multer';
-import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { randomBytes, randomUUID, createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { createStore } from './store.mjs';
@@ -18,20 +18,15 @@ if (process.env.FIELDNOTES_PLANNER_SEED) {
   const initialEvents = plannerInput(JSON.parse(process.env.FIELDNOTES_PLANNER_SEED));
   await store.query('INSERT INTO event_planner(id,payload) VALUES(1,$1) ON CONFLICT(id) DO NOTHING', [JSON.stringify(initialEvents)]);
 }
+const calendarImport = process.env.FIELDNOTES_CALENDAR_IMPORT || '/etc/secrets/fieldnotes-town-events.json';
+if (production && existsSync(calendarImport)) await importTownEvents(calendarImport);
 const scheduledIds = new Set(plan.courses.filter(c => c.plannedFinish).map(c => c.id));
-let adminKey = process.env.ADMIN_KEY;
-if (!adminKey && production) throw new Error('ADMIN_KEY is required in production.');
-if (!adminKey) {
-  mkdirSync('.data', { recursive: true });
-  const keyPath = '.data/admin-key';
-  if (!existsSync(keyPath)) writeFileSync(keyPath, randomBytes(32).toString('hex'), { mode: 0o600 });
-  adminKey = readFileSync(keyPath, 'utf8').trim();
-}
-if (adminKey.length < 24) throw new Error('ADMIN_KEY must contain at least 24 characters.');
+const localSessionKey = randomBytes(32);
 const equal = (a, b) => { const left = Buffer.from(a); const right = Buffer.from(b); return left.length === right.length && timingSafeEqual(left, right); };
-const sign = value => createHmac('sha256', adminKey).update(value).digest('base64url');
+const sign = value => createHmac('sha256', localSessionKey).update(value).digest('base64url');
 const isLocal = req => !production && ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress) && /^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.get('host') || '');
 const owner = req => {
+  if (!isLocal(req)) return false;
   const cookie = (req.get('cookie') || '').split('; ').find(c => c.startsWith('fieldnotes_owner='))?.slice('fieldnotes_owner='.length);
   if (!cookie) return false;
   const [expires, signature] = cookie.split('.');
@@ -50,7 +45,7 @@ app.use((req, res, next) => {
   }
   next();
 });
-const requireOwner = (req, res, next) => owner(req) ? next() : res.status(401).json({ error: 'Owner sign-in required.' });
+const requireOwner = (req, res, next) => owner(req) ? next() : res.status(401).json({ error: 'Editing is available in the local workspace.' });
 const unlisted = (_req, res, next) => {
   res.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
   res.set('Referrer-Policy', 'no-referrer');
@@ -62,22 +57,10 @@ const requireCalendarLink = (req, res, next) => {
   if (!calendarSlugFormat.test(slug) || !equal(slug, calendarSlug)) return res.sendStatus(404);
   next();
 };
-const signIn = res => { const expiry = String(Date.now() + 12 * 60 * 60 * 1000); res.set('Set-Cookie', `fieldnotes_owner=${expiry}.${sign(expiry)}; HttpOnly; SameSite=Strict; Path=/; Max-Age=43200${production ? '; Secure' : ''}`); res.json({ owner: true }); };
+const signIn = res => { const expiry = String(Date.now() + 12 * 60 * 60 * 1000); res.set('Set-Cookie', `fieldnotes_owner=${expiry}.${sign(expiry)}; HttpOnly; SameSite=Strict; Path=/; Max-Age=43200`); res.json({ owner: true }); };
 app.get('/api/health', async (_req, res) => { await store.query('SELECT 1'); res.json({ ok: true }); });
 app.get('/api/session', (req, res) => res.json({ owner: owner(req), local: isLocal(req) }));
 app.post('/api/auth/local', (req, res) => isLocal(req) ? signIn(res) : res.status(403).json({ error: 'Local access is unavailable.' }));
-const attempts = new Map();
-app.post('/api/auth/login', (req, res) => {
-  const address = req.socket.remoteAddress;
-  const now = Date.now();
-  const previous = attempts.get(address);
-  const attempt = previous && previous.until > now ? previous : { count: 0, until: now + 15 * 60 * 1000 };
-  if (++attempt.count > 10) return res.status(429).json({ error: 'Too many attempts. Try again in 15 minutes.' });
-  attempts.set(address, attempt);
-  if (typeof req.body.key !== 'string' || !equal(req.body.key, adminKey)) return res.status(401).json({ error: 'That owner key is not valid.' });
-  attempts.delete(address);
-  signIn(res);
-});
 app.post('/api/auth/logout', (_req, res) => { res.set('Set-Cookie', 'fieldnotes_owner=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'); res.json({ owner: false }); });
 app.get('/api/portfolio', async (req, res) => {
   const isOwner = owner(req);
@@ -157,17 +140,40 @@ app.put('/api/event-planner', requireOwner, async (req, res) => {
 async function changePlanner(change) {
   await store.query("INSERT INTO event_planner(id,payload) VALUES(1,'[]') ON CONFLICT(id) DO NOTHING");
   for (let attempt = 0; attempt < 5; attempt++) {
-    const [current] = await store.query('SELECT payload, removed FROM event_planner WHERE id=1');
+    const [current] = await store.query('SELECT payload, removed, applied_imports FROM event_planner WHERE id=1');
     const events = JSON.parse(current.payload);
     const removed = JSON.parse(current.removed);
-    const { next, result } = change(events, removed);
+    const appliedImports = JSON.parse(current.applied_imports);
+    const { next, result } = change(events, removed, appliedImports);
     if (!next) return result;
     const updated = await store.query(
-      'UPDATE event_planner SET payload=$1, removed=$2 WHERE id=1 AND payload=$3 AND removed=$4 RETURNING id',
-      [JSON.stringify(next.events), JSON.stringify(next.removed), current.payload, current.removed]);
+      'UPDATE event_planner SET payload=$1, removed=$2, applied_imports=$3 WHERE id=1 AND payload=$4 AND removed=$5 AND applied_imports=$6 RETURNING id',
+      [JSON.stringify(next.events), JSON.stringify(next.removed), JSON.stringify(next.appliedImports ?? appliedImports),
+        current.payload, current.removed, current.applied_imports]);
     if (updated.length) return result;
   }
   return undefined;
+}
+async function importTownEvents(path) {
+  const migration = '2027-shortlisted-towns';
+  const [planner] = await store.query('SELECT applied_imports FROM event_planner WHERE id=1');
+  if (planner && JSON.parse(planner.applied_imports).includes(migration)) return;
+
+  const { events: records } = JSON.parse(readFileSync(path));
+  const events = [];
+  for (let offset = 0; offset < records.length; offset += 150) {
+    events.push(...plannerInput({ version: 1, events: records.slice(offset, offset + 150) }));
+  }
+  const added = await changePlanner((existing, removed, appliedImports) => {
+    if (appliedImports.includes(migration)) return { result: 0 };
+    const additions = newPlannerEvents(existing, removed, events);
+    return {
+      next: { events: [...existing, ...additions], removed, appliedImports: [...appliedImports, migration] },
+      result: additions.length,
+    };
+  });
+  if (added === undefined) throw new Error('Could not apply the 2027 calendar import.');
+  console.log('2027 town events imported:', added);
 }
 const plannerConflict = res => res.status(409).json({ error: 'The planner changed during the update. Try again.' });
 async function saveStay(req, res, creating) {
@@ -274,6 +280,7 @@ async function appendPlanner(res, events) {
   res.json({ added });
 }
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Endpoint not found.' }));
+app.get('/', (req, res, next) => req.query.owner === 'events' ? res.redirect('/events') : next());
 app.get('/events', unlisted);
 app.get('/events/:slug', unlisted, requireCalendarLink);
 app.use(express.static(resolve('dist')));
