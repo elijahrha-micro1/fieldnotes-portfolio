@@ -53,12 +53,14 @@ export function plannerInput(input) {
     const location = label(event.location, 140);
     const url = safeUrl(label(event.url, 600));
     const note = event.note ? label(event.note, 320) : '';
-    return { id: event.id, title, location, state: event.state, interest: event.interest, status: event.status, start, end, coordinates, url, note, ...priority, ...sharing };
+    const publicDetails = !lodgingId(event.id) && event.publicDetails
+      ? { publicDetails: label(event.publicDetails, 320) } : {};
+    return { id: event.id, title, location, state: event.state, interest: event.interest, status: event.status, start, end, coordinates, url, note, ...publicDetails, ...priority, ...sharing };
   });
 }
 
 export function sharedPlannerEvents(events) {
-  return events.flatMap(({ id, title, location, state, interest, status, start, end, coordinates, url, shareTentativeStay }) => {
+  return events.flatMap(({ id, title, location, state, interest, status, start, end, coordinates, url, publicDetails, shareTentativeStay }) => {
     const lodging = lodgingId(id);
     if (lodging && status !== 'scheduled' && !(status === 'tentative' && shareTentativeStay)) return [];
     return [{
@@ -66,6 +68,7 @@ export function sharedPlannerEvents(events) {
       coordinates: lodging ? null : coordinates,
       url: lodging ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(location) : url,
       note: '',
+      ...(!lodging && publicDetails ? { publicDetails } : {}),
     }];
   });
 }

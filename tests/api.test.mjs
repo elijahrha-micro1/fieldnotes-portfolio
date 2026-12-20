@@ -18,7 +18,7 @@ test('owner writes persist, drafts remain private, and publication requires a re
     cwd: directory,
     env: {
       ...process.env, NODE_ENV: 'test', PORT: '3087', DATABASE_URL: '', SQLITE_PATH: join(directory, 'test.db'),
-      ADMIN_KEY: 'test-owner-key-not-used-in-production', FIELDNOTES_CALENDAR_SLUG: calendarSlug,
+      FIELDNOTES_CALENDAR_SLUG: calendarSlug,
     },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
@@ -37,6 +37,8 @@ test('owner writes persist, drafts remain private, and publication requires a re
     assert.deepEqual(initial.plan.days.find(project => project.day === 3).study.map(block => block.course),
       ['C22', 'C25', 'C24']);
     assert.equal(initial.plan.courses.some(c => c.id === 'C33'), false);
+    assert.equal((await request('/api/auth/login', { method: 'POST' })).status, 404);
+    assert.equal((await request('/?owner=events', { redirect: 'manual' })).headers.get('location'), '/events');
     const draft = { status: 'in-progress', published: false, summary: 'Private draft summary', notes: 'Private working notes', artifact_url: '', repo_url: '', evidence_url: '' };
     response = await request('/api/projects/1', { method: 'PUT', body: JSON.stringify(draft) });
     assert.equal(response.status, 401);
@@ -52,9 +54,10 @@ test('owner writes persist, drafts remain private, and publication requires a re
     assert.equal(privateView.progress[0].notes, 'Private working notes');
     const event = { id: 'test-event', title: 'Test event', location: 'Bend, OR',
       state: 'OR', interest: 'photo', status: 'scheduled', start: '2027-01-14', end: '2027-01-15',
-      coordinates: [44.06, -121.31], url: 'https://example.com/event', note: 'Private event note' };
+      coordinates: [44.06, -121.31], url: 'https://example.com/event', note: 'Private event note', publicDetails: '7 PM PST' };
     const lodging = { ...event, id: '2027-lodging-island', title: 'Personal stay', status: 'tentative',
       url: 'https://example.com/stay' };
+    delete lodging.publicDetails;
     const confirmed = { ...lodging, id: '2027-lodging-confirmed', title: 'Bend stay', status: 'scheduled',
       url: 'https://example.com/reservation', priority: true };
     const tentative = { ...lodging, id: '2027-lodging-idaho', title: 'Idaho stay', location: 'Idaho', state: 'ID', shareTentativeStay: true };

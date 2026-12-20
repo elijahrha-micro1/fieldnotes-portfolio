@@ -26,6 +26,7 @@ export type PlannerEvent = {
   coordinates: [number, number] | null;
   url: string;
   note: string;
+  publicDetails?: string;
   priority?: boolean;
   shareTentativeStay?: boolean;
 };
@@ -304,7 +305,7 @@ export default function EventPlanner() {
     </header>
     <main className="planner-main">
       <div className="planner-title">
-        <div>{owner && <span className="planner-private"><LockKeyhole size={14}/>Owner workspace</span>}
+        <div>{owner && <span className="planner-private"><LockKeyhole size={14}/>Local editing</span>}
           <h1>{owner ? 'Event planner' : 'Event calendar'}</h1>
           <p>{nextThirty ? 'Next 30 days' : monthLabel.format(toDate(monthStart))} · {shortDate.format(toDate(start))} – {shortDate.format(toDate(end))}</p></div>
         {owner && <div className="planner-file-actions">
@@ -398,6 +399,7 @@ export default function EventPlanner() {
             <h2>{selected.title}</h2>
             <p><CalendarDays size={16}/>{eventDate(selected)}{!selectedStay && selected.status === 'tentative' ? ' · Tentative' : ''}</p>
             <p><MapPin size={16}/>{selected.location}</p>
+            {!selectedStay && selected.publicDetails && <p className="planner-event-note">{selected.publicDetails}</p>}
             {selected.note && <p className="planner-event-note">{selected.note}</p>}
             <div className="planner-event-actions">
               <a className="button primary" href={selected.url} target="_blank" rel="noreferrer">{selectedStay ? 'Area map' : 'Event source'}<ArrowUpRight size={15}/></a>
