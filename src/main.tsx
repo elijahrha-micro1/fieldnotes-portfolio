@@ -14,7 +14,6 @@ type CourseProgress = { id: string; status: Status; credential_url: string; comp
 type Portfolio = { plan: { days: Project[]; courses: Course[]; phases: {title:string;range:string;skill:string}[]; studyTotalMinutes:number }; progress:Progress[]; courseProgress:CourseProgress[]; owner:boolean };
 const EventPlanner = React.lazy(() => import('./EventPlanner'));
 const KantoTheorem = React.lazy(() => import('./KantoTheorem'));
-const requestedPlanner = new URLSearchParams(location.search).get('owner') === 'events';
 
 type View = 'overview' | 'projects' | 'roadmap' | 'learning' | 'kanto-theorem' | 'about';
 const labels: Record<Category,string> = {fire:'Fire',logistics:'Logistics',war:'Conflict',other:'Conservation'};
@@ -225,8 +224,6 @@ function App() {
   const [phase,setPhase] = useState(-1);
   const [publishedOnly,setPublishedOnly] = useState(false);
   const [mobileMenu,setMobileMenu] = useState(false);
-  const [login,setLogin] = useState(requestedPlanner);
-  const [loginKey,setLoginKey] = useState('');
   const [message,setMessage] = useState('');
   const [busy,setBusy] = useState(false);
   const [editor,setEditor] = useState(false);
@@ -235,9 +232,6 @@ function App() {
   const [courseDraft,setCourseDraft] = useState({status:'planned' as Status,credential_url:''});
   const refresh = async () => { const [data,s] = await Promise.all([api('/api/portfolio'),api('/api/session')]);setPortfolio(data);setSession(s); };
   useEffect(()=>{refresh().catch(e=>setFailure(e.message));},[]);
-  useEffect(() => {
-    if (requestedPlanner && session.owner) location.replace('/events');
-  }, [session.owner]);
   const loaded = Boolean(portfolio);
   useEffect(() => {
     if (!loaded) return;
@@ -252,12 +246,12 @@ function App() {
     if (anchor) document.getElementById(anchor.id)?.scrollIntoView();
   }, [loaded, view]);
   useEffect(()=>{const pop=()=>{const query=new URLSearchParams(location.search);setView(viewFromUrl());setSelected(Number(query.get('day'))||null);setEditor(false);};window.addEventListener('popstate',pop);return()=>window.removeEventListener('popstate',pop);},[]);
-  useEffect(()=>{if(!selected&&!login&&!courseEditor)return;const previousFocus=document.activeElement as HTMLElement|null;const elements=()=>Array.from(document.querySelectorAll<HTMLElement>('[role="dialog"] button:not(:disabled),[role="dialog"] a[href],[role="dialog"] input:not(:disabled),[role="dialog"] textarea,[role="dialog"] select,[role="dialog"] summary')).filter(element=>element.getClientRects().length>0);const focus=setTimeout(()=>elements()[0]?.focus(),0);const key=(event:KeyboardEvent)=>{if(event.key==='Escape'){closeProject();setLogin(false);setCourseEditor(null);}if(event.key==='Tab'){const nodes=elements();const first=nodes[0],last=nodes.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}}};window.addEventListener('keydown',key);const prior=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{clearTimeout(focus);window.removeEventListener('keydown',key);document.body.style.overflow=prior;previousFocus?.focus();};},[selected,login,courseEditor]);
+  useEffect(()=>{if(!selected&&!courseEditor)return;const previousFocus=document.activeElement as HTMLElement|null;const elements=()=>Array.from(document.querySelectorAll<HTMLElement>('[role="dialog"] button:not(:disabled),[role="dialog"] a[href],[role="dialog"] input:not(:disabled),[role="dialog"] textarea,[role="dialog"] select,[role="dialog"] summary')).filter(element=>element.getClientRects().length>0);const focus=setTimeout(()=>elements()[0]?.focus(),0);const key=(event:KeyboardEvent)=>{if(event.key==='Escape'){closeProject();setCourseEditor(null);}if(event.key==='Tab'){const nodes=elements();const first=nodes[0],last=nodes.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}}};window.addEventListener('keydown',key);const prior=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{clearTimeout(focus);window.removeEventListener('keydown',key);document.body.style.overflow=prior;previousFocus?.focus();};},[selected,courseEditor]);
   useEffect(()=>{if(message){const timer=setTimeout(()=>setMessage(''),5000);return()=>clearTimeout(timer);}},[message]);
   const route = (next:View,day:number|null=null) => {const query=new URLSearchParams({view:next});if(day)query.set('day',String(day));history.pushState({},'',`/?${query}`);setView(next);setSelected(day);setMobileMenu(false);setEditor(false);if(!day)window.scrollTo({top:0,behavior:'smooth'});};
   const openProject = (project:Project) => {setDraft({...empty(project.day),...portfolio?.progress.find(p=>p.day===project.day)});setMessage('');route(view,project.day);};
   const closeProject = () => {route(view);setDraft(null);};
-  const manage = async () => {try {if(session.local){await api('/api/auth/local',{method:'POST'});await refresh();setMessage('Owner mode enabled. Your edits are saved on this server.');}else setLogin(true);}catch(e){setMessage((e as Error).message);}};
+  const manage = async () => {try {await api('/api/auth/local',{method:'POST'});await refresh();setMessage('Local editing enabled.');}catch(e){setMessage((e as Error).message);}};
   const saveProject = async (event:React.FormEvent) => {event.preventDefault();if(!draft)return;setBusy(true);try{await api(`/api/projects/${draft.day}`,{method:'PUT',body:JSON.stringify({...draft,published:Boolean(draft.published)})});await refresh();setEditor(false);setMessage('Project saved.');}catch(e){setMessage((e as Error).message);}finally{setBusy(false);}};
   const upload = async (file:File) => {setBusy(true);try{const form=new FormData();form.append('file',file);const result=await api('/api/uploads',{method:'POST',body:form});setDraft(d=>d?{...d,artifact_url:result.url}:d);setMessage('File uploaded. Save the project to attach it.');}catch(e){setMessage((e as Error).message);}finally{setBusy(false);}};
   if(failure)return <main className="connection-error"><Compass size={40}/><h1>Fieldnotes couldn’t connect.</h1><p>{failure}</p><button className="button primary" onClick={()=>location.reload()}>Try again</button></main>;
@@ -333,8 +327,8 @@ function App() {
         <div className="top-actions">
           {session.owner ? <>
             <a className="icon-button" href="/api/export" aria-label="Export progress"><Download size={19}/></a>
-            <button className="text-button" onClick={async () => { await api('/api/auth/logout',{method:'POST'}); await refresh(); }}>Exit owner mode</button>
-          </> : <button className="text-button" onClick={manage}><LockKeyhole size={16} aria-hidden="true"/>Manage</button>}
+            <button className="text-button" onClick={async () => { await api('/api/auth/logout',{method:'POST'}); await refresh(); }}>Exit local editing</button>
+          </> : session.local && <button className="text-button" onClick={manage}><LockKeyhole size={16} aria-hidden="true"/>Edit locally</button>}
         </div>
       </header>
       <main>
@@ -489,7 +483,6 @@ function App() {
         </details>}
       </>}
     </section></div>}
-    {login&&<div className="modal-backdrop"><form className="small-dialog" role="dialog" aria-modal="true" aria-labelledby="login-title" onSubmit={async e=>{e.preventDefault();setBusy(true);try{await api('/api/auth/login',{method:'POST',body:JSON.stringify({key:loginKey})});setLogin(false);setLoginKey('');await refresh();setMessage('Owner mode enabled.');}catch(err){setMessage((err as Error).message);}finally{setBusy(false);}}}><button type="button" className="icon-button close-small" onClick={()=>setLogin(false)} aria-label="Close sign in"><X size={20}/></button><LockKeyhole size={28}/><h2 id="login-title">Owner workspace</h2><p>Enter your private owner access key to manage progress and publish work.</p><label>Owner access key<input autoFocus type="password" value={loginKey} onChange={e=>setLoginKey(e.target.value)} required autoComplete="current-password"/></label><button type="submit" className="button primary" disabled={busy}>{busy?'Signing in…':'Sign in'}<ArrowRight size={16}/></button></form></div>}
     {courseEditor&&<div className="modal-backdrop"><form className="small-dialog" role="dialog" aria-modal="true" aria-labelledby="course-edit-title" onSubmit={async e=>{e.preventDefault();setBusy(true);try{await api(`/api/courses/${courseEditor.id}`,{method:'PUT',body:JSON.stringify(courseDraft)});await refresh();setCourseEditor(null);setMessage('Learning progress saved.');}catch(err){setMessage((err as Error).message);}finally{setBusy(false);}}}><button type="button" className="icon-button close-small" aria-label="Close learning editor" onClick={()=>setCourseEditor(null)}><X size={20}/></button><BookOpen size={27}/><h2 id="course-edit-title">{cleanTitle(courseEditor.title)}</h2><label>Learning status<select value={courseDraft.status} onChange={e=>setCourseDraft({...courseDraft,status:e.target.value as Status})}>{(['planned','in-progress','complete'] as Status[]).map(s=><option key={s} value={s}>{statusNames[s]}</option>)}</select></label>{courseEditor.kind!=='Prerequisite reading'&&<label>Earned credential URL (optional)<input value={courseDraft.credential_url} onChange={e=>setCourseDraft({...courseDraft,credential_url:e.target.value})} placeholder="https://…"/></label>}<p>{courseEditor.credential}</p><button className="button primary" type="submit" disabled={busy}>Save learning progress<Check size={16}/></button></form></div>}
     {message&&<div className="toast" role="status">{message}<button aria-label="Dismiss message" onClick={()=>setMessage('')}><X size={15}/></button></div>}
   </div>;
