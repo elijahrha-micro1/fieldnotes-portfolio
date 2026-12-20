@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { randomBytes, randomUUID, createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { createStore } from './store.mjs';
 import { projectInput, safeUrl, statuses } from './validation.mjs';
-import { eventKeys, isPlannerStay, newPlannerEvents, plannerInput, sharedPlannerEvents, stayInput } from './planner.mjs';
+import { eventKeys, isPlannerStay, newPlannerEvents, plannerInput, sharedPlannerEvents, shortlistTownEvents, stayInput } from './planner.mjs';
 
 const app = express();
 const production = process.env.NODE_ENV === 'production';
@@ -20,6 +20,8 @@ if (process.env.FIELDNOTES_PLANNER_SEED) {
 }
 const calendarImport = process.env.FIELDNOTES_CALENDAR_IMPORT || '/etc/secrets/fieldnotes-town-events.json';
 if (production && existsSync(calendarImport)) await importTownEvents(calendarImport);
+const townShortlist = '/etc/secrets/fieldnotes-town-shortlist.json';
+if (production && existsSync(townShortlist)) await applyTownShortlist(townShortlist);
 const scheduledIds = new Set(plan.courses.filter(c => c.plannedFinish).map(c => c.id));
 const localSessionKey = randomBytes(32);
 const equal = (a, b) => { const left = Buffer.from(a); const right = Buffer.from(b); return left.length === right.length && timingSafeEqual(left, right); };
@@ -147,8 +149,9 @@ async function changePlanner(change) {
     const { next, result } = change(events, removed, appliedImports);
     if (!next) return result;
     const updated = await store.query(
-      'UPDATE event_planner SET payload=$1, removed=$2, applied_imports=$3 WHERE id=1 AND payload=$4 AND removed=$5 AND applied_imports=$6 RETURNING id',
+      'UPDATE event_planner SET payload=$1, removed=$2, applied_imports=$3, archived_town_events=COALESCE($4, archived_town_events) WHERE id=1 AND payload=$5 AND removed=$6 AND applied_imports=$7 RETURNING id',
       [JSON.stringify(next.events), JSON.stringify(next.removed), JSON.stringify(next.appliedImports ?? appliedImports),
+        next.archivedTownEvents ? JSON.stringify(next.archivedTownEvents) : null,
         current.payload, current.removed, current.applied_imports]);
     if (updated.length) return result;
   }
@@ -174,6 +177,28 @@ async function importTownEvents(path) {
   });
   if (added === undefined) throw new Error('Could not apply the 2027 calendar import.');
   console.log('2027 town events imported:', added);
+}
+async function applyTownShortlist(path) {
+  const migration = '2027-town-event-shortlist';
+  const [planner] = await store.query('SELECT applied_imports FROM event_planner WHERE id=1');
+  if (planner && JSON.parse(planner.applied_imports).includes(migration)) return;
+
+  const { candidateIds } = JSON.parse(readFileSync(path));
+  if (!Array.isArray(candidateIds) || !candidateIds.length ||
+      candidateIds.some(id => typeof id !== 'string' || !/^town2027-[a-f0-9]{16}$/.test(id))) {
+    throw new Error('The 2027 town shortlist needs valid event IDs.');
+  }
+  const archivedCount = await changePlanner((events, removed, appliedImports) => {
+    if (appliedImports.includes(migration)) return { result: 0 };
+    if (!appliedImports.includes('2027-shortlisted-towns')) return { result: 0 };
+    const { active, archived } = shortlistTownEvents(events, candidateIds);
+    return {
+      next: { events: active, removed, appliedImports: [...appliedImports, migration], archivedTownEvents: archived },
+      result: archived.length,
+    };
+  });
+  if (archivedCount === undefined) throw new Error('Could not apply the 2027 town shortlist.');
+  console.log('2027 town events archived:', archivedCount);
 }
 const plannerConflict = res => res.status(409).json({ error: 'The planner changed during the update. Try again.' });
 async function saveStay(req, res, creating) {

@@ -113,3 +113,28 @@ export function newPlannerEvents(existing, removed, incoming) {
     return true;
   });
 }
+
+const neighboringRegions = {
+  AB: ['BC', 'MT'], AZ: ['UT'], BC: ['AB', 'ID', 'MT', 'WA'], CO: ['UT', 'WY'],
+  ID: ['BC', 'MT', 'OR', 'UT', 'WA', 'WY'], MT: ['AB', 'BC', 'ID', 'WY'],
+  OR: ['ID', 'WA'], UT: ['AZ', 'CO', 'ID', 'WY'], WA: ['BC', 'ID', 'OR'],
+  WY: ['CO', 'ID', 'MT', 'UT'],
+};
+const isTownImport = event => /^town2027-[a-f0-9]{16}$/.test(event.id);
+
+export function shortlistTownEvents(events, candidateIds) {
+  const candidates = new Set(candidateIds);
+  const trips = events.filter(event => event.start && event.end &&
+    (isPlannerStay(event) || (event.priority && !isTownImport(event))));
+  const active = [];
+  const archived = [];
+  for (const event of events) {
+    const eligible = candidates.has(event.id) && event.start && event.end && trips.some(trip =>
+      (trip.state === event.state || neighboringRegions[trip.state]?.includes(event.state)) &&
+      trip.start.slice(0, 7) <= event.end.slice(0, 7) &&
+      trip.end.slice(0, 7) >= event.start.slice(0, 7));
+    const keep = !isTownImport(event) || event.priority || eligible;
+    (keep ? active : archived).push(event);
+  }
+  return { active, archived };
+}
