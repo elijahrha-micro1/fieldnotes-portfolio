@@ -28,7 +28,7 @@ export async function createStore() {
   await query(`CREATE TABLE IF NOT EXISTS assets (id TEXT PRIMARY KEY, filename TEXT NOT NULL, mime TEXT NOT NULL, data ${databaseUrl ? 'BYTEA' : 'BLOB'} NOT NULL)`);
   await query('CREATE TABLE IF NOT EXISTS event_planner (id INTEGER PRIMARY KEY, payload TEXT NOT NULL)');
   const plannerColumns = databaseUrl ? [] : await query('PRAGMA table_info(event_planner)');
-  for (const column of ['removed', 'applied_imports']) {
+  for (const column of ['removed', 'applied_imports', 'archived_town_events']) {
     if (databaseUrl || !plannerColumns.some(existing => existing.name === column)) {
       const ifMissing = databaseUrl ? 'IF NOT EXISTS ' : '';
       await query("ALTER TABLE event_planner ADD COLUMN " + ifMissing + column + " TEXT NOT NULL DEFAULT '[]'");
